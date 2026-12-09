@@ -46,7 +46,7 @@ Markup in Texten: `**fett**`, `*kursiv*`, `[[term]]` oder `[[term|Anzeigetext]]`
 }
 ```
 
-- **Prüfen** (`check`): `numbers` sucht die erwarteten Zahlen im Antworttext (tolerant bei «17 623», «17'623»). `table` prüft Tabellen: erwartete Werte (`expected`, `tol`) und `consistency: true` (error = output − target). Eine erfolgreiche Prüfung setzt die Einschätzung automatisch auf «ja»; eine anschliessende Änderung der Antwort hebt diese Bestätigung wieder auf. Werte, die vom Projekt abhängen (z. B. `smileys.json`), nach Änderungen am Projekt neu kontrollieren.
+- **Prüfen** (`check`): `numbers` sucht die erwarteten Zahlen mit Vorzeichen im Antworttext (tolerant bei «17 623», «17'623»). `table` prüft Tabellen: erwartete Werte (`expected`, `tol`) und bei `consistency: true` den Output-Bereich 0 bis 1 sowie error = output − target. Eine erfolgreiche Prüfung setzt die Einschätzung automatisch auf «ja»; eine anschliessende Änderung der Antwort hebt diese Bestätigung wieder auf. Werte, die vom Projekt abhängen (z. B. `smileys.json`), nach Änderungen am Projekt neu kontrollieren.
 - **Musterlösung** erscheint erst, wenn etwas eingegeben wurde. `example: true` markiert Lösungen, die vom Zufall abhängen («dein Ergebnis darf abweichen»). `criteria` werden als Checkliste zum Abhaken gezeigt. Danach schätzen sich die SuS selbst ein (ja / teilweise / noch nicht).
 - **Screenshots**: `shot(id, label)` vergibt eine eindeutige, stabile ID und einen vorgegebenen Namen; jedes Feld nimmt standardmässig genau ein Bild auf. Wenn eine Aufgabe mehrere Bilder braucht, bekommt jedes Bild ein eigenes `shot`-Feld. Einfügen per Knopf «Aus Zwischenablage einfügen» (Clipboard API, Chrome/Edge fragen einmal nach Erlaubnis), per Strg/Cmd+V in das fokussierte gestrichelte Feld, Drag & Drop oder Dateiauswahl. Bilder werden auf max. 1600 px verkleinert und in IndexedDB gespeichert.
 - Mit `refs: [{ shot: 'screenshot-id', label: '…' }]` bindet eine spätere Frage gezielt nur die genannten Screenshots als Vorschau ein. Bilder aus derselben Aufgabe oder der unmittelbar vorherigen Teilfrage werden nicht erneut angezeigt. Weiter zurückliegende Vergleiche bleiben erhalten. Zwei Screenshot-Felder einer Frage stehen auf ausreichend breiten Bildschirmen nebeneinander. Die Schaltfläche «Screenshots» oben öffnet eine Übersicht der eingefügten Bilder mit direktem Sprung zum jeweiligen Upload-Feld.
@@ -56,6 +56,7 @@ Markup in Texten: `**fett**`, `*kursiv*`, `[[term]]` oder `[[term|Anzeigetext]]`
 
 - Text, Status und Namen: `localStorage` unter `nnpws:<id>:v1`. Screenshots: IndexedDB `nnpws`.
 - Daten gelten pro Gerät, Browser-Profil und Webadresse. «Meine Daten» (oben rechts) exportiert alles in eine JSON-Datei (Format `nnplayground-worksheet`, Version 1) und lädt sie wieder. Diese Datei ist auch die Grundlage für eine spätere Lehrer-Übersicht.
+- Fehlen beim Export referenzierte Bilder oder lassen sie sich beim Import nicht dauerhaft speichern, wird ein Fehler angezeigt. Ein fehlgeschlagener Import ersetzt den bisherigen Stand nicht.
 - Löschen: einzelne Felder und Bilder (mit «Rückgängig»), ganze Kapitel, alles.
 - Hinweis: Safari löscht Webseiten-Daten nach 7 Tagen ohne Besuch. Deshalb regelmässig sichern lassen.
 

@@ -70,7 +70,7 @@ export class Visualizer {
     targets?: number[],
     isManualInput = false,
     epochsTrained = 0,
-    currentEpochCost = 0,
+    currentEpochCost: number | null = null,
     targetLabels: string[] = []
   ) {
     this.width = this.content.width;
@@ -85,7 +85,6 @@ export class Visualizer {
     const bottomPadding = 88;
     const usableHeight = Math.max(80, this.height - topPadding - bottomPadding);
     const hasTargets = targets && targets.length > 0;
-    const inputLayerTruncated = neurons.length > 0 && neurons[0].length > 25;
     this.manualInputVisible = true;
     const layerColumnOffset = 1;
     const columnCount = neurons.length + layerColumnOffset + (hasTargets ? 2 : 0);
@@ -241,7 +240,7 @@ export class Visualizer {
     }
 
     this.ctx.textAlign = 'center';
-    neurons.forEach((layer, lIdx) => {
+    neurons.forEach((_, lIdx) => {
       const labelX = columnCenter(lIdx + layerColumnOffset);
       let label = '';
       if (lIdx === 0) label = 'input';
@@ -318,14 +317,18 @@ export class Visualizer {
     this.ctx.textAlign = 'left';
     this.ctx.fillText(`epochs trained: ${epochsTrained}`, 18, this.height - 14);
     this.ctx.textAlign = 'right';
-    const epochCostText = `current cost of an epoch: ${currentEpochCost.toFixed(6)}`;
+    const epochCostText = currentEpochCost === null
+      ? 'current cost of an epoch: unavailable (no train samples)'
+      : `current cost of an epoch: ${currentEpochCost.toFixed(6)}`;
     this.ctx.fillText(epochCostText, this.width - 18, this.height - 14);
     const epochCostTextWidth = this.ctx.measureText(epochCostText).width;
     this.pushHoverHotspot(
       this.width - 18 - epochCostTextWidth / 2,
       this.height - 18,
       epochCostTextWidth / 2 + 8,
-      'average loss of all train samples (cost of an epoch)'
+      currentEpochCost === null
+        ? 'Select at least one train sample to calculate cost.'
+        : 'average loss of all train samples (cost of an epoch)'
     );
     this.ctx.textAlign = 'start';
   }

@@ -60,7 +60,8 @@
   window.addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 
-  const hasContent = () => Object.keys(state.f).length > 0 || Object.keys(state.q).length > 0 || Object.keys(state.done).length > 0;
+  const hasContent = () => Boolean(state.profile.name || state.profile.partner)
+    || Object.keys(state.f).length > 0 || Object.keys(state.q).length > 0 || Object.keys(state.done).length > 0;
 
   // ------------------------------------------------------------------ banner, toast, dialogs
   const banner = $('#ws-banner');
@@ -195,15 +196,16 @@
   };
 
   const protectedIds = new Set();
-  const referencedImageIds = () => {
+  const referencedImageIds = (source = state) => {
     const ids = new Set();
-    Object.values(state.f).forEach((value) => { if (Array.isArray(value)) value.forEach((item) => ids.add(item.id)); });
+    Object.values(source.f).forEach((value) => { if (Array.isArray(value)) value.forEach((item) => ids.add(item.id)); });
     return ids;
   };
   const collectGarbage = async () => {
+    const keys = await imageKeys();
     const referenced = referencedImageIds();
     const prefix = `${WS}:`;
-    (await imageKeys()).forEach((key) => {
+    keys.forEach((key) => {
       if (!key.startsWith(prefix)) return;
       const id = key.slice(prefix.length);
       if (!referenced.has(id) && !protectedIds.has(id)) imageDelete(id);
@@ -462,27 +464,43 @@
   const addImages = async (fieldEl, files) => {
     const key = fieldEl.dataset.f;
     const max = Number(fieldEl.dataset.max) || 4;
+    if (pendingShots.has(key)) { toast('Dieses Bildfeld wird gerade verarbeitet.'); return; }
     const images = files.filter((file) => file.type.startsWith('image/'));
     if (!images.length) { toast('Das ist keine Bilddatei.'); return; }
     const remaining = max - (state.f[key] || []).length;
     if (remaining <= 0) { toast(`Dieses Feld enthält bereits ${max === 1 ? 'einen Screenshot' : `${max} Screenshots`}. Entferne zuerst ein Bild.`); return; }
     const selected = images.slice(0, remaining);
     if (selected.length < images.length) toast('Pro Upload-Feld passt nur die angezeigte Anzahl Screenshots. Weitere Bilder bitte in eigene Felder einfügen.');
-    for (const file of selected) {
-      try {
-        const { blob, width, height } = await prepareImage(file);
-        const id = randomId();
-        const stored = await imagePut({ key: imageKey(id), ws: WS, id, blob, type: blob.type, width, height, created: Date.now() });
-        if (!stored) toast('Das Bild konnte nicht dauerhaft gespeichert werden und bleibt nur bis zum Schliessen der Seite erhalten. Sichere deine Daten.', { timeout: 8000 });
-        state.f[key] = [...(state.f[key] || []), { id, cap: '' }];
-        touch();
-        renderShot(fieldEl);
-        renderRefs();
-        if ($('#ws-screenshots-dialog').open) renderScreenshotLibrary();
-        updateAll();
-      } catch (error) {
-        toast('Dieses Bild konnte nicht verarbeitet werden.');
+    pendingShots.add(key);
+    try {
+      for (const file of selected) {
+        try {
+          const { blob, width, height } = await prepareImage(file);
+          const id = randomId();
+          protectedIds.add(id);
+          try {
+            const stored = await imagePut({ key: imageKey(id), ws: WS, id, blob, type: blob.type, width, height, created: Date.now() });
+            if ((state.f[key] || []).length >= max) {
+              await imageDelete(id);
+              toast('Dieses Bildfeld ist inzwischen voll. Das weitere Bild wurde nicht eingefügt.');
+              continue;
+            }
+            if (!stored) toast('Das Bild konnte nicht dauerhaft gespeichert werden und bleibt nur bis zum Schliessen der Seite erhalten. Sichere deine Daten.', { timeout: 8000 });
+            state.f[key] = [...(state.f[key] || []), { id, cap: '' }];
+            touch();
+            renderShot(fieldEl);
+            renderRefs();
+            if ($('#ws-screenshots-dialog').open) renderScreenshotLibrary();
+            updateAll();
+          } finally {
+            protectedIds.delete(id);
+          }
+        } catch (error) {
+          toast('Dieses Bild konnte nicht verarbeitet werden.');
+        }
       }
+    } finally {
+      pendingShots.delete(key);
     }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   };
@@ -549,11 +567,11 @@
 
   // ------------------------------------------------------------------ checks
   const extractNumbers = (text) => {
-    const joined = text.replace(/(\d)[\s'’\u00a0\u202f](?=\d{3}(?!\d))/g, '$1');
+    const joined = text.replace(/−/g, '-').replace(/(\d)[\s'’\u00a0\u202f](?=\d{3}(?!\d))/g, '$1');
     const numbers = [];
-    (joined.match(/\d+(?:[.,]\d+)?/g) || []).forEach((token) => {
+    (joined.match(/-?\d+(?:[.,]\d+)?/g) || []).forEach((token) => {
       numbers.push(parseFloat(token.replace(',', '.')));
-      if (/^\d{1,3}\.\d{3}$/.test(token)) numbers.push(parseInt(token.replace('.', ''), 10));
+      if (/^-?\d{1,3}\.\d{3}$/.test(token)) numbers.push(parseInt(token.replace('.', ''), 10));
     });
     return numbers;
   };
@@ -561,7 +579,8 @@
   const parseNumber = (text) => {
     const cleaned = String(text).trim().replace('−', '-').replace(',', '.');
     if (!/^-?\d*\.?\d+$/.test(cleaned)) return null;
-    return parseFloat(cleaned);
+    const value = Number(cleaned);
+    return Number.isFinite(value) ? value : null;
   };
 
   const checkNumbers = (qEl, spec) => {
@@ -599,12 +618,16 @@
         if (!cell.value.trim() || values[cell.dataset.col] === null) incomplete = true;
       });
       const expected = (spec.expected || {})[row.dataset.row] || {};
+      if (spec.consistency && values.output != null && (values.output < 0 || values.output > 1)) {
+        cells.output.classList.add('is-bad');
+        bad = true;
+      }
       Object.keys(expected).forEach((col) => {
         if (col === 'output') hasExpectedOutput = true;
         if (values[col] === null || values[col] === undefined) return;
         const limit = col === 'target' ? 0.001 : tolerance;
         const good = Math.abs(values[col] - expected[col]) <= limit;
-        cells[col].classList.add(good ? 'is-ok' : 'is-bad');
+        if (!cells[col].classList.contains('is-bad')) cells[col].classList.add(good ? 'is-ok' : 'is-bad');
         if (!good) bad = true;
       });
       if (spec.consistency && values.output !== null && values.target !== null && values.error !== null) {
@@ -804,9 +827,13 @@
   };
 
   const isFull = (shotEl) => (state.f[shotEl.dataset.f] || []).length >= (Number(shotEl.dataset.max) || 4);
+  const pendingShots = new Set();
 
   const pickShotForPaste = (target) => {
+    const targetShot = target && target.closest ? target.closest('.ws-shot') : null;
+    if (targetShot) return targetShot;
     const qEl = target && target.closest ? target.closest('.ws-q') : null;
+    if (activeShots.current && !isFull(activeShots.current) && (!qEl || activeShots.current.closest('.ws-q') === qEl)) return activeShots.current;
     if (qEl) {
       const own = $$('.ws-shot', qEl).find((s) => !isFull(s));
       if (own) return own;
@@ -1010,32 +1037,43 @@
 
   const exportData = async () => {
     flush();
-    const images = {};
-    for (const id of referencedImageIds()) {
-      const record = await imageGet(id);
-      if (record) images[id] = { type: record.type, width: record.width, height: record.height, data: await blobToDataUrl(record.blob) };
+    const snapshot = JSON.parse(JSON.stringify(state));
+    try {
+      const images = {};
+      for (const id of referencedImageIds(snapshot)) {
+        const record = await imageGet(id);
+        if (!record) throw new Error('Ein Screenshot fehlt.');
+        images[id] = { type: record.type, width: record.width, height: record.height, data: await blobToDataUrl(record.blob) };
+      }
+      const payload = {
+        format: 'nnplayground-worksheet',
+        version: 1,
+        worksheet: WS,
+        title: body.dataset.wsTitle,
+        exportedAt: new Date().toISOString(),
+        state: snapshot,
+        images,
+      };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const link = el('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${WS}_${safeName(snapshot.profile.name) || 'antworten'}_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+      if (state.changedAt === snapshot.changedAt) {
+        state.exportedAt = Date.now();
+        flush();
+        updateDirty();
+        toast('Sicherungsdatei zum Download bereitgestellt. Lege sie an einem sicheren Ort ab.');
+      } else {
+        toast('Sicherungsdatei zum Download bereitgestellt. Seit Beginn der Sicherung gab es weitere Änderungen.', { timeout: 8000 });
+      }
+    } catch (error) {
+      console.error('Sicherung fehlgeschlagen:', error);
+      toast('Sicherung fehlgeschlagen. Prüfe, ob alle Screenshots noch vorhanden sind, und versuche es erneut.', { timeout: 8000 });
     }
-    const payload = {
-      format: 'nnplayground-worksheet',
-      version: 1,
-      worksheet: WS,
-      title: body.dataset.wsTitle,
-      exportedAt: new Date().toISOString(),
-      state,
-      images,
-    };
-    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-    const link = el('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `${WS}_${safeName(state.profile.name) || 'antworten'}_${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
-    state.exportedAt = Date.now();
-    flush();
-    updateDirty();
-    toast('Sicherungsdatei gespeichert. Lege sie an einem sicheren Ort ab.');
   };
 
   const importData = async (file) => {
@@ -1046,22 +1084,61 @@
       toast('Diese Datei konnte nicht gelesen werden.');
       return;
     }
-    if (!payload || payload.format !== 'nnplayground-worksheet' || payload.worksheet !== WS || !payload.state) {
+    if (!payload || payload.format !== 'nnplayground-worksheet' || payload.version !== 1 || payload.worksheet !== WS || !payload.state) {
       toast('Diese Datei gehört nicht zu diesem Arbeitsblatt.');
+      return;
+    }
+    const next = Object.assign(emptyState(), payload.state);
+    if (next.v !== 1 || !next.f || typeof next.f !== 'object' || Array.isArray(next.f)
+      || !next.q || typeof next.q !== 'object' || Array.isArray(next.q)
+      || !next.done || typeof next.done !== 'object' || Array.isArray(next.done)
+      || !next.profile || typeof next.profile !== 'object' || Array.isArray(next.profile)) {
+      toast('Die Sicherungsdatei enthält ungültige Daten.');
       return;
     }
     if (hasContent()) {
       const confirmed = await confirmDialog('Stand ersetzen?', 'Dein aktueller Stand in diesem Browser wird durch die Sicherung ersetzt.', 'Ja, ersetzen');
       if (!confirmed) return;
     }
-    for (const [id, image] of Object.entries(payload.images || {})) {
-      const blob = await (await fetch(image.data)).blob();
-      await imagePut({ key: imageKey(id), ws: WS, id, blob, type: image.type, width: image.width, height: image.height, created: Date.now() });
+    const staged = [];
+    try {
+      const ids = referencedImageIds(next);
+      const usedKeys = await imageKeys();
+      const replacements = new Map();
+      for (const id of ids) {
+        const image = payload.images && payload.images[id];
+        if (typeof id !== 'string' || !image || typeof image.data !== 'string' || !/^data:image\/[a-z0-9.+-]+;base64,/i.test(image.data)) {
+          throw new Error('Ein Screenshot fehlt oder ist ungültig.');
+        }
+        const response = await fetch(image.data);
+        if (!response.ok) throw new Error('Ein Screenshot konnte nicht gelesen werden.');
+        const blob = await response.blob();
+        let newId;
+        do { newId = randomId(); } while (usedKeys.has(imageKey(newId)));
+        usedKeys.add(imageKey(newId));
+        protectedIds.add(newId);
+        staged.push(newId);
+        if (!await imagePut({ key: imageKey(newId), ws: WS, id: newId, blob, type: blob.type, width: image.width, height: image.height, created: Date.now() })) {
+          throw new Error('Ein Screenshot konnte nicht dauerhaft gespeichert werden.');
+        }
+        replacements.set(id, newId);
+      }
+      Object.values(next.f).forEach((value) => {
+        if (Array.isArray(value)) value.forEach((item) => { item.id = replacements.get(item.id); });
+      });
+      next.exportedAt = Date.now();
+      next.changedAt = next.exportedAt;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      clearTimeout(flushTimer);
+      state = next;
+    } catch (error) {
+      for (const id of staged) await imageDelete(id);
+      console.error('Import fehlgeschlagen:', error);
+      toast('Sicherung konnte nicht vollständig geladen und dauerhaft gespeichert werden. Dein bisheriger Stand bleibt erhalten.', { timeout: 8000 });
+      return;
+    } finally {
+      staged.forEach((id) => protectedIds.delete(id));
     }
-    state = Object.assign(emptyState(), payload.state);
-    state.exportedAt = Date.now();
-    state.changedAt = state.exportedAt;
-    flush();
     applyStateToDom();
     collectGarbage();
     dataDialog.close();

@@ -85,7 +85,7 @@ export const renderMainTableData = (options: MainTableRenderOptions): string => 
       const value = i < sample.input.length ? sample.input[i] : '';
       if (editMode) {
         const shown = typeof value === 'number' ? String(value) : '';
-        trainingData += `<td class="main-data-value-col main-data-input-col" onclick="event.stopPropagation();"><div class="main-inline-edit-wrap"><input class="main-inline-edit-input" type="number" min="0" max="1" step="0.1" value="${shown}" onfocus="focusMainTableCellInput(this)" onblur="blurMainTableCellInput(this, ${idx}, 'input', ${i})" onkeydown="handleMainTableCellInputKey(event, this, ${idx}, 'input', ${i})"></div></td>`;
+        trainingData += `<td class="main-data-value-col main-data-input-col" onclick="event.stopPropagation();"><div class="main-inline-edit-wrap"><input class="main-inline-edit-input" type="number" min="0" max="1" step="0.1" value="${shown}" onfocus="focusMainTableCellInput(this)" onblur="blurMainTableCellInput(this, ${idx}, 'input', ${i})" onkeydown="handleMainTableCellInputKey(event, this)"></div></td>`;
       } else {
         trainingData += `<td class="main-data-value-col main-data-input-col">${value}</td>`;
       }
@@ -97,7 +97,7 @@ export const renderMainTableData = (options: MainTableRenderOptions): string => 
       const targetCompactClass = compactTargets ? ' main-data-target-col-compact' : '';
       if (editMode) {
         const shown = typeof val === 'number' ? String(val) : '';
-        trainingData += `<td class="main-data-value-col main-data-target-col${targetCompactClass}" style="text-align: right" onclick="event.stopPropagation();"><div class="main-inline-edit-wrap"><input class="main-inline-edit-input" type="number" min="0" max="1" step="0.1" value="${shown}" onfocus="focusMainTableCellInput(this)" onblur="blurMainTableCellInput(this, ${idx}, 'output', ${outputIdx})" onkeydown="handleMainTableCellInputKey(event, this, ${idx}, 'output', ${outputIdx})"></div></td>`;
+        trainingData += `<td class="main-data-value-col main-data-target-col${targetCompactClass}" style="text-align: right" onclick="event.stopPropagation();"><div class="main-inline-edit-wrap"><input class="main-inline-edit-input" type="number" min="0" max="1" step="0.1" value="${shown}" onfocus="focusMainTableCellInput(this)" onblur="blurMainTableCellInput(this, ${idx}, 'output', ${outputIdx})" onkeydown="handleMainTableCellInputKey(event, this)"></div></td>`;
       } else {
         trainingData += `<td class="main-data-value-col main-data-target-col${targetCompactClass}" style="text-align: right">${val}</td>`;
       }

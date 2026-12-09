@@ -19,8 +19,7 @@ const buildTestingChartTooltipRows = (
   values: number[],
   getTargetLabel: TargetLabelFn,
   escapeHtmlAttr: EscapeFn,
-  getFillColor: (value: number) => string,
-  isTarget: boolean
+  getFillColor: (value: number) => string
 ) => values
   .map((value, idx) => {
     const rawLabel = getTargetLabel(idx, false);
@@ -51,7 +50,7 @@ const buildTestingBarCellHtml = (
       return `<div class="testing-mini-bar" style="height:${clamped * 100}%; background:${fillColor(clamped)};"></div>`;
     })
     .join('');
-  const tooltipRows = buildTestingChartTooltipRows(values, getTargetLabel, escapeHtmlAttr, fillColor, isTarget);
+  const tooltipRows = buildTestingChartTooltipRows(values, getTargetLabel, escapeHtmlAttr, fillColor);
   return `<div class="testing-multi-wrap"><span class="testing-mini-axis-label testing-mini-axis-top">1</span><span class="testing-mini-axis-label testing-mini-axis-bottom">0</span><div class="testing-multi-bars">${bars}</div><div class="testing-chart-tooltip">${tooltipRows}</div></div>`;
 };
 

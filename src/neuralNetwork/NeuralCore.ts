@@ -185,10 +185,10 @@ export class NeuralCore {
     this.trainSamples.push(new TrainSample(input, output, trainSample))
   }
 
-  public getCost(): number {
+  public getCost(): number | null {
     const trainingSamples = this.trainSamples.filter((sample) => sample.trainSample);
     if (trainingSamples.length == 0) {
-      return 0;
+      return null;
     }
 
     const costSum = trainingSamples.reduce((costSum, sample) => { // Add up all samples

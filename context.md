@@ -66,6 +66,7 @@ konsistent bleiben:
 - `error = output - target`: gerichtete Abweichung eines Output-Neurons.
 - `loss = 0.5 * sum(error_i ** 2)`: Fehlerwert eines Samples.
 - `cost`: durchschnittlicher Loss über die jeweils betrachteten Samples.
+- Ohne Training-Samples ist der Training-Cost nicht verfügbar, nicht null.
 - Gute Ergebnisse auf Trainingsdaten belegen noch keine gute Generalisierung.
 - Durch Zufallsgewichte und zufällige Sample-Reihenfolge variieren Resultate.
   Musterlösungen mit konkreten Trainingsergebnissen sind deshalb Beispiele,
@@ -174,6 +175,8 @@ zählen nicht zum regulären Fortschritt.
 - Bilder: IndexedDB-Datenbank `nnpws`.
 - «Meine Daten» exportiert und importiert Antworten samt Bildern als JSON
   im Format `nnplayground-worksheet`, Version 1.
+- Fehlende Bilder und Speicherfehler werden beim Sichern gemeldet; ein
+  unvollständiger Import ersetzt den bisherigen Stand nicht.
 - Keine serverseitige Abgabe und keine automatische Übertragung dieser
   Arbeitsblatt-Antworten an eine Lehrperson.
 - Daten sind an Gerät, Browserprofil und Origin gebunden. Insbesondere
@@ -207,15 +210,17 @@ Nach dem Klonen: `npm install`. Die verfügbaren Skripte stehen in
 | `npm run build` | Infotext, Arbeitsblätter und Produktions-Bundle bauen |
 | `npm run build:worksheets` | Nur Arbeitsblätter neu generieren |
 | `npm run check:unused` | TypeScript-Prüfung mit unbenutzten Variablen/Parametern |
+| `npm test` | Gezielt automatisierte Regressionstests (nach dem Build) |
 
 Lokal: App unter `http://localhost:8080/`, erstes Arbeitsblatt unter
 `http://localhost:8080/worksheets/ab_smileys/`.
 
 Der Entwicklungs-Watcher baut nur das TypeScript-Bundle. Änderungen an
 Arbeitsblatt-Inhalten und Infotext-Quellen benötigen den jeweiligen Build.
-Es gibt derzeit kein npm-test-Skript. Für Verhaltensänderungen gezielt im
-Browser prüfen: Bewertung und Navigation, Speicherung nach Neuladen,
-Screenshot-Zuordnung und responsive Darstellung.
+Für Verhaltensänderungen zusätzlich gezielt im Browser prüfen: Bewertung und
+Navigation, Speicherung nach Neuladen, Screenshot-Zuordnung und responsive
+Darstellung. Das Produktions-Bundle verwendet eine separate Source-Map;
+die grossen Beispielprojekte werden weiterhin gemeinsam eingebunden.
 
 ## 11. Deployment und Grenzen
 
@@ -226,8 +231,9 @@ Arbeitsblätter über GitHub Pages:
 Die Haupt-README verweist ausserdem auf `https://nnplayground.com`.
 
 Das Pages-Artefakt enthält index.html, main.css, favicon.ico, dist/,
-Projekts/ und worksheets/. Ein Docker-/nginx-Setup existiert ebenfalls,
-kopiert derzeit aber nicht die Arbeitsblätter in das finale Image.
+Projekts/ und worksheets/. Das Docker-/nginx-Setup liefert dieselben
+Bestandteile aus. Beide Buildwege verwenden Node 20; Pages prüft zusätzlich
+TypeScript und die Regressionstests.
 
 Noch nicht umgesetzt sind eine Lehreransicht zum Einlesen mehrerer
 Arbeitsblatt-Sicherungen, Zeitmessung pro Kapitel und Screenshot-Annotationen.

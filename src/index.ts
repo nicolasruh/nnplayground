@@ -1,6 +1,5 @@
 import { Visualizer, DrawableNeuron } from './Visualizer';
 import { NeuralCore } from './neuralNetwork/NeuralCore';
-import { Neuron } from './neuralNetwork/Neuron';
 import { TrainSample } from './neuralNetwork/HelperObjects';
 import { createDataLayout, type DataLayout } from './ui/dataLayout';
 import { applyRandomTrainSelection, ensureSamplesNotEmpty, normalizePercent } from './neuralNetwork/sampleSelection';
@@ -356,8 +355,8 @@ let interfaceHelpTooltip: HTMLDivElement;
   blurMainTableCellInput(inputEl, rowIdx, section, valueIdx);
 }
 
-(window as any).handleMainTableCellInputKey = (event: KeyboardEvent, inputEl: HTMLInputElement, rowIdx: number, section: 'input' | 'output', valueIdx: number) => {
-  handleMainTableCellInputKey(event, inputEl, rowIdx, section, valueIdx);
+(window as any).handleMainTableCellInputKey = (event: KeyboardEvent, inputEl: HTMLInputElement) => {
+  handleMainTableCellInputKey(event, inputEl);
 }
 
 (window as any).showEditableDataPreview = (rowIdx: number, anchorEl: HTMLElement) => {
@@ -694,7 +693,6 @@ let hiddenSizes: number[] = [];
 let outputSize = 1;
 
 let mainContainer: HTMLElement;
-let visualizationView: HTMLElement;
 let graphView: HTMLElement;
 let trainingGraphDialog: HTMLElement;
 let layerControls: HTMLElement;
@@ -758,14 +756,7 @@ let weightsEditorError: HTMLElement;
 let weightsAdjustArchitectureCheckbox: HTMLInputElement;
 let weightsSaveOverlay: HTMLElement;
 let weightsSaveOutput: HTMLTextAreaElement;
-let editableDataOverlay: HTMLElement;
-let editableDataHeaders: HTMLElement;
-let editableDataBody: HTMLElement;
-let editableDataError: HTMLElement;
-let editableTrainSelectControl: HTMLElement;
-let editableTrainPercentInput: HTMLInputElement;
 let editableDataSamples: TrainSample[] = [];
-let editableDataScrollSyncing = false;
 let mainDataScrollSyncing = false;
 let editablePreviewTooltip: HTMLDivElement;
 let editablePreviewCanvas: HTMLCanvasElement;
@@ -788,7 +779,6 @@ let editablePixelEditorError: HTMLElement;
 let editablePixelUndoBtn: HTMLButtonElement;
 let editablePixelSoftBrushCheckbox: HTMLInputElement;
 let editablePixelEditorActiveRow = -1;
-let editablePixelEditorCols = 1;
 let editablePixelEditorInputValues: number[] = [];
 let editablePixelEditorOutputValues: number[] = [];
 let editablePixelEditorOriginalInputValues: number[] = [];
@@ -808,7 +798,6 @@ let targetLabelsBody: HTMLElement;
 let targetLabelsError: HTMLElement;
 let targetLabels: string[] = [];
 let editableTargetLabels: string[] = [];
-let targetLabelsJson = '[]';
 
 // Soft-brush parameters are defined relative to canvas width (columns).
 // Targets: ~3px max diameter at 16x16 and ~5px max diameter at 40x40.
@@ -860,18 +849,6 @@ const getMainDataLayout = (): DataLayout => {
   };
 };
 
-const getEditableDataLayout = () => {
-  const dialogWidth = editableDataOverlay
-    ? (editableDataOverlay.querySelector('.weights-editor-dialog') as HTMLElement)?.clientWidth || 900
-    : 900;
-  const tableContainerWidth = editableDataOverlay
-    ? (editableDataOverlay.querySelector('.table-responsive') as HTMLElement)?.clientWidth || Math.max(320, dialogWidth - 48)
-    : Math.max(320, dialogWidth - 48);
-  const inputCount = neuralCore.getInputSize();
-  const targetCount = neuralCore.getOutputSize();
-  return createDataLayout(tableContainerWidth, inputCount, targetCount, 248);
-};
-
 const ensureTrainingSamplesNotEmpty = () => {
   if (!neuralCore || neuralCore.getTrainingSamples().length > 0) {
     return;
@@ -882,81 +859,9 @@ const ensureTrainingSamplesNotEmpty = () => {
   neuralCore.addTrainingSet(defaultInput, defaultOutput, true);
 };
 
-const ensureEditableSamplesNotEmpty = () => {
-  ensureSamplesNotEmpty(editableDataSamples, neuralCore.getInputSize(), neuralCore.getOutputSize());
-};
-
-const updateEditableTrainSelectControlVisibility = () => {
-  if (!editableTrainSelectControl) {
-    return;
-  }
-  editableTrainSelectControl.style.display = editableDataSamples.length > 10 ? 'inline-flex' : 'none';
-};
-
-const applyEditableTrainSamplePercentage = () => {
-  if (editableDataSamples.length === 0) {
-    return;
-  }
-
-  const parsedPercent = Number.parseFloat(editableTrainPercentInput?.value || '80');
-  const normalizedPercent = normalizePercent(parsedPercent, 80);
-  if (editableTrainPercentInput) {
-    editableTrainPercentInput.value = Math.round(normalizedPercent).toString();
-  }
-
-  applyRandomTrainSelection(editableDataSamples, normalizedPercent);
-  buildEditableDataTable();
-};
-
-const initEditableGroupScrollSync = () => {
-  const syncGroupScroll = (groupElements: HTMLElement[], source: HTMLElement) => {
-    if (editableDataScrollSyncing) {
-      return;
-    }
-    editableDataScrollSyncing = true;
-    const sourceScrollLeft = source.scrollLeft;
-    groupElements.forEach((other) => {
-      if (other !== source) {
-        other.scrollLeft = sourceScrollLeft;
-      }
-    });
-    editableDataScrollSyncing = false;
-  };
-
-  const wireGroup = (groupName: 'input' | 'target') => {
-    const groupElements = Array.from(document.querySelectorAll(`#editable-data-overlay .group-${groupName}-group.group-scrollable`)) as HTMLElement[];
-    groupElements.forEach((element) => {
-      if (element.dataset.scrollSyncBound === '1') {
-        return;
-      }
-
-      element.addEventListener('scroll', () => {
-        syncGroupScroll(groupElements, element);
-      });
-
-      element.addEventListener('wheel', (event) => {
-        const wheelEvent = event as WheelEvent;
-        const dominantDelta = Math.abs(wheelEvent.deltaX) > Math.abs(wheelEvent.deltaY)
-          ? wheelEvent.deltaX
-          : wheelEvent.deltaY;
-        if (dominantDelta === 0) {
-          return;
-        }
-        wheelEvent.preventDefault();
-        element.scrollLeft += dominantDelta;
-        syncGroupScroll(groupElements, element);
-      }, { passive: false });
-
-      element.dataset.scrollSyncBound = '1';
-    });
-  };
-
-  wireGroup('input');
-  wireGroup('target');
-};
-
 const resetEpochHistory = () => {
-  epochCostHistory = [neuralCore.getCost()];
+  const cost = neuralCore.getCost();
+  epochCostHistory = cost === null ? [] : [cost];
 };
 
 const configureTrainingSettings = () => {
@@ -1249,7 +1154,6 @@ const applyProjectConfig = (project: ProjectConfig, projectType?: string) => {
 
   if (project.data.targetLabels && project.data.targetLabels.length === outputSize) {
     targetLabels = project.data.targetLabels.slice();
-    targetLabelsJson = JSON.stringify(targetLabels);
   } else {
     syncTargetLabelsWithOutputSize();
   }
@@ -1334,7 +1238,6 @@ const syncTargetLabelsWithOutputSize = () => {
   } else if (targetLabels.length > outputSizeNow) {
     targetLabels = targetLabels.slice(0, outputSizeNow);
   }
-  targetLabelsJson = JSON.stringify(targetLabels);
 };
 
 const getTargetLabel = (idx: number, compact: boolean) => {
@@ -1407,7 +1310,6 @@ const applyTargetLabelsOverlay = () => {
     const trimmed = label.trim();
     return trimmed.length > 0 ? trimmed : makeDefaultTargetLabel(idx);
   });
-  targetLabelsJson = JSON.stringify(targetLabels);
   cancelTargetLabelsOverlay();
   if (mainTableEditMode) {
     updateUI();
@@ -3285,7 +3187,6 @@ const updatePixelEditorCanvas = () => {
   updatePixelEditorInputControlVisibility();
 
   const shape = getInputEditorShape(editablePixelEditorInputValues.length);
-  editablePixelEditorCols = shape.cols;
 
   const canvasWrap = editablePixelEditorCanvas.closest('.editable-pixel-canvas-wrap') as HTMLElement | null;
   const availableWidth = Math.max(1, Math.floor(canvasWrap?.clientWidth || editablePixelEditorCanvas.clientWidth || 1));
@@ -4205,7 +4106,7 @@ const blurMainTableCellInput = (inputEl: HTMLInputElement, rowIdx: number, secti
   inputEl.value = formatMainInlineInputValue(normalized);
 };
 
-const handleMainTableCellInputKey = (event: KeyboardEvent, inputEl: HTMLInputElement, rowIdx: number, section: 'input' | 'output', valueIdx: number) => {
+const handleMainTableCellInputKey = (event: KeyboardEvent, inputEl: HTMLInputElement) => {
   if (event.key === 'Enter') {
     event.preventDefault();
     inputEl.blur();
@@ -4218,46 +4119,11 @@ const handleMainTableCellInputKey = (event: KeyboardEvent, inputEl: HTMLInputEle
   }
 };
 
-const buildEditableDataTable = () => {
-  if (mainTableEditMode) {
-    updateUI();
-  }
-};
-
-const openEditableDataOverlay = () => {
-  if (!mainTableEditMode) {
-    toggleMainTableEditMode();
-  }
-};
-
-const cancelEditableDataOverlay = () => {
-  if (mainTableEditMode) {
-    closeMainTableEditModeDiscard();
-  }
-};
-
-const addEditableDataSample = () => {
-  addMainTableEditSample();
-};
-
-const deleteEditableDataSample = (rowIdx: number) => {
-  deleteMainTableEditSample(rowIdx);
-};
-
-const updateEditableDataValue = (rowIdx: number, section: 'input' | 'output', valueIdx: number, value: number) => {
-  updateMainTableEditValue(rowIdx, section, valueIdx, value);
-};
-
-const applyEditableDataOverlay = () => {
-  finishMainTableEdits();
-};
-
 const serializeTrainingData = () => {
   const trainingData = {
     samples: getSerializedSamples(),
     targetLabels: targetLabels.slice(),
   };
-  targetLabelsJson = JSON.stringify(trainingData.targetLabels);
   return formatDataBlock(trainingData);
 };
 
@@ -4376,7 +4242,6 @@ const applyTrainingDataFromEditor = () => {
 
     if (parsed.targetLabels) {
       targetLabels = parsed.targetLabels.slice();
-      targetLabelsJson = JSON.stringify(targetLabels);
     } else {
       syncTargetLabelsWithOutputSize();
     }
@@ -5141,7 +5006,8 @@ const trainOneEpoch = async () => {
     }
 
     neuralCore.incrementIteration();
-    epochCostHistory.push(neuralCore.getCost());
+    const cost = neuralCore.getCost();
+    if (cost !== null) epochCostHistory.push(cost);
     updateUI();
   } finally {
     trainOneEpochRunning = false;
@@ -5186,7 +5052,8 @@ const startFullTraining = () => {
 
     neuralCore.train();
     completedIterations++;
-    epochCostHistory.push(neuralCore.getCost());
+    const cost = neuralCore.getCost();
+    if (cost !== null) epochCostHistory.push(cost);
     drawFullTrainingGraph(epochCostHistory);
     fullTrainingTimer = window.setTimeout(runNextIteration, 0);
   };
@@ -5250,7 +5117,6 @@ const main = () => {
   canvas = document.getElementById('content') as HTMLCanvasElement;
   trainingGraphCanvas = document.getElementById('training-graph') as HTMLCanvasElement;
   trainingGraphCtx = trainingGraphCanvas.getContext('2d');
-  visualizationView = document.getElementById('visualization-view');
   graphView = document.getElementById('training-graph-view') as HTMLElement;
   trainingGraphDialog = document.getElementById('training-graph-dialog') as HTMLElement;
   inputControls = document.getElementById('input-controls');
@@ -5384,12 +5250,6 @@ const main = () => {
   projectEditorOverlay = document.getElementById('project-editor-overlay');
   projectEditorInput = document.getElementById('project-editor-input') as HTMLTextAreaElement;
   projectEditorError = document.getElementById('project-editor-error');
-  editableDataOverlay = document.getElementById('editable-data-overlay');
-  editableDataHeaders = document.getElementById('editable-data-headers');
-  editableDataBody = document.getElementById('editable-data-body');
-  editableDataError = document.getElementById('editable-data-error');
-  editableTrainSelectControl = document.getElementById('editable-train-select-control');
-  editableTrainPercentInput = document.getElementById('editable-train-percent-input') as HTMLInputElement;
   editablePixelEditorOverlay = document.getElementById('editable-pixel-editor-overlay');
   editablePixelOverlayTitle = document.getElementById('editable-pixel-overlay-title');
   editablePixelApplyBtn = document.getElementById('editable-pixel-apply-btn') as HTMLButtonElement;

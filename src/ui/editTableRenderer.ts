@@ -43,9 +43,7 @@ export const renderEditTableHeaders = (options: EditTableRenderOptions): string 
 };
 
 export const renderEditTableBody = (options: EditTableRenderOptions): string => {
-  const { layout, samples, getTargetLabel, clampValue } = options;
-  const inputCount = samples.length > 0 ? samples[0].input.length : 1;
-  const targetCount = samples.length > 0 ? samples[0].output.length : 1;
+  const { layout, samples } = options;
   const compactClass = 'group-compact';
   const wheelGuard = ' onwheel="event.preventDefault();"';
   const groupStyleInputs = layout.inputScrollable && layout.inputWidth ? ` style="max-width:${layout.inputWidth}px;"` : '';

@@ -1,10 +1,10 @@
-FROM node:16-slim AS build
+FROM node:20-slim AS build
 
 WORKDIR /app
 
 COPY package.json ./
 COPY package-lock.json ./
-RUN npm install
+RUN npm ci
 COPY . ./
 RUN npm run build
 
@@ -18,6 +18,7 @@ RUN chmod +x /docker-entrypoint.sh
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["nginx", "-g", "daemon off;"]
 
-COPY index.html  /usr/share/nginx/html/
-COPY main.css  /usr/share/nginx/html/
+COPY --from=build /app/index.html /app/main.css /app/favicon.ico /usr/share/nginx/html/
 COPY --from=build /app/dist /usr/share/nginx/html/dist
+COPY --from=build /app/Projekts /usr/share/nginx/html/Projekts
+COPY --from=build /app/worksheets /usr/share/nginx/html/worksheets
