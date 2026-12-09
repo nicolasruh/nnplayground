@@ -254,29 +254,26 @@
     return { kind, key, el: fieldEl };
   });
   const fieldIndex = new Map(questionEls.map((qEl) => [qEl.dataset.q, fieldsOf(qEl)]));
+  const shotIndex = new Map($$('.ws-shot').map((fieldEl) => [fieldEl.dataset.shotId, {
+    key: fieldEl.dataset.f,
+    el: fieldEl,
+  }]));
 
-  const tableCounts = (field) => {
-    const value = state.f[field.key] || {};
-    let filled = 0;
-    Object.values(value).forEach((row) => Object.values(row).forEach((cell) => { if (String(cell).trim()) filled += 1; }));
-    return { filled, total: $$('.ws-cell', field.el).length };
-  };
   const fieldAny = (field) => {
     const value = state.f[field.key];
     if (field.kind === 'shot') return Array.isArray(value) && value.length > 0;
-    if (field.kind === 'table') return tableCounts(field).filled > 0;
+    if (field.kind === 'table') return Object.values(value || {}).some((row) => Object.values(row).some((cell) => String(cell).trim()));
     return Boolean(value && value.trim());
   };
-  const fieldFilled = (field) => (field.kind === 'table' ? tableCounts(field).filled === tableCounts(field).total : fieldAny(field));
-
   const questionState = (qEl) => {
     const fields = fieldIndex.get(qEl.dataset.q);
     const meta = state.q[qEl.dataset.q] || {};
     const any = fields.some(fieldAny);
     if (!any) return 'empty';
-    if (meta.chk === 'ok' || meta.sc === 'yes') return 'done';
-    if (meta.sc === 'part' || meta.sc === 'no') return 'weak';
-    return fields.every(fieldFilled) ? 'filled' : 'partial';
+    if (meta.sc === 'yes') return 'done';
+    if (meta.sc === 'part') return 'weak';
+    if (meta.sc === 'no') return 'wrong';
+    return 'partial';
   };
 
   const taskState = (taskEl) => {
@@ -284,8 +281,8 @@
     if (!qEls.length) return state.done[taskEl.dataset.task] ? 'done' : 'empty';
     const states = qEls.map(questionState);
     if (states.every((s) => s === 'done')) return 'done';
+    if (states.includes('wrong')) return 'wrong';
     if (states.includes('weak')) return 'weak';
-    if (states.every((s) => s === 'filled' || s === 'done')) return 'filled';
     if (states.some((s) => s !== 'empty')) return 'partial';
     return 'empty';
   };
@@ -332,20 +329,21 @@
     questionEls.forEach(updateQuestion);
     let answered = 0;
     let required = 0;
-    const counts = { done: 0, weak: 0 };
+    const counts = { done: 0, weak: 0, wrong: 0 };
     taskEls.forEach((taskEl) => {
       const value = taskState(taskEl);
       taskEl.dataset.state = value;
       $$(`[data-nav-task="${taskEl.dataset.task}"]`).forEach((node) => { node.dataset.state = value; });
       if (taskEl.hasAttribute('data-optional')) return;
       required += 1;
-      if (value === 'filled' || value === 'done' || value === 'weak') answered += 1;
+      if (value !== 'empty') answered += 1;
       if (value === 'done') counts.done += 1;
       if (value === 'weak') counts.weak += 1;
+      if (value === 'wrong') counts.wrong += 1;
     });
     const count = $('#ws-count');
     count.textContent = `${answered}/${required}`;
-    count.title = `${answered} von ${required} Aufgaben beantwortet, davon ${counts.done} als richtig/geprüft markiert, ${counts.weak} zum nochmal Ansehen`;
+    count.title = `${answered} von ${required} Aufgaben begonnen: ${counts.done} erledigt, ${counts.weak} unsicher, ${counts.wrong} falsch`;
     updateDirty();
   };
 
@@ -365,14 +363,19 @@
     items.forEach((item, index) => {
       const card = el('figure', 'ws-shot-card');
       const image = el('img');
-      image.alt = `Screenshot ${index + 1}`;
+      image.alt = `${fieldEl.dataset.shotLabel} – Screenshot ${index + 1}`;
       image.dataset.zoom = '';
       imageUrl(item.id).then((url) => { image.src = url; });
       const caption = el('input', 'ws-shot-cap');
       caption.type = 'text';
       caption.placeholder = 'Beschriftung (optional)';
       caption.value = item.cap || '';
-      caption.addEventListener('input', () => { item.cap = caption.value; touch(); renderRefs(); });
+      caption.addEventListener('input', () => {
+        item.cap = caption.value;
+        touch();
+        renderRefs();
+        if ($('#ws-screenshots-dialog').open) renderScreenshotLibrary();
+      });
       const remove = el('button', 'ws-shot-remove', '✕');
       remove.type = 'button';
       remove.title = 'Bild entfernen';
@@ -386,13 +389,26 @@
 
   const renderRefs = () => {
     $$('.ws-refs').forEach((box) => {
-      const refs = JSON.parse(box.dataset.refs);
+      const currentTask = box.closest('.ws-task');
+      const currentQuestion = box.closest('.ws-q');
+      const previousQuestion = questionEls[questionEls.indexOf(currentQuestion) - 1];
+      const refs = JSON.parse(box.dataset.refs).filter((ref) => {
+        const source = ref.shot ? shotIndex.get(ref.shot)?.el : document.getElementById(ref.q);
+        return source?.closest('.ws-task') !== currentTask && source?.closest('.ws-q') !== previousQuestion;
+      });
       box.textContent = '';
+      box.hidden = !refs.length;
+      if (!refs.length) return;
       box.append(el('p', 'ws-refs-title', 'Zum Vergleich: deine Screenshots'));
       const grid = el('div', 'ws-refs-grid');
       refs.forEach((ref) => {
         const items = [];
-        (fieldIndex.get(ref.q) || []).filter((f) => f.kind === 'shot').forEach((f) => (state.f[f.key] || []).forEach((item) => items.push(item)));
+        const shot = ref.shot ? shotIndex.get(ref.shot) : null;
+        if (shot) {
+          (state.f[shot.key] || []).forEach((item) => items.push(item));
+        } else if (ref.q) {
+          (fieldIndex.get(ref.q) || []).filter((f) => f.kind === 'shot').forEach((f) => (state.f[f.key] || []).forEach((item) => items.push(item)));
+        }
         const cell = el('figure', 'ws-ref-cell');
         if (items.length) {
           items.forEach((item) => {
@@ -407,7 +423,7 @@
         }
         const caption = el('figcaption');
         const link = el('a', null, ref.label);
-        link.href = `#${ref.q}`;
+        link.href = `#${shot ? shot.el.id : ref.q}`;
         caption.append(link);
         cell.append(caption);
         grid.append(cell);
@@ -416,14 +432,43 @@
     });
   };
 
+  const renderScreenshotLibrary = () => {
+    const library = $('#ws-screenshot-library');
+    library.textContent = '';
+    const entries = $$('.ws-shot').flatMap((fieldEl) => (state.f[fieldEl.dataset.f] || []).map((item) => ({ fieldEl, item })));
+    if (!entries.length) {
+      library.append(el('p', 'ws-library-empty', 'Noch keine Screenshots eingefügt.'));
+      return;
+    }
+    entries.forEach(({ fieldEl, item }) => {
+      const card = el('figure', 'ws-library-card');
+      const image = el('img');
+      image.alt = fieldEl.dataset.shotLabel;
+      image.dataset.zoom = '';
+      imageUrl(item.id).then((url) => { image.src = url; });
+      const caption = el('figcaption');
+      caption.append(el('span', 'ws-library-title', fieldEl.dataset.shotLabel));
+      if (item.cap) caption.append(el('span', null, item.cap));
+      const task = fieldEl.closest('.ws-task');
+      const link = el('a', null, `Zur Aufgabe ${task.dataset.num}`);
+      link.href = `#${fieldEl.id}`;
+      link.dataset.shotLink = '';
+      caption.append(link);
+      card.append(image, caption);
+      library.append(card);
+    });
+  };
+
   const addImages = async (fieldEl, files) => {
     const key = fieldEl.dataset.f;
     const max = Number(fieldEl.dataset.max) || 4;
     const images = files.filter((file) => file.type.startsWith('image/'));
     if (!images.length) { toast('Das ist keine Bilddatei.'); return; }
-    for (const file of images) {
-      const items = state.f[key] || [];
-      if (items.length >= max) { toast(`Hier haben höchstens ${max} Bild(er) Platz. Entferne zuerst ein Bild.`); break; }
+    const remaining = max - (state.f[key] || []).length;
+    if (remaining <= 0) { toast(`Dieses Feld enthält bereits ${max === 1 ? 'einen Screenshot' : `${max} Screenshots`}. Entferne zuerst ein Bild.`); return; }
+    const selected = images.slice(0, remaining);
+    if (selected.length < images.length) toast('Pro Upload-Feld passt nur die angezeigte Anzahl Screenshots. Weitere Bilder bitte in eigene Felder einfügen.');
+    for (const file of selected) {
       try {
         const { blob, width, height } = await prepareImage(file);
         const id = randomId();
@@ -433,6 +478,7 @@
         touch();
         renderShot(fieldEl);
         renderRefs();
+        if ($('#ws-screenshots-dialog').open) renderScreenshotLibrary();
         updateAll();
       } catch (error) {
         toast('Dieses Bild konnte nicht verarbeitet werden.');
@@ -458,6 +504,7 @@
     const fieldEl = $(`.ws-shot[data-f="${CSS.escape(key)}"]`);
     renderShot(fieldEl);
     renderRefs();
+    if ($('#ws-screenshots-dialog').open) renderScreenshotLibrary();
     updateAll();
     withUndo('Bild entfernt.', { imageIds: [id] }, () => { state.f[key] = before; });
   };
@@ -588,6 +635,12 @@
     feedback.dataset.result = result.ok ? 'ok' : 'bad';
     const qid = qEl.dataset.q;
     const meta = state.q[qid] || (state.q[qid] = {});
+    if (result.ok) {
+      meta.sc = 'yes';
+      meta.open = false;
+    } else if (meta.chk === 'ok') {
+      delete meta.sc;
+    }
     if (/Gib zuerst|Fülle zuerst/.test(result.msg)) { delete meta.chk; } else { meta.chk = result.ok ? 'ok' : 'bad'; }
     if (!Object.keys(meta).length) delete state.q[qid];
     touch();
@@ -597,7 +650,10 @@
   const invalidateCheck = (qEl) => {
     const qid = qEl.dataset.q;
     const meta = state.q[qid];
-    if (meta && meta.chk) { delete meta.chk; }
+    if (meta && meta.chk) {
+      if (meta.chk === 'ok') delete meta.sc;
+      delete meta.chk;
+    }
     const feedback = $('.ws-feedback', qEl);
     if (feedback) { feedback.textContent = ''; delete feedback.dataset.result; }
     $$('.ws-cell', qEl).forEach((cell) => cell.classList.remove('is-ok', 'is-bad'));
@@ -668,6 +724,9 @@
     const zoom = target.closest('img[data-zoom]');
     if (zoom && zoom.src) { openLightbox(zoom); return; }
 
+    const shotLink = target.closest('[data-shot-link]');
+    if (shotLink) $('#ws-screenshots-dialog').close();
+
     const clear = target.closest('.ws-clear');
     if (clear) { clearField(clear.dataset.clear); return; }
 
@@ -694,6 +753,10 @@
         }
         case 'nav': toggleNav(); break;
         case 'next': goNext(); break;
+        case 'screenshots':
+          renderScreenshotLibrary();
+          $('#ws-screenshots-dialog').showModal();
+          break;
         case 'data': openDataDialog(); break;
         default: break;
       }

@@ -13,7 +13,7 @@ const figure = (id, file, alt, caption, width) => ({ type: 'figure', id, src: `i
 const solutionFigure = (file, alt, caption, width = 70) => ({ type: 'figure', src: `img/${file}`, alt, caption, width });
 const line = (label, extra = {}) => ({ kind: 'line', label, ...extra });
 const area = (label, rows = 3, extra = {}) => ({ kind: 'text', label, rows, ...extra });
-const shot = (label, max = 1) => ({ kind: 'shot', label, max });
+const shot = (id, label) => ({ kind: 'shot', id, label, max: 1 });
 const resultTable = () => ({
   kind: 'table',
   rowHeader: 'sample no',
@@ -60,7 +60,7 @@ export default {
       text: P(
         '- Lass die App und dieses Blatt nebeneinander offen (zwei Fenster oder zwei Hälften des Bildschirms).',
         '- Alles, was du im Arbeitsblatt eingibst, wird automatisch in deinem Browser gespeichert. Mit «Meine Daten» oben rechts kannst du es als Datei sichern.',
-        '- Screenshots: In der App gibt es bei den Ergebnissen den Knopf «copy to clipboard». Klicke danach hier auf «Aus Zwischenablage einfügen» (der Browser fragt beim ersten Mal nach Erlaubnis). Alternativ klickst du in das gestrichelte Feld und drückst Strg/Cmd + V. Bilddateien kannst du auch hineinziehen oder über «Datei wählen» laden.',
+        '- Screenshots: In der App gibt es bei den Ergebnissen den Knopf «copy to clipboard». Klicke danach in das passende Feld und dann auf «Aus Zwischenablage einfügen» (der Browser fragt beim ersten Mal nach Erlaubnis). Alternativ kannst du in einem Feld Strg/Cmd + V drücken. Bilddateien lassen sich auch hineinziehen oder über «Datei wählen» laden. Jedes Feld nimmt genau einen Screenshot auf.',
         '- Die Musterlösung erscheint, sobald du eine eigene Antwort eingegeben hast. Vergleiche dann ehrlich und schätze dich selbst ein.',
         '- Unterstrichene Fachbegriffe kannst du anklicken: Du siehst eine kurze Erklärung und den passenden Abschnitt aus dem Infotext der App.',
       ),
@@ -288,7 +288,7 @@ export default {
             {
               id: 'q-live-aendern',
               prompt: 'Ändere die Pixel des glücklichen Smileys, bis das Netz es für unglücklich hält.',
-              fields: [shot('Screenshot einfügen', 2), line('resultierender output:')],
+              fields: [shot('live-edited', 'Live-Test: veränderter Smiley'), line('resultierender output:')],
               solution: {
                 example: true,
                 text: 'Diese mögliche Veränderung senkt den output auf 0.26. Andere Zeichnungen können zu anderen Werten führen; der Screenshot zeigt nur ein Beispiel.',
@@ -418,7 +418,7 @@ export default {
           questions: [
             {
               id: 'q-shot-test-train-1',
-              fields: [shot('Screenshot', 1)],
+              fields: [shot('train-before-500', 'Training samples – vor dem 500-Epochen-Training')],
               solution: {
                 example: true,
                 text: 'Beispielergebnis vor dem längeren Training. Die dargestellten outputs und der cost-Wert gehören zu diesem konkreten Durchlauf und dürfen abweichen.',
@@ -452,7 +452,7 @@ export default {
           questions: [
             {
               id: 'q-shot-graph',
-              fields: [shot('Screenshot des Trainingsgraphen', 1)],
+              fields: [shot('training-graph-1', 'Trainingsgraph – erstes Training')],
               solution: {
                 example: true,
                 text: 'Im gezeigten Beispiel sinkt cost während des Trainings stark und liegt am Ende ungefähr bei 0.0003. Das zeigt, dass das Netz seine outputs zunehmend an die targets der training samples angepasst hat. Der genaue Kurvenverlauf kann variieren.',
@@ -469,7 +469,7 @@ export default {
           questions: [
             {
               id: 'q-shot-test-train-2',
-              fields: [shot('Screenshot', 1)],
+              fields: [shot('train-after', 'Training samples – nach dem Training')],
               solution: {
                 example: true,
                 text: 'Nach dem Training liegen die outputs der sechs training samples nahe bei ihren targets; alle werden nach der einfachen Farblogik der App korrekt beurteilt. Auch dieser Screenshot ist nur ein mögliches Resultat.',
@@ -519,7 +519,7 @@ export default {
             {
               id: 'q-gen-shot-1',
               prompt: 'Füge einen Screenshot ein:',
-              fields: [shot('Screenshot von test with test data', 1)],
+              fields: [shot('test-first-run', 'Test samples – erster Trainingsdurchlauf')],
               solution: {
                 example: true,
                 text: 'Beispiel für test with test data nach dem ersten selbst durchgeführten Training:',
@@ -529,7 +529,7 @@ export default {
             {
               id: 'q-gen-urteil-1',
               prompt: 'Beurteile die Generalisierungsfähigkeit deines Netzes: Hat es die allgemeine Aufgabe gelernt? Mit welchen samples hat es Mühe?',
-              refs: [{ q: 'q-gen-shot-1', label: 'Dein Test mit test data' }],
+              refs: [{ shot: 'test-first-run', label: 'Test samples – erster Durchlauf' }],
               fields: [area('Dein Urteil (mit Bezug auf einzelne samples):', 4)],
               solution: {
                 example: true,
@@ -546,8 +546,11 @@ export default {
           questions: [
             {
               id: 'q-gen-shot-2',
-              prompt: 'Füge Screenshots beider Tests ein.',
-              fields: [shot('Screenshots von beiden Tests', 2)],
+              prompt: 'Füge die Ergebnisse beider Tests ein:',
+              fields: [
+                shot('train-second-run', 'Training samples – zweiter Durchlauf'),
+                shot('test-second-run', 'Test samples – zweiter Durchlauf'),
+              ],
               solution: {
                 example: true,
                 text: 'test with train data – mögliches Ergebnis:',
@@ -561,7 +564,7 @@ export default {
             {
               id: 'q-urteil-training-2',
               prompt: 'Beurteile den Trainingserfolg dieser Version: Ist die prediction wieder nahe an den targets? Gilt das für alle training samples? Sind die Werte genau gleich wie letztes Mal? Warum (nicht)?',
-              refs: [{ q: 'q-gen-shot-2', label: 'Zweites Training' }],
+              refs: [{ shot: 'train-second-run', label: 'Training samples – zweiter Durchlauf' }],
               fields: [area('Dein Urteil:', 4)],
               solution: {
                 example: true,
@@ -572,7 +575,10 @@ export default {
             {
               id: 'q-urteil-gen-2',
               prompt: 'Beurteile die Generalisierungsfähigkeit dieser Version: Werden jetzt alle samples korrekt beurteilt? Gibt es mit denselben samples Probleme wie vorher? Warum (nicht)?',
-              refs: [{ q: 'q-gen-shot-1', label: 'Erstes Training (test data)' }, { q: 'q-gen-shot-2', label: 'Zweites Training' }],
+              refs: [
+                { shot: 'test-first-run', label: 'Test samples – erster Durchlauf' },
+                { shot: 'test-second-run', label: 'Test samples – zweiter Durchlauf' },
+              ],
               fields: [area('Dein Urteil:', 4)],
               solution: {
                 example: true,
@@ -589,8 +595,11 @@ export default {
           questions: [
             {
               id: 'q-gen-shot-3',
-              prompt: 'Füge Screenshots beider Tests ein.',
-              fields: [shot('Screenshots von beiden Tests', 2)],
+              prompt: 'Füge die Ergebnisse beider Tests ein:',
+              fields: [
+                shot('train-pretrained', 'Training samples – vortrainiertes Netz'),
+                shot('test-pretrained', 'Test samples – vortrainiertes Netz'),
+              ],
               solution: {
                 example: true,
                 text: 'Trainingserfolg (test with train data):',
@@ -604,7 +613,14 @@ export default {
             {
               id: 'q-urteil-vortrainiert',
               prompt: 'Beurteile diesen Durchgang im Vergleich zu deinen selbst durchgeführten Trainings: Sind Trainingserfolg und Generalisierungsfähigkeit vergleichbar? Wo ergeben sich die grössten Unterschiede? Was könnte der Grund dafür sein?',
-              refs: [{ q: 'q-gen-shot-1', label: 'Erstes Training' }, { q: 'q-gen-shot-2', label: 'Zweites Training' }, { q: 'q-gen-shot-3', label: 'Vortrainiert' }],
+              refs: [
+                { shot: 'train-after', label: 'Training samples – nach dem Training' },
+                { shot: 'train-second-run', label: 'Training samples – zweiter Durchlauf' },
+                { shot: 'train-pretrained', label: 'Training samples – vortrainiertes Netz' },
+                { shot: 'test-first-run', label: 'Test samples – erster Durchlauf' },
+                { shot: 'test-second-run', label: 'Test samples – zweiter Durchlauf' },
+                { shot: 'test-pretrained', label: 'Test samples – vortrainiertes Netz' },
+              ],
               fields: [area('Dein Urteil:', 4)],
               solution: {
                 example: true,
@@ -626,7 +642,11 @@ export default {
             {
               id: 'q-gb-immer-gleich',
               prompt: 'Klappt das Generalisieren immer gleich gut? Sind immer dieselben test samples problematisch?',
-              refs: [{ q: 'q-gen-shot-1', label: 'Erstes Training' }, { q: 'q-gen-shot-2', label: 'Zweites Training' }, { q: 'q-gen-shot-3', label: 'Vortrainiert' }],
+              refs: [
+                { shot: 'test-first-run', label: 'Test samples – erster Durchlauf' },
+                { shot: 'test-second-run', label: 'Test samples – zweiter Durchlauf' },
+                { shot: 'test-pretrained', label: 'Test samples – vortrainiertes Netz' },
+              ],
               fields: [area('', 3)],
               solution: {
                 example: true,
@@ -685,7 +705,7 @@ export default {
     {
       id: 'kap-lernkontrolle',
       title: 'Lernkontrolle',
-      numbered: false,
+      assessment: true,
       kicker: 'Exit Ticket',
       blocks: [
         {
@@ -755,7 +775,6 @@ export default {
     {
       id: 'kap-vertiefung',
       title: 'Optionale Vertiefung mit Kurzexperiment',
-      numbered: false,
       optional: true,
       kicker: 'Für Schnelle oder eine zweite Lektion',
       blocks: [
@@ -796,7 +815,15 @@ export default {
           questions: [
             {
               id: 'q-v-belege',
-              fields: [shot('z. B. von data, Trainingsgraph, training-samples-Test, test-samples-Test, ggf. zusätzliche Live-Tests', 8)],
+              prompt: 'Wähle die passenden Ansichten aus und füge jede in das eigene Feld ein:',
+              fields: [
+                shot('best-data', 'Data-Tabelle mit den ergänzten samples'),
+                shot('best-training-graph', 'Trainingsgraph des besten Durchlaufs'),
+                shot('best-train-test', 'Testing results – training samples'),
+                shot('best-test-test', 'Testing results – test samples'),
+                shot('best-live-test-1', 'Zusätzlicher Live-Test 1 (optional)'),
+                shot('best-live-test-2', 'Zusätzlicher Live-Test 2 (optional)'),
+              ],
             },
           ],
         },

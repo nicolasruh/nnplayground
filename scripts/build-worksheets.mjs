@@ -94,6 +94,10 @@ const collectNumbers = (ws, state) => {
         visitBlocks(block.media, chapter, false);
         (block.questions || []).forEach((q) => {
           unique(q.id, 'question');
+          (q.fields || []).filter((field) => field.kind === 'shot').forEach((field) => {
+            unique(field.id, 'screenshot field');
+            state.shotFields.set(field.id, q.id);
+          });
           visitBlocks(q.solution?.blocks, chapter, true);
         });
       } else if (block.type === 'figure' && !inSolution) {
@@ -116,6 +120,7 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
     chapterTerms: new Set(),
     tasks: new Map(),
     figures: new Map(),
+    shotFields: new Map(),
     appRoot: ws.appRoot || '../../',
   };
   collectNumbers(ws, state);
@@ -151,7 +156,7 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
       case 'figure': return renderFigure(block, context.solution);
       case 'table': return renderTable(block, options);
       case 'list': return `<${block.ordered ? 'ol' : 'ul'} class="ws-list">${block.items.map((item) => `<li>${inline(item, options)}</li>`).join('')}</${block.ordered ? 'ol' : 'ul'}>`;
-      case 'goals': return `<ol class="ws-goals">${block.items.map((item) => `<li>${inline(item, options)}</li>`).join('')}</ol>`;
+      case 'goals': return `<ol class="ws-goals">${block.items.map((item) => `<li><span>${inline(item, options)}</span></li>`).join('')}</ol>`;
       case 'profile':
         return `<div class="ws-profile"><label>Name<input type="text" data-profile="name" autocomplete="name" placeholder="Vorname Nachname"></label><label>Partner/in (optional)<input type="text" data-profile="partner" placeholder="Vorname Nachname"></label><p class="ws-profile-note">Die Namen bleiben auf diesem Gerät und erscheinen nur in der Sicherungsdatei und im Ausdruck.</p></div>`;
       case 'task': return renderTask(block, context);
@@ -187,8 +192,11 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
         return `<div class="ws-field" data-kind="text">${label}<textarea id="${domId}" class="ws-input" rows="${field.rows || 3}" data-f="${key}" placeholder="${escAttr(field.placeholder || 'Deine Antwort …')}"></textarea><button type="button" class="ws-clear" data-clear="${key}" hidden>Löschen</button></div>`;
       case 'line':
         return `<div class="ws-field ws-field-line" data-kind="line">${label}<input id="${domId}" class="ws-input" type="text" data-f="${key}" placeholder="${escAttr(field.placeholder || '')}"><button type="button" class="ws-clear" data-clear="${key}" hidden>Löschen</button></div>`;
-      case 'shot':
-        return `<div class="ws-field ws-shot" data-kind="shot" data-f="${key}" data-max="${field.max || 4}">${label || '<span class="ws-label">Screenshot</span>'}<div class="ws-shot-items"></div><div class="ws-drop" tabindex="0" role="group" aria-label="Bild einfügen"><span class="ws-drop-main">Screenshot einfügen</span><span class="ws-drop-sub">In der App «copy to clipboard» klicken, dann hier klicken und <kbd>Strg</kbd>/<kbd>Cmd</kbd> + <kbd>V</kbd> drücken. Oder eine Bilddatei hierher ziehen.</span><span class="ws-drop-buttons"><button type="button" class="ws-btn ws-btn-small" data-shot-act="clipboard">Aus Zwischenablage einfügen</button><button type="button" class="ws-btn ws-btn-small" data-shot-act="file">Datei wählen …</button></span></div><input type="file" accept="image/*" multiple hidden></div>`;
+      case 'shot': {
+        const max = field.max ?? 1;
+        const inputMultiple = max > 1 ? ' multiple' : '';
+        return `<div class="ws-field ws-shot" id="shot-${escAttr(field.id)}" data-kind="shot" data-shot-id="${escAttr(field.id)}" data-shot-label="${escAttr(field.label || 'Screenshot')}" data-f="${key}" data-max="${max}"><span class="ws-label">${inline(field.label || 'Screenshot', { terms: false })}</span><div class="ws-shot-items"></div><div class="ws-drop" tabindex="0" role="group" aria-label="Bild einfügen"><span class="ws-drop-main">Screenshot einfügen</span><span class="ws-drop-sub">In der App «copy to clipboard» klicken, dann hier klicken und <kbd>Strg</kbd>/<kbd>Cmd</kbd> + <kbd>V</kbd> drücken. Oder eine Bilddatei hierher ziehen.</span><span class="ws-drop-buttons"><button type="button" class="ws-btn ws-btn-small" data-shot-act="clipboard">Aus Zwischenablage einfügen</button><button type="button" class="ws-btn ws-btn-small" data-shot-act="file">Datei wählen …</button></span></div><input type="file" accept="image/*"${inputMultiple} hidden></div>`;
+      }
       case 'table': {
         const head = `<tr><th>${inline(field.rowHeader || '', { terms: false })}</th>${field.cols.map((col) => `<th>${inline(col.label, { terms: false })}</th>`).join('')}</tr>`;
         const rows = field.rows.map((row) => `<tr data-row="${row.id}"><th scope="row">${inline(row.label, { terms: false })}</th>${field.cols.map((col) => `<td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="${col.key}" aria-label="${escAttr(`${row.label} – ${col.label}`)}"></td>`).join('')}</tr>`).join('');
@@ -199,16 +207,27 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
   };
 
   const renderQuestion = (q, label) => {
-    (q.refs || []).forEach((ref) => { if (!state.questionIds.has(ref.q)) fail(`Unknown question "${ref.q}" in refs of ${q.id}`); });
+    (q.refs || []).forEach((ref) => {
+      if (ref.shot) {
+        if (!state.shotFields.has(ref.shot)) fail(`Unknown screenshot field "${ref.shot}" in refs of ${q.id}`);
+      } else if (ref.q && !state.questionIds.has(ref.q)) {
+        fail(`Unknown question "${ref.q}" in refs of ${q.id}`);
+      } else if (!ref.q) {
+        fail(`Reference without "shot" or "q" in ${q.id}`);
+      }
+    });
     const refs = (q.refs || []).length ? `<div class="ws-refs" data-refs="${jsonAttr(q.refs)}"></div>` : '';
     const prompt = q.prompt
       ? `<p class="ws-q-prompt">${label ? `<span class="ws-q-label">${label}</span>` : ''}${q.star ? '<span class="ws-star" title="anspruchsvoll">★</span>' : ''}${inline(q.prompt)}</p>`
       : (label ? `<p class="ws-q-prompt"><span class="ws-q-label">${label}</span></p>` : '');
     const check = q.check ? ` data-check="${jsonAttr(q.check)}"` : '';
     const actions = `<div class="ws-actions">${q.check ? '<button type="button" class="ws-btn" data-act="check">Prüfen</button>' : ''}${q.solution ? '<button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span>' : ''}<span class="ws-feedback" role="status" aria-live="polite"></span></div>`;
+    const fields = q.fields || [];
+    const fieldsHtml = fields.map((field, i) => renderField(q, field, i)).join('\n');
+    const pairedShots = fields.length === 2 && fields.every((field) => field.kind === 'shot');
     return `<div class="ws-q" id="${q.id}" data-q="${q.id}"${check}>
       ${prompt}${refs}
-      ${(q.fields || []).map((field, i) => renderField(q, field, i)).join('\n')}
+      ${pairedShots ? `<div class="ws-shot-pair">${fieldsHtml}</div>` : fieldsHtml}
       ${q.fields?.length ? actions : ''}
       ${renderSolution(q)}
     </div>`;
@@ -246,7 +265,7 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
     const number = chapterNumbers.get(chapter.id);
     const kicker = chapter.kicker || [number ? `Kapitel ${number}` : '', chapter.time ? `ca. ${chapter.time}` : ''].filter(Boolean).join(' · ');
     const blocks = (chapter.blocks || []).map((block) => renderBlock(block, { chapter })).join('\n');
-    return `<section class="ws-chapter${chapter.optional ? ' is-optional' : ''}" id="${chapter.id}" data-chapter="${chapter.id}">
+    return `<section class="ws-chapter${chapter.optional ? ' is-optional' : ''}${chapter.assessment ? ' is-assessment' : ''}" id="${chapter.id}" data-chapter="${chapter.id}">
       <header class="ws-chapter-head"><p class="ws-kicker">${esc(kicker)}</p><h2 class="ws-h1">${number ? `<span class="ws-h1-num">${number}</span>` : ''}${inline(chapter.title, { terms: false })}</h2></header>
       ${blocks}
       <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="${chapter.id}">Antworten dieses Kapitels löschen</button></footer>
@@ -264,7 +283,7 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
   const navChapters = ws.chapters.map((chapter) => {
     const number = chapterNumbers.get(chapter.id);
     const list = chapterTasks(chapter.id);
-    return `<li class="ws-nav-chap" data-nav-chap="${chapter.id}">
+    return `<li class="ws-nav-chap${chapter.optional ? ' is-optional' : ''}${chapter.assessment ? ' is-assessment' : ''}" data-nav-chap="${chapter.id}">
       <a class="ws-nav-link" href="#${chapter.id}">${number ? `<span class="ws-nav-num">${number}</span>` : '<span class="ws-nav-num ws-nav-num-plain">•</span>'}<span>${inline(chapter.title, { terms: false })}</span></a>
       ${list.length ? `<div class="ws-chips">${list.map((t) => `<a class="ws-chip" href="#${t.id}" data-nav-task="${t.id}" data-state="empty" title="${escAttr(t.title)}">${t.num}</a>`).join('')}</div>` : ''}
     </li>`;
@@ -302,6 +321,7 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
   <nav class="ws-progress" aria-label="Fortschritt">${segments}</nav>
   <span class="ws-count" id="ws-count" title="Bearbeitete Aufgaben (ohne optionale)">0/${requiredTasks.length}</span>
   <button type="button" class="ws-btn ws-btn-small" data-act="next" title="Zur nächsten offenen Aufgabe">Weiter ▸</button>
+  <button type="button" class="ws-btn ws-btn-small" data-act="screenshots">Screenshots</button>
   <button type="button" class="ws-btn ws-btn-small" data-act="data" id="ws-data-btn">Meine Daten<span class="ws-dirty" hidden title="Seit der letzten Sicherung geändert"></span></button>
   <a class="ws-btn ws-btn-small ws-btn-link" href="${state.appRoot}" target="nnplayground-app" rel="noopener">App ↗</a>
 </header>
@@ -314,7 +334,7 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
       ${navChapters}
     </ol>
     <div class="ws-legend" aria-label="Legende">
-      <span><i data-state="empty"></i>offen</span><span><i data-state="partial"></i>begonnen</span><span><i data-state="filled"></i>beantwortet</span><span><i data-state="done"></i>geprüft</span><span><i data-state="weak"></i>nochmal ansehen</span>
+      <span><i data-state="empty"></i>offen</span><span><i data-state="partial"></i>begonnen</span><span><i data-state="done"></i>erledigt</span><span><i data-state="weak"></i>unsicher</span><span><i data-state="wrong"></i>falsch</span>
     </div>
   </aside>
   <main class="ws-main" id="ws-main">
@@ -347,6 +367,14 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
     </div>
     <p class="ws-dialog-note">Tipp: Speichere die Sicherungsdatei zusätzlich in deiner Cloud oder schicke sie dir selbst. Ohne Sicherung gehen Eingaben verloren, wenn du die Browserdaten löschst.</p>
     <input type="file" accept="application/json,.json" hidden id="ws-import-file">
+    <div class="ws-dialog-foot"><button class="ws-btn">Schliessen</button></div>
+  </form>
+</dialog>
+<dialog class="ws-dialog ws-dialog-gallery" id="ws-screenshots-dialog" aria-labelledby="ws-screenshots-title">
+  <form method="dialog" class="ws-dialog-box">
+    <h2 id="ws-screenshots-title">Meine Screenshots</h2>
+    <p class="ws-dialog-text">Alle eingefügten Screenshots dieses Arbeitsblatts. Wähle «Zur Aufgabe», um zum Upload-Feld zu springen.</p>
+    <div class="ws-screenshot-library" id="ws-screenshot-library"></div>
     <div class="ws-dialog-foot"><button class="ws-btn">Schliessen</button></div>
   </form>
 </dialog>

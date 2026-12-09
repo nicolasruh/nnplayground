@@ -26,7 +26,7 @@ Build: `npm run build:worksheets` (läuft auch bei `npm run build` mit). Lokal a
 ## Aufbau von `content.mjs`
 
 - `intro`: Blöcke vor dem ersten Kapitel (Lernziele, Startklar, Begriffe).
-- `chapters`: Kapitel mit `id`, `title`, `time`, `blocks`. `numbered: false` für Kapitel ohne Nummer, `optional: true` für Vertiefungen (zählen nicht in den Fortschritt).
+- `chapters`: Kapitel mit `id`, `title`, `time`, `blocks`. `numbered: false` für Kapitel ohne Nummer, `assessment: true` für die orange hervorgehobene Lernkontrolle mit eckigerem Symbol, `optional: true` für Vertiefungen (umrandetes Symbol, zählen nicht in den Fortschritt).
 - Blocktypen: `text`, `merke`, `hinweis`, `info`, `list`, `table`, `figure`, `heading`, `goals`, `profile`, `task`.
 - `task` hat `id`, `text`, optional `media` (Abbildungen im Aufgabenkasten) und `questions`. Ohne `questions` erscheint ein «erledigt»-Haken.
 - Aufgaben- und Abbildungsnummern werden automatisch vergeben. Alle `id`s müssen im ganzen Blatt eindeutig sein und sind die Schlüssel der gespeicherten Antworten. Nach dem Einsatz also nicht umbenennen.
@@ -39,16 +39,18 @@ Markup in Texten: `**fett**`, `*kursiv*`, `[[term]]` oder `[[term|Anzeigetext]]`
 {
   id: 'q-architektur',
   prompt: 'Welche Netzwerkarchitektur …?',
-  fields: [line('Layer sizes:')],            // line | area (text) | shot (Screenshots) | resultTable (Tabelle)
+  fields: [line('Layer sizes:')],            // line | area (text) | shot(id, label) | resultTable (Tabelle)
   check: { type: 'numbers', values: [1600, 11, 1], ordered: true, hint: '…' },   // optional, Prüfen-Knopf
-  refs: [{ q: 'q-gen-shot-1', label: 'Erstes Training' }],                       // optional, zeigt frühere Screenshots
+  refs: [{ shot: 'test-first-run', label: 'Testdaten – erster Durchlauf' }],     // optional, zeigt gezielt einen Screenshot
   solution: { text: '…', example: true, blocks: [...], criteria: ['…'] },        // optional
 }
 ```
 
-- **Prüfen** (`check`): `numbers` sucht die erwarteten Zahlen im Antworttext (tolerant bei «17 623», «17'623»). `table` prüft Tabellen: erwartete Werte (`expected`, `tol`) und `consistency: true` (error = output − target). Werte, die vom Projekt abhängen (z. B. `smileys.json`), nach Änderungen am Projekt neu kontrollieren.
+- **Prüfen** (`check`): `numbers` sucht die erwarteten Zahlen im Antworttext (tolerant bei «17 623», «17'623»). `table` prüft Tabellen: erwartete Werte (`expected`, `tol`) und `consistency: true` (error = output − target). Eine erfolgreiche Prüfung setzt die Einschätzung automatisch auf «ja»; eine anschliessende Änderung der Antwort hebt diese Bestätigung wieder auf. Werte, die vom Projekt abhängen (z. B. `smileys.json`), nach Änderungen am Projekt neu kontrollieren.
 - **Musterlösung** erscheint erst, wenn etwas eingegeben wurde. `example: true` markiert Lösungen, die vom Zufall abhängen («dein Ergebnis darf abweichen»). `criteria` werden als Checkliste zum Abhaken gezeigt. Danach schätzen sich die SuS selbst ein (ja / teilweise / noch nicht).
-- **Screenshots**: Einfügen per Knopf «Aus Zwischenablage einfügen» (Clipboard API, Chrome/Edge fragen einmal nach Erlaubnis), per Strg/Cmd+V in das fokussierte gestrichelte Feld (die App kopiert Ergebnisse mit «copy to clipboard»), Drag & Drop oder Dateiauswahl. Bilder werden auf max. 1600 px verkleinert und in IndexedDB gespeichert. Mit `refs` binden spätere Aufgaben frühere Screenshots als Vorschau ein.
+- **Screenshots**: `shot(id, label)` vergibt eine eindeutige, stabile ID und einen vorgegebenen Namen; jedes Feld nimmt standardmässig genau ein Bild auf. Wenn eine Aufgabe mehrere Bilder braucht, bekommt jedes Bild ein eigenes `shot`-Feld. Einfügen per Knopf «Aus Zwischenablage einfügen» (Clipboard API, Chrome/Edge fragen einmal nach Erlaubnis), per Strg/Cmd+V in das fokussierte gestrichelte Feld, Drag & Drop oder Dateiauswahl. Bilder werden auf max. 1600 px verkleinert und in IndexedDB gespeichert.
+- Mit `refs: [{ shot: 'screenshot-id', label: '…' }]` bindet eine spätere Frage gezielt nur die genannten Screenshots als Vorschau ein. Bilder aus derselben Aufgabe oder der unmittelbar vorherigen Teilfrage werden nicht erneut angezeigt. Weiter zurückliegende Vergleiche bleiben erhalten. Zwei Screenshot-Felder einer Frage stehen auf ausreichend breiten Bildschirmen nebeneinander. Die Schaltfläche «Screenshots» oben öffnet eine Übersicht der eingefügten Bilder mit direktem Sprung zum jeweiligen Upload-Feld.
+- **Navigationsfarben**: offen (grau), begonnen ohne Einschätzung (hellblau), «ja»/erledigt (grün), «teilweise»/unsicher (orange), «noch nicht»/falsch (rot). Bei mehreren Teilfragen gilt: Rot hat Vorrang vor Orange; Grün erscheint erst, wenn alle Teilfragen mit «ja» bewertet sind. Ansonsten bleibt die begonnene Aufgabe hellblau. Aufgaben ohne Fragen werden mit dem «erledigt»-Haken grün.
 
 ## Speicherung und Sicherung
 

@@ -1,0 +1,234 @@
+# NNPlayground: Projektkontext
+
+Stand: 9. Dezember 2026. Diese Datei beschreibt die wesentlichen Eckpunkte
+der App und der Online-Arbeitsblätter. Massgeblich sind der aktuelle Quellcode
+und die Detailanleitung in [worksheets/README.md](worksheets/README.md).
+
+## 1. Zweck und didaktischer Ansatz
+
+NNPlayground macht neuronale Netze durch eigenes Experimentieren verständlich:
+Architektur und Daten untersuchen, Vorhersagen beobachten, trainieren und
+Trainingserfolg von Generalisierung unterscheiden.
+
+Das Projekt besteht aus zwei zusammengehörenden, statisch auslieferbaren Teilen:
+
+- **App:** interaktive Visualisierung und Training neuronaler Netze im Browser.
+- **Arbeitsblätter:** eigenständige Lernseiten mit Aufgaben, Antworten,
+  Screenshots, Musterlösungen und Selbsteinschätzung.
+
+Es gibt keinen eigenen Anwendungsserver und für die Arbeitsblätter keinen Login.
+Die App verwendet überwiegend englische Oberflächenbegriffe; die Arbeitsblätter
+sind deutsch und greifen diese Begriffe gezielt auf. Der Infotext der App ist
+auf Deutsch und Englisch verfügbar.
+
+## 2. Technik und zentrale Dateien der App
+
+Die App verwendet TypeScript, direktes DOM-Handling, HTML, CSS und Canvas.
+Webpack mit ts-loader erzeugt das Browser-Bundle; es gibt kein React-/Vue-Framework.
+
+| Bereich | Einstieg |
+| --- | --- |
+| Oberfläche und Einbindung | [index.html](index.html), [main.css](main.css) |
+| Anwendungszustand, UI-Ereignisse und Projektverwaltung | [src/index.ts](src/index.ts) |
+| Netzwerkvisualisierung | [src/Visualizer.ts](src/Visualizer.ts) |
+| Netzwerkkern, Neuronen, Verbindungen und Sample-Auswahl | [src/neuralNetwork/](src/neuralNetwork/) |
+| Tabellen, Berechnungen und Rendering-Helfer | [src/ui/](src/ui/) |
+| Controller für Inspect- und Testing-Overlays | [src/features/](src/features/) |
+| Mitgelieferte Projekte | [Projekts/](Projekts/) |
+
+Ein grosser Teil der App-Integration liegt weiterhin in src/index.ts.
+Bei Erweiterungen vorhandene Helfer und Controller nutzen, statt Berechnungen
+oder Rendering-Logik zusätzlich zu duplizieren.
+
+Bootstrap, MathJax und Plotly werden in index.html extern eingebunden;
+auch ein Analytics-Skript ist vorhanden. Statisches Hosting bedeutet daher
+nicht automatisch vollständige Offline-Verfügbarkeit oder externe Request-Freiheit.
+
+## 3. Funktionen und fachliche Konventionen
+
+- Veränderbare Netzwerkarchitektur mit Input-, Hidden- und Output-Schichten.
+- Vollständig verbundene Feedforward-Netze mit Bias und Sigmoid-Aktivierung.
+- Forward Propagation sowie Training durch Backpropagation mit Learning Rate
+  und Momentum; Einzel-Sample-Training und Training über Epochen.
+- Eine Epoche verarbeitet die als Training markierten Samples in zufälliger
+  Reihenfolge. Test-Samples werden nicht zum Training verwendet.
+- Datenbearbeitung über Tabellen und visuelle Pixel-Eingabe; eigene Samples
+  und manuelle Live-Eingaben.
+- Testing für Trainings- oder Testdaten mit Output, Target, Fehler und
+  zusammengefasster Performance.
+- Inspect-Ansichten für Aktivierungen, PCA in 2D/3D und Nachbarschaftsanalysen.
+- Trainingsgraph sowie Kopieren von Ergebnisansichten als Screenshot.
+- Laden und Speichern von Projekten über JSON.
+
+Wichtige Begriffsdefinitionen müssen in App, Infotext, Screenshots und Aufgaben
+konsistent bleiben:
+
+- `error = output - target`: gerichtete Abweichung eines Output-Neurons.
+- `loss = 0.5 * sum(error_i ** 2)`: Fehlerwert eines Samples.
+- `cost`: durchschnittlicher Loss über die jeweils betrachteten Samples.
+- Gute Ergebnisse auf Trainingsdaten belegen noch keine gute Generalisierung.
+- Durch Zufallsgewichte und zufällige Sample-Reihenfolge variieren Resultate.
+  Musterlösungen mit konkreten Trainingsergebnissen sind deshalb Beispiele,
+  keine universell erwarteten Zahlenwerte.
+
+## 4. Projektformat und Beispielprojekte
+
+Das JSON-Projektformat enthält:
+
+- `projectType`: optionaler Projekttyp.
+- `architecture`: `inputSize`, `hiddenSizes`, `outputSize`.
+- `learning`: `rate`, `momentum`, `epochs`.
+- `data.samples`: Samples als `[inputWerte, targetWerte, [trainSample]]`.
+- `data.targetLabels`: optionale Beschriftungen der Targets.
+- `weights`: dreidimensionales Array je Schichtübergang, Zielneuron und
+  eingehendem Gewicht; inklusive Bias-Gewicht.
+
+Beispiele sind basic, perceptron, XOR, kleine Pixelraster, Smileys, MNIST-mini
+und QuickDraw mit fünf Kategorien. Sie werden aus Projekts/ eingebunden.
+
+Das Smileys-Projekt ist die Grundlage des ersten Arbeitsblatts:
+40 x 40 Pixel ergeben 1600 Inputs, dazu kommen 11 Hidden-Neuronen und ein Output.
+Die Targets stehen für glücklich (1), nicht glücklich (0) oder neutral (0.5).
+Das mitgelieferte Projekt enthält bereits trainierte Gewichte.
+
+## 5. Arbeitsblätter: Quellen und Generierung
+
+Das erste Blatt heisst **«Erkennt ein Netz ein Lächeln?»**. Es führt durch
+Oberfläche, Daten, Netzwerkverarbeitung, Training, Performance und Generalisierung.
+Es ist auf ungefähr 90 Minuten und die 11./12. Klasse ausgelegt.
+
+| Datei/Ordner | Aufgabe |
+| --- | --- |
+| [worksheets/ab_smileys/content.mjs](worksheets/ab_smileys/content.mjs) | Inhalt und Struktur des Smileys-Arbeitsblatts |
+| [worksheets/ab_smileys/img/](worksheets/ab_smileys/img/) | Abbildungen und Musterlösungs-Screenshots |
+| [worksheets/shared/worksheet.js](worksheets/shared/worksheet.js) | Speicherung, Prüfungen, Bewertung, Screenshots, Navigation und Export |
+| [worksheets/shared/worksheet.css](worksheets/shared/worksheet.css) | Gemeinsames responsives Layout |
+| [worksheets/shared/glossary.json](worksheets/shared/glossary.json) | Fachbegriffe und Verweise zum Infotext |
+| [scripts/build-worksheets.mjs](scripts/build-worksheets.mjs) | Generator für alle Arbeitsblatt-Ordner mit content.mjs |
+
+**Generierte worksheets/<name>/index.html nicht von Hand bearbeiten.**
+Inhalte werden in content.mjs geändert, gemeinsame Darstellung und Verhalten
+in den shared-Dateien. Danach das Arbeitsblatt neu bauen.
+
+Ein neues Blatt erhält einen eigenen Ordner mit content.mjs und ggf. img/.
+Aufgaben- und Abbildungsnummern erzeugt der Generator automatisch.
+Arbeitsblatt-, Aufgaben-, Fragen- und Screenshot-IDs sind stabile Schlüssel;
+nach einem produktiven Einsatz dürfen sie nicht unbedacht umbenannt werden.
+
+## 6. Aufgaben, Glossar und Bewertung
+
+Inhalte bestehen aus `intro`, `chapters`, Blöcken, Aufgaben und Teilfragen.
+Felder unterstützen einzeilige Antworten, Freitext, Ergebnistabellen und Bilder.
+
+- `[[term]]` verknüpft einen Begriff mit dem Glossar; `[[term|Text]]` ändert
+  den Anzeigetext und `[[!term]]` erzwingt die Verknüpfung.
+- `{{ref:task-id}}` und `{{fig:figure-id}}` erzeugen nummerierte Verweise.
+- `[Text](app:#anker)` verlinkt auf die passende Stelle in der App.
+- Glossar-Popover enthalten eine Kurzdefinition und einen Auszug aus dem
+  deutschen Infotext.
+- Musterlösungen werden erst nach einer eigenen Eingabe freigeschaltet.
+  Beispielresultate sind entsprechend gekennzeichnet.
+- «Prüfen» unterstützt Zahlenantworten und Tabellen, einschliesslich
+  Konsistenzprüfung von `error = output - target`.
+- Eine erfolgreiche Prüfung setzt die Einschätzung automatisch auf «ja».
+  Eine anschliessende Antwortänderung hebt die automatische Bestätigung auf.
+
+Die Navigation verwendet fünf Zustände:
+
+| Zustand | Farbe | Bedeutung |
+| --- | --- | --- |
+| offen | Grau | Noch keine Eingabe |
+| begonnen | Hellblau | Eingabe vorhanden, noch nicht vollständig eingeschätzt |
+| erledigt | Grün | Einschätzung «ja» |
+| unsicher | Orange | Einschätzung «teilweise» |
+| falsch | Rot | Einschätzung «noch nicht» |
+
+Bei mehreren Teilfragen hat Rot Vorrang vor Orange. Grün erscheint erst,
+wenn alle Teilfragen positiv eingeschätzt sind. Ohne negative Einschätzung,
+aber mit noch offenen Teilfragen bleibt die Aufgabe hellblau.
+Aufgaben ohne Fragen erhalten einen «erledigt»-Haken.
+
+Im Smileys-Blatt ist Kapitel 7 die orange hervorgehobene Lernkontrolle mit
+eckigerem Symbol (`assessment: true`). Kapitel 8 ist die optionale Vertiefung
+mit rundem, blau umrandetem Symbol (`optional: true`); optionale Aufgaben
+zählen nicht zum regulären Fortschritt.
+
+## 7. Screenshot-Konzept
+
+- Ein `shot(id, label)`-Feld fordert genau ein Bild mit vorgegebenem Namen.
+  Für mehrere Ansichten gibt es getrennte Felder.
+- Zwei Screenshot-Felder derselben Frage stehen auf breiten Displays
+  nebeneinander und auf schmalen Displays untereinander.
+- Einfügen per Clipboard-Schaltfläche, Strg/Cmd+V, Drag-and-drop oder Dateiauswahl.
+- Bilder werden auf maximal 1600 Pixel Breite verkleinert.
+- `refs: [{ shot: 'screenshot-id', label: '...' }]` bindet gezielt frühere
+  Bilder als Vergleich ein, nicht pauschal alle Bilder einer Frage.
+- Bilder aus derselben Aufgabe oder der unmittelbar vorherigen Teilfrage
+  werden nicht zusätzlich wiederholt. Ältere Vergleichsbilder bleiben erhalten.
+- «Screenshots» öffnet die Übersicht aller eingefügten Bilder mit Namen,
+  Vorschau, Vergrösserung und Sprung zum jeweiligen Upload-Feld.
+
+## 8. Speicherung und Datenschutz der Arbeitsblätter
+
+- Antworten, Namen und Status: `localStorage`, Schlüssel `nnpws:<id>:v1`.
+- Bilder: IndexedDB-Datenbank `nnpws`.
+- «Meine Daten» exportiert und importiert Antworten samt Bildern als JSON
+  im Format `nnplayground-worksheet`, Version 1.
+- Keine serverseitige Abgabe und keine automatische Übertragung dieser
+  Arbeitsblatt-Antworten an eine Lehrperson.
+- Daten sind an Gerät, Browserprofil und Origin gebunden. Insbesondere
+  localhost und 127.0.0.1 haben getrennte Speicherstände.
+- Browserdaten sind kein dauerhaftes Backup. Regelmässige Datei-Sicherungen
+  sind wichtig; Löschen und Rückgängig-Funktionen sind vorhanden.
+- Testdaten bei Bedarf gezielt über «Meine Daten > Alles löschen» entfernen,
+  nicht automatisch beim Laden der Seite.
+
+## 9. Infotexte und Build-Abhängigkeiten
+
+[infotext_de.html](infotext_de.html) und [infotext_en.html](infotext_en.html)
+sind die Quellen der zweisprachigen App-Erklärungen.
+[scripts/build-infotext.mjs](scripts/build-infotext.mjs) erzeugt daraus den
+markierten Infotext-Bereich in index.html. Die Überschriften-IDs und ihre
+Struktur müssen zwischen den Sprachversionen übereinstimmen.
+
+Der Arbeitsblatt-Generator liest Glossareinträge und Auszüge aus
+infotext_de.html. Änderungen an Abschnitts-IDs oder Glossarbegriffen müssen
+deshalb mit Arbeitsblättern und App-Verweisen abgestimmt werden.
+
+## 10. Entwicklung und Prüfung
+
+Nach dem Klonen: `npm install`. Die verfügbaren Skripte stehen in
+[package.json](package.json).
+
+| Befehl | Wirkung |
+| --- | --- |
+| `npm start` | Vollständiger Build, danach Webserver auf Port 8080 |
+| `npm run dev` | Webpack-Watcher und Webserver auf Port 8080 |
+| `npm run build` | Infotext, Arbeitsblätter und Produktions-Bundle bauen |
+| `npm run build:worksheets` | Nur Arbeitsblätter neu generieren |
+| `npm run check:unused` | TypeScript-Prüfung mit unbenutzten Variablen/Parametern |
+
+Lokal: App unter `http://localhost:8080/`, erstes Arbeitsblatt unter
+`http://localhost:8080/worksheets/ab_smileys/`.
+
+Der Entwicklungs-Watcher baut nur das TypeScript-Bundle. Änderungen an
+Arbeitsblatt-Inhalten und Infotext-Quellen benötigen den jeweiligen Build.
+Es gibt derzeit kein npm-test-Skript. Für Verhaltensänderungen gezielt im
+Browser prüfen: Bewertung und Navigation, Speicherung nach Neuladen,
+Screenshot-Zuordnung und responsive Darstellung.
+
+## 11. Deployment und Grenzen
+
+[.github/workflows/deploy-gh-pages.yml](.github/workflows/deploy-gh-pages.yml)
+baut bei Push auf main oder manuellem Start und veröffentlicht App und
+Arbeitsblätter über GitHub Pages:
+`https://nicolasruh.github.io/nnplayground/`.
+Die Haupt-README verweist ausserdem auf `https://nnplayground.com`.
+
+Das Pages-Artefakt enthält index.html, main.css, favicon.ico, dist/,
+Projekts/ und worksheets/. Ein Docker-/nginx-Setup existiert ebenfalls,
+kopiert derzeit aber nicht die Arbeitsblätter in das finale Image.
+
+Noch nicht umgesetzt sind eine Lehreransicht zum Einlesen mehrerer
+Arbeitsblatt-Sicherungen, Zeitmessung pro Kapitel und Screenshot-Annotationen.
+Für diese Erweiterungen gibt es noch keinen serverseitigen Unterbau.
