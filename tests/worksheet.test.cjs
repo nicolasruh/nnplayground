@@ -8,10 +8,10 @@ const html = fs.readFileSync('worksheets/ab_smileys/index.html', 'utf8');
 const script = fs.readFileSync('worksheets/shared/worksheet.js', 'utf8');
 const key = 'nnpws:smileys:v1';
 
-function worksheet({ state, database = true } = {}) {
-  const dom = new JSDOM(html, { url: 'http://example.test/worksheets/ab_smileys/', runScripts: 'outside-only', pretendToBeVisual: true });
+function worksheet({ state, database = true, markup = html, directory = 'ab_smileys', storageKey = key } = {}) {
+  const dom = new JSDOM(markup, { url: `http://example.test/worksheets/${directory}/`, runScripts: 'outside-only', pretendToBeVisual: true });
   const { window } = dom;
-  if (state) window.localStorage.setItem(key, JSON.stringify(state));
+  if (state) window.localStorage.setItem(storageKey, JSON.stringify(state));
   if (database) window.indexedDB = new IDBFactory();
   window.CSS = { escape: (value) => value };
   window.URL.createObjectURL = () => 'blob:test';
@@ -73,7 +73,69 @@ test('worksheet glossary distinguishes bias nodes from model bias', () => {
   }
 });
 
-test('AB Gewichte opens its sigmoid graph in place and follows pointer and keyboard input', () => {
+test('worksheet names are consistent without changing saved-data IDs', () => {
+  for (const [directory, name, id] of [
+    ['ab_smileys', 'AB1_smileys', 'smileys'],
+    ['ab_perceptron', 'AB2_perceptron', 'perceptron-weights'],
+  ]) {
+    const markup = fs.readFileSync(`worksheets/${directory}/index.html`, 'utf8');
+    const dom = new JSDOM(markup);
+    assert.equal(dom.window.document.querySelector('.ws-top-title strong').textContent, name);
+    assert.equal(dom.window.document.body.dataset.wsId, id);
+    assert.ok(dom.window.document.title.startsWith(`${name} · `));
+    dom.window.close();
+  }
+});
+
+test('new worksheets save answers and show their model solutions independently', async () => {
+  for (const [directory, id, questionId] of [
+    ['ab_training', 'training', 'q-ausgangswerte'],
+    ['ab_hiddenlayers', 'hiddenlayers', 'q-hidden-werte'],
+  ]) {
+    const markup = fs.readFileSync(`worksheets/${directory}/index.html`, 'utf8');
+    const storageKey = `nnpws:${id}:v1`;
+    const dom = worksheet({ markup, directory, storageKey });
+    const { window } = dom;
+    const question = window.document.getElementById(questionId);
+    const solutionButton = question.querySelector('[data-act="solution"]');
+    assert.equal(window.document.body.dataset.wsId, id);
+    assert.equal(solutionButton.disabled, true);
+    input(window, question.querySelector('.ws-cell'), '0.5');
+    assert.equal(solutionButton.disabled, false);
+    solutionButton.click();
+    assert.equal(question.querySelector('[data-solution]').hidden, false);
+    question.querySelector('.ws-sc[data-sc="yes"]').click();
+    await waitFor(() => window.localStorage.getItem(storageKey) !== null);
+    const saved = JSON.parse(window.localStorage.getItem(storageKey));
+    const reloaded = worksheet({ markup, directory, storageKey, state: saved });
+    assert.equal(reloaded.window.document.getElementById(questionId).querySelector('.ws-cell').value, '0.5');
+    assert.equal(reloaded.window.document.getElementById(questionId).querySelector('.ws-rating').textContent, 'Einschätzung: ja');
+    reloaded.window.close();
+    dom.window.close();
+  }
+});
+
+test('AB4 keeps both XOR experiment tables independently and renders the example solution table', async () => {
+  const markup = fs.readFileSync('worksheets/ab_hiddenlayers/index.html', 'utf8');
+  const storageKey = 'nnpws:hiddenlayers:v1';
+  const options = { markup, directory: 'ab_hiddenlayers', storageKey };
+  const dom = worksheet(options);
+  const { window } = dom;
+  const tables = window.document.querySelectorAll('#q-xor-versuche .ws-grid');
+  assert.equal(tables.length, 2);
+  input(window, tables[0].querySelector('.ws-cell'), '0.17');
+  input(window, tables[1].querySelector('.ws-cell'), '0.29');
+  await waitFor(() => window.localStorage.getItem(storageKey) !== null);
+  const saved = JSON.parse(window.localStorage.getItem(storageKey));
+  const reloaded = worksheet({ ...options, state: saved });
+  const restored = reloaded.window.document.querySelectorAll('#q-xor-versuche .ws-grid');
+  assert.deepEqual(Array.from(restored, (table) => table.querySelector('.ws-cell').value), ['0.17', '0.29']);
+  assert.equal(reloaded.window.document.querySelectorAll('#q-hidden-werte [data-solution] table tbody tr').length, 4);
+  reloaded.window.close();
+  dom.window.close();
+});
+
+test('AB2_perceptron opens its sigmoid graph in place and follows pointer and keyboard input', () => {
   const content = fs.readFileSync('worksheets/ab_perceptron/index.html', 'utf8');
   const dom = new JSDOM(content, { url: 'http://example.test/worksheets/ab_perceptron/', runScripts: 'outside-only' });
   const { window } = dom;

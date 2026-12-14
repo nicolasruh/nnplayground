@@ -17,8 +17,8 @@ const question = (id, prompt, fields, solution, check) => ({ id, prompt, fields,
 
 export default {
   id: 'perceptron-weights',
-  label: 'Arbeitsblatt 2',
-  shortTitle: 'AB Gewichte',
+  label: 'AB2_perceptron',
+  shortTitle: 'AB2_perceptron',
   brand: 'NN Playground',
   title: 'Wie entscheidet ein Neuron?',
   subtitle: 'Gewichte, Bias-Knoten und Aktivierungsfunktion im Perceptron',

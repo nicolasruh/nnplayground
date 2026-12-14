@@ -1,4 +1,4 @@
-# Erkennt ein Netz ein Lächeln?
+# AB1_smileys · Erkennt ein Netz ein Lächeln?
 
 ## Erstkontakt mit NNPlayground und dem Projekt «smileys»
 

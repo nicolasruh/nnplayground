@@ -9,8 +9,8 @@ Diese Planung wurde als Ausgangspunkt in das Projekt übernommen. Das
 bestehende AB 1 ist auf ca. 90 Minuten ausgelegt; die Angabe von ca. 45 Minuten
 ist der grundsätzliche Richtwert für die weiteren Blätter. AB 1 und AB 2 sind
 als Online-Versionen veröffentlicht. Beide haben
-Inhaltsfassungen für [Smileys](ab_smileys/AB1_smileys.md) und
-[Gewichte](ab_perceptron/AB2_perceptron.md); der Zeitbedarf von AB 2 ist noch
+Inhaltsfassungen [AB1_smileys](ab_smileys/AB1_smileys.md) und
+[AB2_perceptron](ab_perceptron/AB2_perceptron.md); der Zeitbedarf von AB 2 ist noch
 nicht im Unterricht erprobt. Gemeinsamer Projektkontext und technische Grundlagen stehen in
 [context.md](../context.md), Hinweise zur Umsetzung in [README.md](README.md).
 
@@ -40,7 +40,7 @@ Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 
 ## Vorläufige Reihe
 
-### AB 1 – Erstkontakt: Was macht ein neuronales Netz?
+### AB1_smileys – Erkennt ein Netz ein Lächeln?
 
 **Status:** vorläufig abgeschlossen; umgesetzt mit dem Smiley-Projekt.
 
@@ -59,7 +59,7 @@ Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 
 ---
 
-### AB 2 – Gewichte: Wie entsteht eine Entscheidung?
+### AB2_perceptron – Wie entscheidet ein Neuron?
 
 **Status:** Erste Online-Version; Pflichtteil auf ca. 45 Minuten angelegt, mit optionalen Vertiefungen. Erprobung und allfällige Anpassung stehen noch aus.
 
@@ -84,7 +84,10 @@ Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 
 ---
 
-### AB 3 – Lernen: Wie findet das Netz seine Gewichte selbst?
+### AB3_training – Wie lernt ein Netz aus Beispielen?
+
+**Status:** [AB3_training](ab_training/AB3_training.md) liegt als erste lokale
+Online-Version vor; noch nicht veröffentlicht oder im Unterricht erprobt.
 
 **Leitproblem:** Wenn wir die Gewichte nicht selbst einstellen: Wie verändert das Netz sie – und warum kann das Lernen eines Beispiels ein anderes Beispiel wieder verschlechtern?
 
@@ -100,14 +103,18 @@ Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 
 **Mögliche Erweiterung:** Einfluss der Learning Rate; mathematischer Exkurs zu Gradient beziehungsweise partiellen Ableitungen.
 
-**Offene Punkte:**
-
-- Am AND/OR-Projekt weiterarbeiten oder ein eigenes Minimalprojekt verwenden?
-- Wie viel Backpropagation soll im Pflichtteil erklärt werden?
+**Stand des Vorschlags:** Das vorhandene Perceptron-Projekt dient als
+eigenständiger Einstieg. Ein Gewichtsschritt wird konkret berechnet;
+Backpropagation wird darüber hinaus ohne Ableitungen erklärt. Zeitbedarf und
+Verständlichkeit sind noch zu erproben.
 
 ---
 
-### AB 4 – Grenzen der Architektur: Warum lernt das Netz XOR nicht?
+### AB4_hiddenlayers – Wozu braucht ein Netz Hidden Layers?
+
+**Status:** [AB4_hiddenlayers](ab_hiddenlayers/AB4_hiddenlayers.md) liegt als
+erste lokale Online-Version vor; noch nicht veröffentlicht oder im Unterricht
+erprobt.
 
 **Leitproblem:** AND und OR funktionieren. Warum scheitert dasselbe Netz bei XOR trotz vieler Trainingsversuche?
 
@@ -122,10 +129,10 @@ Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 
 **Mögliche Erweiterung:** Ein gemeinsames Netz mit mehreren Outputs für AND, OR, XOR und eventuell NOT.
 
-**Offene Punkte:**
-
-- Soll die lineare Trennbarkeit grafisch beziehungsweise geometrisch erklärt werden?
-- Wie lange darf das produktive Scheitern dauern, ohne frustrierend zu werden?
+**Stand des Vorschlags:** Der Pflichtteil vergleicht Trainingsexperimente und
+untersucht ein vorgegebenes XOR-Netz als Ausweichlösung. Die geometrische
+Erklärung ist optional; die Zahl der Fehlversuche ist begrenzt. Zeitbedarf und
+Umsetzbarkeit sind noch zu erproben.
 
 ---
 

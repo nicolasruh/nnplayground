@@ -2,10 +2,10 @@
 
 ## Arbeitsblätter
 
-- **AB 1 – Erkennt ein Netz ein Lächeln?**
+- **AB1_smileys – Erkennt ein Netz ein Lächeln?**
   [Online-Version](https://nicolasruh.github.io/nnplayground/worksheets/ab_smileys/) ·
   Markdown-Kopie: `AB1_smileys_KOC.md`
-- **AB 2 – Wie entscheidet ein Neuron?**
+- **AB2_perceptron – Wie entscheidet ein Neuron?**
   [Online-Version](https://nicolasruh.github.io/nnplayground/worksheets/ab_perceptron/) ·
   Markdown-Kopie: `AB2_perceptron_KOC.md`
 

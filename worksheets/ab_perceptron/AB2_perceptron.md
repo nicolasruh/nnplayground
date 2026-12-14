@@ -1,4 +1,4 @@
-# Wie entscheidet ein Neuron?
+# AB2_perceptron · Wie entscheidet ein Neuron?
 
 ## Gewichte, Bias-Knoten und Aktivierungsfunktion im Perceptron
 

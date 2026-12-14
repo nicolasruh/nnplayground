@@ -24,8 +24,8 @@ const solutionTable = (rows, caption) => ({ type: 'table', caption, head: ['samp
 
 export default {
   id: 'smileys',
-  label: 'Arbeitsblatt 1',
-  shortTitle: 'AB Smileys',
+  label: 'AB1_smileys',
+  shortTitle: 'AB1_smileys',
   brand: 'NN Playground',
   title: 'Erkennt ein Netz ein Lächeln?',
   subtitle: 'Erstkontakt mit NNPlayground und dem Projekt «smileys»',
