@@ -284,8 +284,10 @@ Die Haupt-README verweist ausserdem auf `https://nnplayground.com`.
 
 Das Pages-Artefakt enthält index.html, main.css, favicon.ico, dist/,
 Projekts/ und worksheets/. Das Docker-/nginx-Setup liefert dieselben
-Bestandteile aus. Beide Buildwege verwenden Node 20; Pages prüft zusätzlich
-TypeScript und die Regressionstests.
+Bestandteile aus. Beide Buildwege verwenden Node 24; Pages prüft zusätzlich
+TypeScript und die Regressionstests. Dependabot schlägt monatlich Updates für
+GitHub Actions und Docker-Images vor. Bei einem Node-Versionswechsel müssen
+Workflow und Docker-Build weiterhin miteinander abgeglichen werden.
 
 Noch nicht umgesetzt sind eine Lehreransicht zum Einlesen mehrerer
 Arbeitsblatt-Sicherungen, Zeitmessung pro Kapitel und Screenshot-Annotationen.
