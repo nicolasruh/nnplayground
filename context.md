@@ -1,6 +1,6 @@
 # NNPlayground: Projektkontext
 
-Stand: 9. Dezember 2026. Diese Datei beschreibt die wesentlichen Eckpunkte
+Stand: 14. Dezember 2026. Diese Datei beschreibt die wesentlichen Eckpunkte
 der App und der Online-Arbeitsblätter. Massgeblich sind der aktuelle Quellcode
 und die Detailanleitung in [worksheets/README.md](worksheets/README.md).
 
@@ -110,7 +110,9 @@ Das mitgelieferte Projekt enthält bereits trainierte Gewichte.
 
 Das erste Blatt heisst **«Erkennt ein Netz ein Lächeln?»**. Es führt durch
 Oberfläche, Daten, Netzwerkverarbeitung, Training, Performance und Generalisierung.
-Es ist auf ungefähr 90 Minuten und die 11./12. Klasse ausgelegt.
+Die Blätter richten sich an die 11./12. Klasse; ihre Kernteile sollen auch für
+eher langsam arbeitende Lernende in etwa 90 Minuten bearbeitbar sein, mit
+zusätzlichen optionalen Vertiefungen. Die Zeitplanung ist noch zu erproben.
 
 Dieser Projektkontext hält die gemeinsamen Grundlagen von App und Arbeitsblättern
 fest. Die didaktische Reihenplanung und die Detailentwürfe einzelner Blätter
@@ -119,9 +121,14 @@ liegen unter worksheets/:
 - [worksheets/arbeitsplanung.md](worksheets/arbeitsplanung.md): Überblick über
   die Reihe, Leitfragen und offene übergreifende Entscheidungen.
 - [worksheets/ab_perceptron/AB2_perceptron.md](worksheets/ab_perceptron/AB2_perceptron.md):
-  Inhaltsfassung des zweiten Blatts zu Gewichten, Bias-Knoten und Aktivierung;
-  die erste Online-Version liegt in
+  Inhaltsfassung des zweiten Blatts zu Gewichten, Bias-Knoten und Aktivierung,
+  zu XOR und Hidden Layers sowie optionalen Vertiefungen;
+  die technische Quelle der Online-Version liegt in
   [worksheets/ab_perceptron/content.mjs](worksheets/ab_perceptron/content.mjs).
+- [worksheets/ab_training/AB3_training.md](worksheets/ab_training/AB3_training.md):
+  eigenständiges Blatt zu Training, Gradient Descent und verschiedenen
+  Trainingsverläufen sowie Sichern und Wiederherstellen von Gewichten; technische Quelle in
+  [worksheets/ab_training/content.mjs](worksheets/ab_training/content.mjs).
 - [worksheets/ab_smileys/AB1_smileys.md](worksheets/ab_smileys/AB1_smileys.md):
   Inhaltsfassung des ersten Blatts einschliesslich Musterlösungen.
 - [worksheets/ab_smileys/AB1_NNPlayground_Smileys_v9_L.docx](worksheets/ab_smileys/AB1_NNPlayground_Smileys_v9_L.docx):

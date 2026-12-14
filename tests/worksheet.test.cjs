@@ -87,10 +87,25 @@ test('worksheet names are consistent without changing saved-data IDs', () => {
   }
 });
 
+test('revised worksheets allocate 90 minutes to core work and retain the intended optional chapters', async () => {
+  const perceptron = (await import('../worksheets/ab_perceptron/content.mjs')).default;
+  const training = (await import('../worksheets/ab_training/content.mjs')).default;
+  for (const sheet of [perceptron, training]) {
+    const core = sheet.chapters.filter((chapter) => !chapter.optional);
+    assert.equal(core.reduce((sum, chapter) => sum + Number.parseInt(chapter.time, 10), 0), 90);
+  }
+  assert.notEqual(perceptron.chapters.find((chapter) => chapter.id === 'kap-xor').optional, true);
+  assert.notEqual(perceptron.chapters.find((chapter) => chapter.id === 'kap-xor-hidden').optional, true);
+  assert.equal(perceptron.chapters.find((chapter) => chapter.id === 'kap-xor-geometrie').optional, true);
+  assert.equal(perceptron.chapters.find((chapter) => chapter.id === 'kap-logische-funktionen').optional, true);
+  assert.equal(training.chapters.find((chapter) => chapter.id === 'kap-smileys').optional, true);
+  assert.notEqual(training.chapters.find((chapter) => chapter.id === 'kap-gradient').optional, true);
+});
+
 test('new worksheets save answers and show their model solutions independently', async () => {
   for (const [directory, id, questionId] of [
     ['ab_training', 'training', 'q-ausgangswerte'],
-    ['ab_hiddenlayers', 'hiddenlayers', 'q-hidden-werte'],
+    ['ab_perceptron', 'perceptron-weights', 'q-xor-zwischenwerte'],
   ]) {
     const markup = fs.readFileSync(`worksheets/${directory}/index.html`, 'utf8');
     const storageKey = `nnpws:${id}:v1`;
@@ -115,10 +130,25 @@ test('new worksheets save answers and show their model solutions independently',
   }
 });
 
-test('AB4 keeps both XOR experiment tables independently and renders the example solution table', async () => {
-  const markup = fs.readFileSync('worksheets/ab_hiddenlayers/index.html', 'utf8');
-  const storageKey = 'nnpws:hiddenlayers:v1';
-  const options = { markup, directory: 'ab_hiddenlayers', storageKey };
+test('AB3 preserves exact multiline weight JSON for restoring a training run', async () => {
+  const markup = fs.readFileSync('worksheets/ab_training/index.html', 'utf8');
+  const storageKey = 'nnpws:training:v1';
+  const options = { markup, directory: 'ab_training', storageKey };
+  const dom = worksheet(options);
+  const json = '[\n  [[0.123456789012345, -0.75, 0.000031]]\n]';
+  input(dom.window, dom.window.document.querySelector('#q-weights-sichern textarea'), json);
+  await waitFor(() => dom.window.localStorage.getItem(storageKey) !== null);
+  const saved = JSON.parse(dom.window.localStorage.getItem(storageKey));
+  const reloaded = worksheet({ ...options, state: saved });
+  assert.equal(reloaded.window.document.querySelector('#q-weights-sichern textarea').value, json);
+  reloaded.window.close();
+  dom.window.close();
+});
+
+test('AB2 keeps both XOR experiment tables independently and renders the example solution table', async () => {
+  const markup = fs.readFileSync('worksheets/ab_perceptron/index.html', 'utf8');
+  const storageKey = 'nnpws:perceptron-weights:v1';
+  const options = { markup, directory: 'ab_perceptron', storageKey };
   const dom = worksheet(options);
   const { window } = dom;
   const tables = window.document.querySelectorAll('#q-xor-versuche .ws-grid');
@@ -130,7 +160,7 @@ test('AB4 keeps both XOR experiment tables independently and renders the example
   const reloaded = worksheet({ ...options, state: saved });
   const restored = reloaded.window.document.querySelectorAll('#q-xor-versuche .ws-grid');
   assert.deepEqual(Array.from(restored, (table) => table.querySelector('.ws-cell').value), ['0.17', '0.29']);
-  assert.equal(reloaded.window.document.querySelectorAll('#q-hidden-werte [data-solution] table tbody tr').length, 4);
+  assert.equal(reloaded.window.document.querySelectorAll('#q-xor-zwischenwerte [data-solution] table tbody tr').length, 4);
   reloaded.window.close();
   dom.window.close();
 });
@@ -147,7 +177,7 @@ test('AB2_perceptron opens its sigmoid graph in place and follows pointer and ke
 
   assert.equal(doc.querySelectorAll('#t-sigmoid [data-ws-tool="sigmoid"]').length, 0);
   const buttons = doc.querySelectorAll('[data-ws-tool="sigmoid"]');
-  assert.equal(buttons.length, 4);
+  assert.equal(buttons.length, 6);
   buttons[2].click();
   assert.equal(dialog.open, true);
   const graph = doc.querySelector('#ws-sigmoid-graph');

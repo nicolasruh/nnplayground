@@ -1,24 +1,24 @@
 # NNPlayground – Arbeitsplanung der Unterrichtsreihe
 
-**Stand:** 3. November 2026  
+**Stand:** 14. Dezember 2026
 **Zielgruppe:** 11./12. Klasse  
-**Umfang:** grundsätzlich ca. 45 Minuten pro Arbeitsblatt, mit optionalen Erweiterungen  
+**Umfang:** grundsätzlich ca. 90 Minuten Kernteil pro Arbeitsblatt, mit optionalen Erweiterungen
 **Status:** Arbeitsdokument; Reihenfolge, Zuschnitt und konkrete Projekte sind noch zu diskutieren
 
-Diese Planung wurde als Ausgangspunkt in das Projekt übernommen. Das
-bestehende AB 1 ist auf ca. 90 Minuten ausgelegt; die Angabe von ca. 45 Minuten
-ist der grundsätzliche Richtwert für die weiteren Blätter. AB 1 und AB 2 sind
-als Online-Versionen veröffentlicht. Beide haben
-Inhaltsfassungen [AB1_smileys](ab_smileys/AB1_smileys.md) und
-[AB2_perceptron](ab_perceptron/AB2_perceptron.md); der Zeitbedarf von AB 2 ist noch
-nicht im Unterricht erprobt. Gemeinsamer Projektkontext und technische Grundlagen stehen in
+Der Kernteil soll auch für eher langsam arbeitende Lernende in ungefähr zwei
+Lektionen bearbeitbar sein; schnellere können bereits Vertiefungen beginnen.
+Die Zeitangaben sind noch im Unterricht zu erproben. AB 1, AB 2 und AB 3
+liegen als Online-Versionen mit Inhaltsfassungen
+[AB1_smileys](ab_smileys/AB1_smileys.md),
+[AB2_perceptron](ab_perceptron/AB2_perceptron.md) und
+[AB3_training](ab_training/AB3_training.md) vor. Gemeinsamer Projektkontext und technische Grundlagen stehen in
 [context.md](../context.md), Hinweise zur Umsetzung in [README.md](README.md).
 
 ## Didaktischer roter Faden
 
 Die Reihe soll nicht primär nach Fachbegriffen gegliedert werden, sondern nach aufeinander aufbauenden **Erkenntnisproblemen**. Jedes Arbeitsblatt beginnt möglichst mit einer Beobachtung, Aufgabe oder Irritation, aus der sich der nächste Begriff oder Mechanismus ergibt.
 
-> **Erleben → Gewichte verstehen → Lernen verstehen → Architekturgrenzen → Testen → Generalisieren → reale Daten → eigener Transfer**
+> **Erleben → Gewichte verstehen → Lernen verstehen → Testen → Generalisieren → reale Daten → eigener Transfer**
 
 Die Nummerierung bezeichnet nur eine tentative Reihenfolge für umfangreichere
 Kurse. Jedes Blatt soll unabhängig bearbeitet werden können; Verweise auf
@@ -27,8 +27,9 @@ deren Thema oder Titel. Ähnliche Anforderungen und Aufgabentypen werden
 möglichst einheitlich umgesetzt.
 
 AB 1 bietet einen allgemeinen Einstieg anhand einer bereits komplexeren
-Beispielaufgabe. AB 2–4 vertiefen optional einzelne Mechanismen anhand sehr
-einfacher Aufgaben. AB 5 und AB 6 sind zentral für das Verständnis der
+Beispielaufgabe. AB 2 und AB 3 vertiefen optional einzelne Mechanismen anhand
+sehr einfacher Aufgaben; AB 2 behandelt auch Architekturgrenzen und hidden
+layer anhand von XOR. AB 4 und AB 5 sind zentral für das Verständnis der
 andersartigen Informationsverarbeitung in neuronalen Netzen; anschliessend
 folgt ein freieres Erkunden anhand grösserer Aufgaben.
 
@@ -61,7 +62,9 @@ Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 
 ### AB2_perceptron – Wie entscheidet ein Neuron?
 
-**Status:** Erste Online-Version; Pflichtteil auf ca. 45 Minuten angelegt, mit optionalen Vertiefungen. Erprobung und allfällige Anpassung stehen noch aus.
+**Status:** Überarbeitete Online-Version; Kernteil auf ca. 90 Minuten
+angelegt, mit optionalen Vertiefungen. Erprobung und allfällige Anpassung
+stehen noch aus.
 
 **Leitproblem:** Können wir die Entscheidung eines sehr kleinen Netzes selbst durch passende Gewichte „programmieren“?
 
@@ -71,23 +74,23 @@ Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 - Positive, negative und ungefähr neutrale Gewichte haben unterschiedliche Wirkungen.
 - Die gewichteten Inputs werden zusammengeführt und durch die Aktivierungsfunktion in einen Output übersetzt.
 - Das „Gelernte“ eines Netzes steckt wesentlich in seinen Gewichten.
+- Unterschiedliche Weight-Sets können dieselben Entscheidungen treffen; Stärke
+  und Verhältnis der input-weights beeinflussen die outputs.
+- Ein einzelnes Perceptron kann XOR nicht darstellen; ein hidden layer
+  ermöglicht zusätzliche Zwischenwerte und damit eine XOR-Lösung.
 
 **Mögliches Setting:** Ein einzelnes Neuron beziehungsweise Perceptron mit zwei Inputs; AND und OR zunächst ohne Training nur durch manuelles Einstellen der Gewichte erzeugen.
 
-**Mögliche Erweiterung:** Von einem vorgegebenen Gewichtsmuster auf die Funktion schließen; Auswirkungen einzelner Gewichte systematisch untersuchen.
-
-**Offene Punkte:**
-
-- Welche Aktivierungsfunktion und welche Output-Schwelle sind für die Erklärung am klarsten?
-- Wie wird das Gewicht der Verbindung vom Bias-Knoten besonders verständlich eingeführt?
-- Nur AND und OR oder zusätzlich NOT beziehungsweise einfache geometrische Klassifikation?
+**Vertiefungen:** XOR geometrisch begründen und die veränderte Darstellung im
+hidden layer mit PCA untersuchen; ein gemeinsames Netz für NOT A, NOT B, AND,
+OR und XOR trainieren und seine gefundenen weights untersuchen.
 
 ---
 
 ### AB3_training – Wie lernt ein Netz aus Beispielen?
 
-**Status:** [AB3_training](ab_training/AB3_training.md) liegt als erste lokale
-Online-Version vor; noch nicht veröffentlicht oder im Unterricht erprobt.
+**Status:** [AB3_training](ab_training/AB3_training.md) liegt als überarbeitete
+Online-Version mit ca. 90 Minuten Kernteil vor; noch nicht im Unterricht erprobt.
 
 **Leitproblem:** Wenn wir die Gewichte nicht selbst einstellen: Wie verändert das Netz sie – und warum kann das Lernen eines Beispiels ein anderes Beispiel wieder verschlechtern?
 
@@ -98,10 +101,17 @@ Online-Version vor; noch nicht veröffentlicht oder im Unterricht erprobt.
 - Ein Sample besitzt keinen eigenen separaten „Speicherplatz“ im Netz.
 - Mehrere Samples müssen wiederholt und in sinnvoller beziehungsweise variierter Reihenfolge trainiert werden.
 - Funktionale Grundidee von Backpropagation: Prediction → Error/Loss → Veränderungsrichtung der Gewichte bestimmen → Gewichte anpassen.
+- Gradient Descent als schrittweise Suche nach kleinerem cost; Einfluss von
+  learning rate, Startgewichten und zufälliger Sample-Reihenfolge.
+- Vollständige weights als Text sichern und wiederherstellen; bei gleicher
+  Architektur und gleichen Daten stimmen die outputs und der cost wieder überein.
+- Verschiedene Weight-Sets können für dieselben Trainingsdaten ähnlich gute
+  Ergebnisse liefern; einzelne Versuche können davon abweichen.
 
 **Mögliches Setting:** Sehr kleine Klassifikationsaufgabe mit `train current sample` und `train 1 epoch`: erst ein Sample mehrfach trainieren, dann ein zweites; anschließend blockweises, abwechselndes und epochenweises Training vergleichen.
 
-**Mögliche Erweiterung:** Einfluss der Learning Rate; mathematischer Exkurs zu Gradient beziehungsweise partiellen Ableitungen.
+**Vertiefungen:** Trainingsreihenfolge und Vergleich mehrerer Trainings- und
+Testergebnisse bei der grösseren Smiley-Aufgabe.
 
 **Stand des Vorschlags:** Das vorhandene Perceptron-Projekt dient als
 eigenständiger Einstieg. Ein Gewichtsschritt wird konkret berechnet;
@@ -110,33 +120,7 @@ Verständlichkeit sind noch zu erproben.
 
 ---
 
-### AB4_hiddenlayers – Wozu braucht ein Netz Hidden Layers?
-
-**Status:** [AB4_hiddenlayers](ab_hiddenlayers/AB4_hiddenlayers.md) liegt als
-erste lokale Online-Version vor; noch nicht veröffentlicht oder im Unterricht
-erprobt.
-
-**Leitproblem:** AND und OR funktionieren. Warum scheitert dasselbe Netz bei XOR trotz vieler Trainingsversuche?
-
-**Kern:**
-
-- Nicht jedes Problem lässt sich mit jeder Netzwerkarchitektur darstellen.
-- Ein Misserfolg kann ein Trainingsproblem oder ein Architekturproblem sein.
-- Ein Hidden Layer ermöglicht zusätzliche interne Repräsentationen.
-- Die Architektur ist ein wesentlicher Bestandteil des Modells.
-
-**Mögliches Setting:** AND trainieren → OR trainieren → nur die Targets zu XOR ändern → mit dem Perceptron bewusst scheitern → Hidden Layer ergänzen → erneut trainieren.
-
-**Mögliche Erweiterung:** Ein gemeinsames Netz mit mehreren Outputs für AND, OR, XOR und eventuell NOT.
-
-**Stand des Vorschlags:** Der Pflichtteil vergleicht Trainingsexperimente und
-untersucht ein vorgegebenes XOR-Netz als Ausweichlösung. Die geometrische
-Erklärung ist optional; die Zahl der Fehlversuche ist begrenzt. Zeitbedarf und
-Umsetzbarkeit sind noch zu erproben.
-
----
-
-### AB 5 – Hat das Netz wirklich die Regel gelernt?
+### AB 4 – Hat das Netz wirklich die Regel gelernt?
 
 **Leitproblem:** Wenn ein Netz alle Trainingsbeispiele richtig klassifiziert, hat es dann die von uns gemeinte Regel gelernt?
 
@@ -159,7 +143,7 @@ Umsetzbarkeit sind noch zu erproben.
 
 ---
 
-### AB 6 – Was braucht ein Netz, um gut zu generalisieren? + NN-Challenge
+### AB 5 – Was braucht ein Netz, um gut zu generalisieren? + NN-Challenge
 
 **Leitproblem:** Zwei Netze erhalten ähnlich viele Beispiele und erreichen gute Trainingsergebnisse. Warum funktioniert eines bei unbekannten Daten besser?
 
@@ -185,7 +169,7 @@ Umsetzbarkeit sind noch zu erproben.
 
 ---
 
-### AB 7 – Generalisierung, Bias und Grenzen
+### AB 6 – Generalisierung, Bias und Grenzen
 
 **Status:** flexibelster Kandidat zum Streichen, Zusammenlegen oder Ersetzen, da Smileys bereits in AB 1 verwendet werden.
 
@@ -202,17 +186,17 @@ Umsetzbarkeit sind noch zu erproben.
 
 - Smiley-Variationen: Position, Größe, Drehung, Mundform, Augenform, invertierte Darstellung, nur Augen oder nur Mund.
 - Alternativ ein anderes visuelles Pixelproblem, damit AB 1 nicht wiederholt wird.
-- Erste gezielte Nutzung von Hidden Activations beziehungsweise Inspect-Ansichten.
+- Weiterführende Nutzung von Hidden Activations beziehungsweise Inspect-Ansichten.
 
 **Offene Punkte:**
 
-- Als eigenes Arbeitsblatt behalten oder mit AB 6 beziehungsweise AB 8 verbinden?
+- Als eigenes Arbeitsblatt behalten oder mit AB 5 beziehungsweise AB 7 verbinden?
 - Falls eigenes AB: Welches visuelle Projekt ersetzt die Smileys?
 - Welche Form von „Bias“ soll altersangemessen und begrifflich sauber behandelt werden?
 
 ---
 
-### AB 8 – MNIST: Ein reales Klassifikationsproblem untersuchen
+### AB 7 – MNIST: Ein reales Klassifikationsproblem untersuchen
 
 **Leitproblem:** Eine hohe Gesamtgenauigkeit wirkt beeindruckend. Welche systematischen Fehler verbergen sich dahinter?
 
@@ -229,13 +213,13 @@ Umsetzbarkeit sind noch zu erproben.
 
 **Offene Punkte:**
 
-- Wie viele Klassen und Beispiele sind in 45 Minuten sinnvoll?
+- Wie viele Klassen und Beispiele sind in zwei Lektionen sinnvoll?
 - Soll die Mehrklassenentscheidung bereits formal erklärt werden?
 - Welche Inspect-Funktionen der App tragen tatsächlich zur Erkenntnis bei?
 
 ---
 
-### AB 9 – Transfer/Projekt: Dem Netz etwas Neues beibringen
+### AB 8 – Transfer/Projekt: Dem Netz etwas Neues beibringen
 
 **Leitproblem:** Wie plant man selbst ein kleines Machine-Learning-Experiment, das nicht nur die Trainingsdaten auswendig lernt?
 
@@ -260,8 +244,10 @@ Umsetzbarkeit sind noch zu erproben.
 
 ## Übergreifende Entscheidungen für die weitere Planung
 
-1. **Umfang der Reihe:** Bleibt es bei sieben obligatorischen Arbeitsblättern plus MNIST und Projekt, oder sollen AB 6 und AB 7 zusammengelegt werden?
-2. **Rolle von AB 2 und AB 3:** Zwei getrennte Lektionen für Gewichte und Training oder ein längeres Doppel-Arbeitsblatt?
+1. **Umfang der Reihe:** Bleiben die geplanten acht Arbeitsblätter eigenständig,
+   oder sollen AB 5 und AB 6 zusammengelegt werden?
+2. **Zeitbedarf:** Lassen sich die Kernteile in zwei Lektionen auch von eher
+   langsam arbeitenden Lernenden bearbeiten?
 3. **Bias-Knoten:** Wie wird er eingeführt und vom Bias als systematischer Verzerrung unterschieden?
 4. **Mathematische Tiefe:** Welche Inhalte gehören in den Pflichtteil, welche in Erweiterungsboxen?
 5. **Begrifflichkeit:** Welche englischen App-Begriffe werden konsequent verwendet und welche deutschen Erklärungen jeweils ergänzt?
@@ -271,13 +257,7 @@ Umsetzbarkeit sind noch zu erproben.
 
 ## Nächster Planungsschritt
 
-Als Nächstes sollte **AB 2** konkretisiert werden:
-
-- genaue Lernziele,
-- verwendetes Netz und Datenset,
-- benötigte App-Funktionen,
-- Ablauf in Phasen,
-- zentrale Beobachtungsfragen,
-- Pflichtteil versus Erweiterung,
-- gewünschtes Endprodukt beziehungsweise Lernkontrolle.
+AB 2 und AB 3 gemeinsam durchsehen und insbesondere Aufgabenlänge, Verständlichkeit
+und Ergebnisse der Trainingsexperimente erproben. Danach AB 4 zur Frage
+«Hat das Netz wirklich die Regel gelernt?» konkretisieren.
 

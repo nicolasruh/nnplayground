@@ -25,11 +25,6 @@ worksheets/
     AB3_training.md    didaktische Inhaltsfassung für AB 3
     content.mjs        Online-Inhalt von AB 3
     index.html         GENERIERT, nicht von Hand ändern
-  ab_hiddenlayers/
-    AB4_hiddenlayers.md  didaktische Inhaltsfassung für AB 4
-    content.mjs        Online-Inhalt von AB 4
-    img/               Abbildung für AB 4
-    index.html         GENERIERT, nicht von Hand ändern
 scripts/build-worksheets.mjs
 ```
 
@@ -51,17 +46,19 @@ nachgeführt. Das generierte `index.html` wird nicht von Hand bearbeitet.
 Der [Überarbeitungsprozess](prozess_ueberarbeitung.md) beschreibt
 Systemhinweise und Kommentare direkt in diesen Inhaltsfassungen.
 
-Die Inhaltsfassungen [AB1_smileys](ab_smileys/AB1_smileys.md) und
-[AB2_perceptron](ab_perceptron/AB2_perceptron.md) liegen auch als
-Online-Versionen veröffentlicht. Für AB 1 bleibt die frühere Word-Vorlage
-erhalten. Später könnten DOCX-Fassungen aus den Online-Blättern unter Einbezug
-ihrer Formatvorlagen erzeugt werden; dies ist noch nicht umgesetzt.
+Die Inhaltsfassungen [AB1_smileys](ab_smileys/AB1_smileys.md),
+[AB2_perceptron](ab_perceptron/AB2_perceptron.md) und
+[AB3_training](ab_training/AB3_training.md) liegen auch als Online-Versionen
+vor. Für AB 1 bleibt die frühere Word-Vorlage erhalten. Später könnten
+DOCX-Fassungen aus den Online-Blättern unter Einbezug ihrer Formatvorlagen
+erzeugt werden; dies ist noch nicht umgesetzt.
 
 Jedes Arbeitsblatt verwendet in Inhaltsfassung, Online-Version und Planung
 denselben Namen. Namen weiterer Blätter werden bei Bedarf gemeinsam festgelegt.
-[AB3_training](ab_training/AB3_training.md) und
-[AB4_hiddenlayers](ab_hiddenlayers/AB4_hiddenlayers.md) liegen als erste lokale
-Online-Versionen vor; sie sind noch nicht im Unterricht erprobt.
+[AB2_perceptron](ab_perceptron/AB2_perceptron.md) und
+[AB3_training](ab_training/AB3_training.md) haben einen Kernteil von ungefähr
+90 Minuten. Der frühere Entwurf zu Hidden Layers ist in den Kernteil von AB 2
+integriert; die Zeitplanung ist noch nicht im Unterricht erprobt.
 
 Der gesamte Ordner `worksheets/` wird bei GitHub Pages und im Docker-Image
 ausgeliefert. Dazu gehören auch Planungsdateien, Entwürfe und die Word-Vorlage;

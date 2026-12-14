@@ -8,13 +8,13 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../shared/worksheet.css">
 </head>
-<body class="ws" data-ws-id="perceptron-weights" data-ws-title="AB2_perceptron · Wie entscheidet ein Neuron?" data-app-root="../../" data-required="10">
+<body class="ws" data-ws-id="perceptron-weights" data-ws-title="AB2_perceptron · Wie entscheidet ein Neuron?" data-app-root="../../" data-required="19">
 <noscript><p class="ws-noscript">Dieses Arbeitsblatt braucht JavaScript, damit deine Eingaben gespeichert werden können.</p></noscript>
 <header class="ws-topbar" id="ws-topbar">
   <button type="button" class="ws-iconbtn" data-act="nav" aria-label="Inhaltsübersicht öffnen" aria-controls="ws-nav" aria-expanded="false">☰</button>
   <div class="ws-top-title"><strong>AB2_perceptron</strong><span class="ws-top-chapter" id="ws-current" aria-live="polite"></span></div>
-  <nav class="ws-progress" aria-label="Fortschritt"><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-sigmoid" data-nav-task="t-sigmoid" data-state="empty" title="Aufgabe 1: Lies die Werte in Abb. 1 ab. Runde auf eine Nachkommastelle; du musst die Funktion nich…" aria-label="Aufgabe 1"></a><a class="ws-seg" href="#t-weights-setzen" data-nav-task="t-weights-setzen" data-state="empty" title="Aufgabe 2: Stelle ein erstes Weight-Set ein: Klicke unter Weights auf edit or load weights via JSO…" aria-label="Aufgabe 2"></a><a class="ws-seg" href="#t-erster-fall" data-nav-task="t-erster-fall" data-state="empty" title="Aufgabe 3: Klicke in der Data-Tabelle auf sample 1: A = 0, B = 0. Damit ist z = 0 × 0 + 0 × (−4) +…" aria-label="Aufgabe 3"></a></span><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-zweiter-fall" data-nav-task="t-zweiter-fall" data-state="empty" title="Aufgabe 4: Wähle sample 2: A = 0, B = 1. Berechne die Summe und prüfe sie in der Visualisierung un…" aria-label="Aufgabe 4"></a><a class="ws-seg" href="#t-weitere-faelle" data-nav-task="t-weitere-faelle" data-state="empty" title="Aufgabe 5: Berechne zuerst die gewichteten Summen für samples 3 und 4. Lies die outputs im Sigmoid…" aria-label="Aufgabe 5"></a><a class="ws-seg" href="#t-not" data-nav-task="t-not" data-state="empty" title="Aufgabe 6: Vergleiche alle vier Fälle." aria-label="Aufgabe 6"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-and-finden" data-nav-task="t-and-finden" data-state="empty" title="Aufgabe 7: Finde möglichst einfache ganzzahlige weights für AND. Wähle zwei positive input-weights…" aria-label="Aufgabe 7"></a><a class="ws-seg" href="#t-and-testen" data-nav-task="t-and-testen" data-state="empty" title="Aufgabe 8: Stelle deine weights wie zuvor über edit or load weights via JSON ein. Beispiel für das…" aria-label="Aufgabe 8"></a></span><span class="ws-seg-group" style="flex-grow:1"><a class="ws-seg" href="#t-or" data-nav-task="t-or" data-state="empty" title="Aufgabe 9: Verändere an deinem AND-Netz nur das weight der Verbindung vom Bias-Knoten, sodass es O…" aria-label="Aufgabe 9"></a></span><span class="ws-seg-group" style="flex-grow:1"><a class="ws-seg" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Aufgabe 10: Halte die wichtigsten Erkenntnisse fest." aria-label="Aufgabe 10"></a></span><span class="ws-seg-group is-optional" style="flex-grow:2"><a class="ws-seg" href="#t-zweites-and" data-nav-task="t-zweites-and" data-state="empty" title="Aufgabe 11: Finde und überprüfe ein zweites ganzzahliges Weight-Set für AND." aria-label="Aufgabe 11"></a><a class="ws-seg" href="#t-or-targets" data-nav-task="t-or-targets" data-state="empty" title="Aufgabe 12: Setze dein OR-Weight-Set erneut ein. Klicke unter Data auf edit in table, ändere die ta…" aria-label="Aufgabe 12"></a></span><span class="ws-seg-group is-optional" style="flex-grow:1"><a class="ws-seg" href="#t-zwei-outputs" data-nav-task="t-zwei-outputs" data-state="empty" title="Aufgabe 13: Lade das Projekt perceptron erneut. Erhöhe unter Network architecture die Output size v…" aria-label="Aufgabe 13"></a></span><span class="ws-seg-group is-optional" style="flex-grow:3"><a class="ws-seg" href="#t-xor-perceptron" data-nav-task="t-xor-perceptron" data-state="empty" title="Aufgabe 14: Lade unter Projects das Projekt XOR. Reduziere unter Network architecture die Anzahl La…" aria-label="Aufgabe 14"></a><a class="ws-seg" href="#t-xor-hidden" data-nav-task="t-xor-hidden" data-state="empty" title="Aufgabe 15: Ergänze wieder einen hidden layer mit zwei Neuronen. Versuche, selbst weights zu finden…" aria-label="Aufgabe 15"></a><a class="ws-seg" href="#t-xor-training" data-nav-task="t-xor-training" data-state="empty" title="Aufgabe 16: Setze die weights mit random weights zurück. Wähle learning rate 0.3, momentum 0 und ep…" aria-label="Aufgabe 16"></a></span></nav>
-  <span class="ws-count" id="ws-count" title="Bearbeitete Aufgaben (ohne optionale)">0/10</span>
+  <nav class="ws-progress" aria-label="Fortschritt"><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-sigmoid" data-nav-task="t-sigmoid" data-state="empty" title="Aufgabe 1: Lies die Werte in Abb. 1 ab. Runde auf eine Nachkommastelle; du musst die Funktion nich…" aria-label="Aufgabe 1"></a><a class="ws-seg" href="#t-weights-setzen" data-nav-task="t-weights-setzen" data-state="empty" title="Aufgabe 2: Stelle ein erstes Weight-Set ein: Klicke unter Weights auf edit or load weights via JSO…" aria-label="Aufgabe 2"></a><a class="ws-seg" href="#t-erster-fall" data-nav-task="t-erster-fall" data-state="empty" title="Aufgabe 3: Klicke in der Data-Tabelle auf sample 1: A = 0, B = 0. Damit ist z = 0 × 0 + 0 × (−4) +…" aria-label="Aufgabe 3"></a></span><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-zweiter-fall" data-nav-task="t-zweiter-fall" data-state="empty" title="Aufgabe 4: Wähle sample 2: A = 0, B = 1. Berechne die Summe und prüfe sie in der Visualisierung un…" aria-label="Aufgabe 4"></a><a class="ws-seg" href="#t-weitere-faelle" data-nav-task="t-weitere-faelle" data-state="empty" title="Aufgabe 5: Berechne zuerst die gewichteten Summen für samples 3 und 4. Lies die outputs im Sigmoid…" aria-label="Aufgabe 5"></a><a class="ws-seg" href="#t-not" data-nav-task="t-not" data-state="empty" title="Aufgabe 6: Vergleiche alle vier Fälle." aria-label="Aufgabe 6"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-and-finden" data-nav-task="t-and-finden" data-state="empty" title="Aufgabe 7: Finde möglichst einfache ganzzahlige weights für AND. Wähle zwei positive input-weights…" aria-label="Aufgabe 7"></a><a class="ws-seg" href="#t-and-testen" data-nav-task="t-and-testen" data-state="empty" title="Aufgabe 8: Stelle deine weights wie zuvor über edit or load weights via JSON ein. Beispiel für das…" aria-label="Aufgabe 8"></a></span><span class="ws-seg-group" style="flex-grow:1"><a class="ws-seg" href="#t-or" data-nav-task="t-or" data-state="empty" title="Aufgabe 9: Verändere an deinem AND-Netz nur das weight der Verbindung vom Bias-Knoten, sodass es O…" aria-label="Aufgabe 9"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-zweites-and" data-nav-task="t-zweites-and" data-state="empty" title="Aufgabe 10: Vergleiche die beiden AND-Weight-Sets [2, 2, −3] und [4, 4, −6]. Berechne die Summen zu…" aria-label="Aufgabe 10"></a><a class="ws-seg" href="#t-and-skalierung" data-nav-task="t-and-skalierung" data-state="empty" title="Aufgabe 11: Vergleiche die Summen der beiden Sets und die Stellung der outputs auf der Sigmoid-Kurve." aria-label="Aufgabe 11"></a></span><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-input-vorhersage" data-nav-task="t-input-vorhersage" data-state="empty" title="Aufgabe 12: Betrachte das Set [6, 2, −3]. Berechne zuerst für sample 2 (01) und sample 3 (10) die g…" aria-label="Aufgabe 12"></a><a class="ws-seg" href="#t-input-tauschen" data-nav-task="t-input-tauschen" data-state="empty" title="Aufgabe 13: Vertausche nun die beiden input-weights: [2, 6, −3]. Sage zuerst voraus, was sich änder…" aria-label="Aufgabe 13"></a><a class="ws-seg" href="#t-input-begruenden" data-nav-task="t-input-begruenden" data-state="empty" title="Aufgabe 14: Vergleiche die beiden Experimente mit dem AND-Set [4, 4, −6]." aria-label="Aufgabe 14"></a></span><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-xor-perceptron" data-nav-task="t-xor-perceptron" data-state="empty" title="Aufgabe 15: Lade unter Projects das Projekt XOR. Reduziere unter Network architecture die Anzahl La…" aria-label="Aufgabe 15"></a><a class="ws-seg" href="#t-xor-versuche" data-nav-task="t-xor-versuche" data-state="empty" title="Aufgabe 16: Kontrolliere, dass alle vier XOR-samples als training samples markiert sind. Stelle lea…" aria-label="Aufgabe 16"></a><a class="ws-seg" href="#t-xor-nachweis" data-nav-task="t-xor-nachweis" data-state="empty" title="Aufgabe 17: Bei der Schwelle 0.5 bedeutet Entscheidung 0 eine negative Summe z; Entscheidung 1 erfo…" aria-label="Aufgabe 17"></a></span><span class="ws-seg-group" style="flex-grow:1"><a class="ws-seg" href="#t-xor-hidden" data-nav-task="t-xor-hidden" data-state="empty" title="Aufgabe 18: Schliesse das Testfenster mit close. Ergänze wieder einen hidden layer: Stelle Layers a…" aria-label="Aufgabe 18"></a></span><span class="ws-seg-group" style="flex-grow:1"><a class="ws-seg" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Aufgabe 19: Halte die wichtigsten Erkenntnisse fest." aria-label="Aufgabe 19"></a></span><span class="ws-seg-group is-optional" style="flex-grow:3"><a class="ws-seg" href="#t-xor-geometrie" data-nav-task="t-xor-geometrie" data-state="empty" title="Aufgabe 20: Zeichne auf Papier ein Koordinatensystem wie in Abb. 3. Trage 00, 01, 10 und 11 ein und…" aria-label="Aufgabe 20"></a><a class="ws-seg" href="#t-xor-linear" data-nav-task="t-xor-linear" data-state="empty" title="Aufgabe 21: Bei einem Perceptron ist die Grenze z = 0 eine Gerade, sofern die beiden input-weights …" aria-label="Aufgabe 21"></a><a class="ws-seg" href="#t-xor-pca" data-nav-task="t-xor-pca" data-state="empty" title="Aufgabe 22: Lade das Projekt XOR neu. Es hat zwei inputs, zwei hidden-Neuronen und einen output. Se…" aria-label="Aufgabe 22"></a></span><span class="ws-seg-group is-optional" style="flex-grow:3"><a class="ws-seg" href="#t-logik-einrichten" data-nav-task="t-logik-einrichten" data-state="empty" title="Aufgabe 23: Lade das Projekt XOR neu. Stelle unter Network architecture die Hidden layer size auf 4…" aria-label="Aufgabe 23"></a><a class="ws-seg" href="#t-logik-training" data-nav-task="t-logik-training" data-state="empty" title="Aufgabe 24: Stelle learning rate 0.3, momentum 0 und epochs 5000 ein. Klicke random weights und tra…" aria-label="Aufgabe 24"></a><a class="ws-seg" href="#t-logik-weights" data-nav-task="t-logik-weights" data-state="empty" title="Aufgabe 25: Betrachte unter Weights die zweite innere Liste: Sie enthält für jedes output-Neuron ei…" aria-label="Aufgabe 25"></a></span></nav>
+  <span class="ws-count" id="ws-count" title="Bearbeitete Aufgaben (ohne optionale)">0/19</span>
   <button type="button" class="ws-btn ws-btn-small" data-act="next" title="Zur nächsten offenen Aufgabe">Weiter ▸</button>
   <button type="button" class="ws-btn ws-btn-small" data-act="screenshots">Screenshots</button>
   <button type="button" class="ws-btn ws-btn-small" data-act="data" id="ws-data-btn">Meine Daten<span class="ws-dirty" hidden title="Seit der letzten Sicherung geändert"></span></button>
@@ -38,18 +38,27 @@
     </li><li class="ws-nav-chap" data-nav-chap="kap-or">
       <a class="ws-nav-link" href="#kap-or"><span class="ws-nav-num">4</span><span>Mit dem Bias-Knoten aus AND ein OR machen</span></a>
       <div class="ws-chips"><a class="ws-chip" href="#t-or" data-nav-task="t-or" data-state="empty" title="Verändere an deinem AND-Netz nur das weight der Verbindung vom Bias-Knoten, sodass es O…">9</a></div>
+    </li><li class="ws-nav-chap" data-nav-chap="kap-gewicht-staerke">
+      <a class="ws-nav-link" href="#kap-gewicht-staerke"><span class="ws-nav-num">5</span><span>Gleiche Entscheidung, andere Outputs</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-zweites-and" data-nav-task="t-zweites-and" data-state="empty" title="Vergleiche die beiden AND-Weight-Sets [2, 2, −3] und [4, 4, −6]. Berechne die Summen zu…">10</a><a class="ws-chip" href="#t-and-skalierung" data-nav-task="t-and-skalierung" data-state="empty" title="Vergleiche die Summen der beiden Sets und die Stellung der outputs auf der Sigmoid-Kurve.">11</a></div>
+    </li><li class="ws-nav-chap" data-nav-chap="kap-input-vergleich">
+      <a class="ws-nav-link" href="#kap-input-vergleich"><span class="ws-nav-num">6</span><span>Inputs gezielt gewichten</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-input-vorhersage" data-nav-task="t-input-vorhersage" data-state="empty" title="Betrachte das Set [6, 2, −3]. Berechne zuerst für sample 2 (01) und sample 3 (10) die g…">12</a><a class="ws-chip" href="#t-input-tauschen" data-nav-task="t-input-tauschen" data-state="empty" title="Vertausche nun die beiden input-weights: [2, 6, −3]. Sage zuerst voraus, was sich änder…">13</a><a class="ws-chip" href="#t-input-begruenden" data-nav-task="t-input-begruenden" data-state="empty" title="Vergleiche die beiden Experimente mit dem AND-Set [4, 4, −6].">14</a></div>
+    </li><li class="ws-nav-chap" data-nav-chap="kap-xor">
+      <a class="ws-nav-link" href="#kap-xor"><span class="ws-nav-num">7</span><span>Die Grenze des Perceptrons: XOR</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-xor-perceptron" data-nav-task="t-xor-perceptron" data-state="empty" title="Lade unter Projects das Projekt XOR. Reduziere unter Network architecture die Anzahl La…">15</a><a class="ws-chip" href="#t-xor-versuche" data-nav-task="t-xor-versuche" data-state="empty" title="Kontrolliere, dass alle vier XOR-samples als training samples markiert sind. Stelle lea…">16</a><a class="ws-chip" href="#t-xor-nachweis" data-nav-task="t-xor-nachweis" data-state="empty" title="Bei der Schwelle 0.5 bedeutet Entscheidung 0 eine negative Summe z; Entscheidung 1 erfo…">17</a></div>
+    </li><li class="ws-nav-chap" data-nav-chap="kap-xor-hidden">
+      <a class="ws-nav-link" href="#kap-xor-hidden"><span class="ws-nav-num">8</span><span>XOR mit einem Hidden Layer</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-xor-hidden" data-nav-task="t-xor-hidden" data-state="empty" title="Schliesse das Testfenster mit close. Ergänze wieder einen hidden layer: Stelle Layers a…">18</a></div>
     </li><li class="ws-nav-chap is-assessment" data-nav-chap="kap-abschluss">
-      <a class="ws-nav-link" href="#kap-abschluss"><span class="ws-nav-num">5</span><span>Abschluss</span></a>
-      <div class="ws-chips"><a class="ws-chip" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Halte die wichtigsten Erkenntnisse fest.">10</a></div>
-    </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-vertiefung-weights">
-      <a class="ws-nav-link" href="#kap-vertiefung-weights"><span class="ws-nav-num">6</span><span>Vertiefung: Andere Weights und Targets</span></a>
-      <div class="ws-chips"><a class="ws-chip" href="#t-zweites-and" data-nav-task="t-zweites-and" data-state="empty" title="Finde und überprüfe ein zweites ganzzahliges Weight-Set für AND.">11</a><a class="ws-chip" href="#t-or-targets" data-nav-task="t-or-targets" data-state="empty" title="Setze dein OR-Weight-Set erneut ein. Klicke unter Data auf edit in table, ändere die ta…">12</a></div>
-    </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-mehrere-outputs">
-      <a class="ws-nav-link" href="#kap-mehrere-outputs"><span class="ws-nav-num">7</span><span>Vertiefung: AND und OR gleichzeitig</span></a>
-      <div class="ws-chips"><a class="ws-chip" href="#t-zwei-outputs" data-nav-task="t-zwei-outputs" data-state="empty" title="Lade das Projekt perceptron erneut. Erhöhe unter Network architecture die Output size v…">13</a></div>
-    </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-xor">
-      <a class="ws-nav-link" href="#kap-xor"><span class="ws-nav-num">8</span><span>Vertiefung: Vom Perceptron zum XOR-Netz</span></a>
-      <div class="ws-chips"><a class="ws-chip" href="#t-xor-perceptron" data-nav-task="t-xor-perceptron" data-state="empty" title="Lade unter Projects das Projekt XOR. Reduziere unter Network architecture die Anzahl La…">14</a><a class="ws-chip" href="#t-xor-hidden" data-nav-task="t-xor-hidden" data-state="empty" title="Ergänze wieder einen hidden layer mit zwei Neuronen. Versuche, selbst weights zu finden…">15</a><a class="ws-chip" href="#t-xor-training" data-nav-task="t-xor-training" data-state="empty" title="Setze die weights mit random weights zurück. Wähle learning rate 0.3, momentum 0 und ep…">16</a></div>
+      <a class="ws-nav-link" href="#kap-abschluss"><span class="ws-nav-num">9</span><span>Abschluss</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Halte die wichtigsten Erkenntnisse fest.">19</a></div>
+    </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-xor-geometrie">
+      <a class="ws-nav-link" href="#kap-xor-geometrie"><span class="ws-nav-num">10</span><span>Vertiefung: XOR geometrisch verstehen</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-xor-geometrie" data-nav-task="t-xor-geometrie" data-state="empty" title="Zeichne auf Papier ein Koordinatensystem wie in Abb. 3. Trage 00, 01, 10 und 11 ein und…">20</a><a class="ws-chip" href="#t-xor-linear" data-nav-task="t-xor-linear" data-state="empty" title="Bei einem Perceptron ist die Grenze z = 0 eine Gerade, sofern die beiden input-weights …">21</a><a class="ws-chip" href="#t-xor-pca" data-nav-task="t-xor-pca" data-state="empty" title="Lade das Projekt XOR neu. Es hat zwei inputs, zwei hidden-Neuronen und einen output. Se…">22</a></div>
+    </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-logische-funktionen">
+      <a class="ws-nav-link" href="#kap-logische-funktionen"><span class="ws-nav-num">11</span><span>Vertiefung: Fünf logische Funktionen in einem Netz</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-logik-einrichten" data-nav-task="t-logik-einrichten" data-state="empty" title="Lade das Projekt XOR neu. Stelle unter Network architecture die Hidden layer size auf 4…">23</a><a class="ws-chip" href="#t-logik-training" data-nav-task="t-logik-training" data-state="empty" title="Stelle learning rate 0.3, momentum 0 und epochs 5000 ein. Klicke random weights und tra…">24</a><a class="ws-chip" href="#t-logik-weights" data-nav-task="t-logik-weights" data-state="empty" title="Betrachte unter Weights die zweite innere Liste: Sie enthält für jedes output-Neuron ei…">25</a></div>
     </li>
     </ol>
     <div class="ws-legend" aria-label="Legende">
@@ -63,12 +72,12 @@
         <h1 class="ws-title">Wie entscheidet ein Neuron?</h1>
         <p class="ws-subtitle">Gewichte, Bias-Knoten und Aktivierungsfunktion im Perceptron</p>
         <div class="ws-meta">
-          <dl class="ws-facts"><div><dt>Zeit</dt><dd>ca. 45 min + Vertiefungen</dd></div><div><dt>Niveau</dt><dd>11./12. Klasse</dd></div><div><dt>Fokus</dt><dd>berechnen · beobachten · selbst einstellen</dd></div></dl>
+          <dl class="ws-facts"><div><dt>Zeit</dt><dd>ca. 90 min + Vertiefungen</dd></div><div><dt>Niveau</dt><dd>11./12. Klasse</dd></div><div><dt>Fokus</dt><dd>berechnen · beobachten · selbst einstellen</dd></div></dl>
           <div class="ws-leitfrage"><strong>Leitfrage</strong><p>Wie erzeugen weights und ein Bias-Knoten aus zwei inputs eine Entscheidung?</p></div>
         </div>
       </header>
       <section class="ws-intro"><h2 class="ws-h2">Das kannst du nach diesem Arbeitsblatt</h2>
-<ol class="ws-goals"><li><span>Den <span class="ws-term" role="button" tabindex="0" data-term="output">output / prediction</span> eines Neurons aus seinen <span class="ws-term" role="button" tabindex="0" data-term="input">inputs</span>, <span class="ws-term" role="button" tabindex="0" data-term="weights">weights</span> und dem <span class="ws-term" role="button" tabindex="0" data-term="bias">Bias-Knoten</span> nachvollziehen.</span></li><li><span>Gewichtete Summen berechnen und den output an der Sigmoid-Kurve ablesen.</span></li><li><span>Weights für AND und OR finden und die Wirkung des Bias-Knotens erklären.</span></li></ol>
+<ol class="ws-goals"><li><span>Den <span class="ws-term" role="button" tabindex="0" data-term="output">output / prediction</span> eines Neurons aus seinen <span class="ws-term" role="button" tabindex="0" data-term="input">inputs</span>, <span class="ws-term" role="button" tabindex="0" data-term="weights">weights</span> und dem <span class="ws-term" role="button" tabindex="0" data-term="bias">Bias-Knoten</span> nachvollziehen.</span></li><li><span>Gewichtete Summen berechnen und den output an der Sigmoid-Kurve ablesen.</span></li><li><span>Weights für AND und OR finden und die Wirkung des Bias-Knotens erklären.</span></li><li><span>Unterschiedliche Weight-Sets und ihren Einfluss auf die Entscheidungen vergleichen.</span></li><li><span>Die Grenze eines Perceptrons für XOR erklären und ein XOR-Netz mit hidden layer untersuchen.</span></li></ol>
 <h2 class="ws-h2">Startklar</h2>
 <p class="ws-text">Öffne die <a href="../../" target="nnplayground-app" rel="noopener">NNPlayground-App</a> und dieses Arbeitsblatt nebeneinander. Du kannst direkt mit diesem Blatt anfangen; ein anderes Arbeitsblatt ist nicht vorausgesetzt.</p>
 <p class="ws-text">Arbeite nach Möglichkeit zu zweit. Wechselt euch beim Bedienen und Protokollieren ab. Deine Eingaben werden in diesem Browser gespeichert; sichere sie regelmässig über <strong>Meine Daten</strong>.</p>
@@ -289,14 +298,292 @@
     </div>
     </div></div>
     </section>
-<aside class="ws-hinweis"><p class="ws-text">Die targets in der App beschreiben weiterhin AND, auch wenn dein Netz nun OR berechnet. Deshalb kann die App für OR-Fälle einen error anzeigen. Targets ändern den output nicht. Du kannst sie in der optionalen Vertiefung anpassen.</p></aside>
+<aside class="ws-hinweis"><p class="ws-text">Die targets in der App beschreiben weiterhin AND, auch wenn dein Netz nun OR berechnet. Deshalb kann die App für OR-Fälle einen error anzeigen. Targets ändern den output nicht.</p></aside>
       <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-or">Antworten dieses Kapitels löschen</button></footer>
     </section>
-<section class="ws-chapter is-assessment" id="kap-abschluss" data-chapter="kap-abschluss">
-      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 5 · ca. 5 min</p><h2 class="ws-h1"><span class="ws-h1-num">5</span>Abschluss</h2></header>
-      <section class="ws-task" id="t-abschluss" data-task="t-abschluss" data-num="10">
+<section class="ws-chapter" id="kap-gewicht-staerke" data-chapter="kap-gewicht-staerke">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 5 · ca. 8 min</p><h2 class="ws-h1"><span class="ws-h1-num">5</span>Gleiche Entscheidung, andere Outputs</h2></header>
+      <p class="ws-text">Verschiedene Weight-Sets können dieselben Entscheidungen erzeugen. Wir untersuchen nun getrennt die Entscheidung und den genauen output. Ein output nahe bei 0.5 liegt näher an der Entscheidungsschwelle; das ist hier keine Garantie für die Zuverlässigkeit einer Vorhersage.</p>
+<section class="ws-task" id="t-zweites-and" data-task="t-zweites-and" data-num="10">
       <div class="ws-task-box">
         <div class="ws-task-head"><span class="ws-task-num">Aufgabe 10</span></div>
+        <div class="ws-task-text"><p class="ws-text">Vergleiche die beiden AND-Weight-Sets [2, 2, −3] und [4, 4, −6]. Berechne die Summen zunächst für sample 2 (01) und sample 4 (11). Lies die outputs im <button type="button" class="ws-inline-tool" data-ws-tool="sigmoid" aria-haspopup="dialog">Sigmoid-Schaubild</button> ab und prüfe sie in der App. Die übrigen Zeilen kannst du bei Bedarf ergänzen.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-zweites-and" data-q="q-zweites-and">
+      <p class="ws-q-prompt"><span class="ws-q-label">a</span>Bleiben die Entscheidungen gleich? Welche outputs liegen näher bei 0 und 1?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-zweites-and-0" class="ws-input" rows="3" data-f="q-zweites-and:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-zweites-and:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Beide Sets ergeben die Entscheidungen 0, 0, 0, 1. Bei [2, 2, −3] sind die Summen −3, −1, −1, 1; beim doppelten Set −6, −2, −2, 2. Die outputs des zweiten Sets liegen näher bei 0 beziehungsweise 1.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-and-vergleich-tabelle" data-q="q-and-vergleich-tabelle">
+      <p class="ws-q-prompt"><span class="ws-q-label">b</span>Notiere Summen, outputs und Entscheidungen der beiden samples.</p>
+      <div class="ws-field" data-kind="table" data-f="q-and-vergleich-tabelle:0"><label class="ws-label" for="f-q-and-vergleich-tabelle-0">Set [2, 2, −3]:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>Summe</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-and-vergleich-tabelle:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="table" data-f="q-and-vergleich-tabelle:1"><label class="ws-label" for="f-q-and-vergleich-tabelle-1">Set [4, 4, −6]:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>Summe</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-and-vergleich-tabelle:1" hidden>Tabelle leeren</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Für 01 und 11: Bei [2, 2, −3] sind die Summen −1 und 1, die outputs ungefähr 0.27 und 0.73. Bei [4, 4, −6] sind die Summen −2 und 2, die outputs ungefähr 0.12 und 0.88. Die Entscheidungen bleiben 0 und 1.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<section class="ws-task" id="t-and-skalierung" data-task="t-and-skalierung" data-num="11">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 11</span></div>
+        <div class="ws-task-text"><p class="ws-text">Vergleiche die Summen der beiden Sets und die Stellung der outputs auf der Sigmoid-Kurve.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-and-skalierung" data-q="q-and-skalierung">
+      <p class="ws-q-prompt">Was passiert hier beim Verdoppeln aller drei weights? Warum bleiben die Entscheidungen gleich?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-and-skalierung-0" class="ws-input" rows="3" data-f="q-and-skalierung:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-and-skalierung:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Jede Summe wird verdoppelt, ihr Vorzeichen bleibt gleich. Die Sigmoidfunktion liefert deshalb weiterhin auf derselben Seite von 0.5 liegende outputs, aber weiter von 0.5 entfernt. Ein einzelnes weight allein zu verdoppeln hätte nicht unbedingt dieselbe Wirkung.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-gewicht-staerke">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+<section class="ws-chapter" id="kap-input-vergleich" data-chapter="kap-input-vergleich">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 6 · ca. 7 min</p><h2 class="ws-h1"><span class="ws-h1-num">6</span>Inputs gezielt gewichten</h2></header>
+      <p class="ws-text">Nun untersuchst du, wie sich unterschiedliche input-weights auswirken. Behalte die Entscheidungsschwelle von 0.5 und das weight vom Bias-Knoten bei −3.</p>
+<section class="ws-task" id="t-input-vorhersage" data-task="t-input-vorhersage" data-num="12">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 12</span></div>
+        <div class="ws-task-text"><p class="ws-text">Betrachte das Set [6, 2, −3]. Berechne zuerst für sample 2 (01) und sample 3 (10) die gewichtete Summe und leite daraus die Entscheidung ab. Kontrolliere danach mit der App; die übrigen Zeilen sind freiwillig.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-input-vorhersage" data-q="q-input-vorhersage">
+      <p class="ws-q-prompt">Notiere Summe, output und Entscheidung. Welcher input bestimmt die Entscheidung?</p>
+      <div class="ws-field" data-kind="table" data-f="q-input-vorhersage:0"><label class="ws-label" for="f-q-input-vorhersage-0">Set [6, 2, −3]:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>Summe</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-input-vorhersage:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-input-vorhersage-1">Regel:</label><textarea id="f-q-input-vorhersage-1" class="ws-input" rows="3" data-f="q-input-vorhersage:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-input-vorhersage:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Die Summen sind −3, −1, 3 und 5; die outputs ungefähr 0.05, 0.27, 0.95 und 0.99. Die Entscheidungen 0, 0, 1, 1 entsprechen A. B beeinflusst den output, verändert aber bei diesen vier samples die Entscheidung nicht.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<section class="ws-task" id="t-input-tauschen" data-task="t-input-tauschen" data-num="13">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 13</span></div>
+        <div class="ws-task-text"><p class="ws-text">Vertausche nun die beiden input-weights: [2, 6, −3]. Sage zuerst voraus, was sich ändert. Prüfe danach die samples 2 und 3 in der App; die übrigen Zeilen sind freiwillig.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-input-tauschen" data-q="q-input-tauschen">
+      <p class="ws-q-prompt">Notiere Summe, output und Entscheidung und vergleiche mit dem vorherigen Set.</p>
+      <div class="ws-field" data-kind="table" data-f="q-input-tauschen:0"><label class="ws-label" for="f-q-input-tauschen-0">Set [2, 6, −3]:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>Summe</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – Summe"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-input-tauschen:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-input-tauschen-1">Vergleich:</label><textarea id="f-q-input-tauschen-1" class="ws-input" rows="3" data-f="q-input-tauschen:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-input-tauschen:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Die Summen sind −3, 3, −1 und 5; die outputs ungefähr 0.05, 0.95, 0.27 und 0.99. Die Entscheidungen 0, 1, 0, 1 entsprechen B. Beim Vertauschen der input-weights tauschen die Fälle 01 und 10 ihre Ergebnisse.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<section class="ws-task" id="t-input-begruenden" data-task="t-input-begruenden" data-num="14">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 14</span></div>
+        <div class="ws-task-text"><p class="ws-text">Vergleiche die beiden Experimente mit dem AND-Set [4, 4, −6].</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-input-begruenden" data-q="q-input-begruenden">
+      <p class="ws-q-prompt">Warum hat bei den neuen Sets jeweils ein input allein für die Entscheidung mehr Gewicht? Ist der andere input deshalb wirkungslos?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-input-begruenden-0" class="ws-input" rows="4" data-f="q-input-begruenden:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-input-begruenden:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Der grössere Beitrag 6 übersteigt den festen Beitrag −3 bereits allein; der kleinere Beitrag 2 nicht. Beide weights sind aber ungleich null: Auch der kleinere input verändert die Summe und damit den output. Bei AND reicht dagegen keiner der beiden Beiträge allein.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-input-vergleich">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+<section class="ws-chapter" id="kap-xor" data-chapter="kap-xor">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 7 · ca. 15 min</p><h2 class="ws-h1"><span class="ws-h1-num">7</span>Die Grenze des Perceptrons: XOR</h2></header>
+      <p class="ws-text">XOR bedeutet «entweder A oder B»: Nur wenn genau einer der inputs 1 ist, soll das Ergebnis 1 sein. Die vier targets sind 0, 1, 1, 0.</p>
+<section class="ws-task" id="t-xor-perceptron" data-task="t-xor-perceptron" data-num="15">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 15</span></div>
+        <div class="ws-task-text"><p class="ws-text">Lade unter Projects das Projekt <strong>XOR</strong>. Reduziere unter Network architecture die Anzahl <strong>Layers</strong> von 3 auf 2, sodass kein hidden layer mehr vorhanden ist. Versuche, weights für XOR einzustellen.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-xor-perceptron" data-q="q-xor-perceptron">
+      <p class="ws-q-prompt">Notiere zwei Weight-Sets und die jeweils falsch beurteilten samples. Warum könnte das Netz Schwierigkeiten haben?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-perceptron-0" class="ws-input" rows="4" data-f="q-xor-perceptron:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-perceptron:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Kein einzelnes Perceptron kann alle vier XOR-Fälle gleichzeitig korrekt trennen: Die beiden Klassen liegen im A-B-Koordinatensystem diagonal gegenüber und sind nicht durch eine einzige Gerade trennbar.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<p class="ws-text">Beim training verändert die App die weights anhand der Abweichung vom target. Ein misslungenes Training allein beweist jedoch nicht, dass es keine passende Lösung gibt.</p>
+<section class="ws-task" id="t-xor-versuche" data-task="t-xor-versuche" data-num="16">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 16</span></div>
+        <div class="ws-task-text"><p class="ws-text">Kontrolliere, dass alle vier XOR-samples als training samples markiert sind. Stelle <strong>learning rate = 0.3</strong>, <strong>momentum = 0</strong> und <strong>epochs = 3000</strong> ein. Klicke <strong>random weights</strong>, dann <strong>train</strong>. Schliesse den Trainingsgraphen mit <strong>close</strong>, teste mit <strong>test with train data</strong> und notiere die vier outputs und Entscheidungen.</p>
+<p class="ws-text">Schliesse das Testfenster mit <strong>close</strong>. Starte mit <strong>random weights</strong> ein zweites Mal und wiederhole Training und Test. Begrenze dich auf diese beiden Durchläufe.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-xor-versuche" data-q="q-xor-versuche">
+      <p class="ws-q-prompt"><span class="ws-q-label">a</span>Wie unterscheiden sich die Ergebnisse? Löst ein Durchlauf alle vier XOR-Fälle?</p>
+      <div class="ws-field" data-kind="table" data-f="q-xor-versuche:0"><label class="ws-label" for="f-q-xor-versuche-0">Erster Durchlauf:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-xor-versuche:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="table" data-f="q-xor-versuche:1"><label class="ws-label" for="f-q-xor-versuche-1">Zweiter Durchlauf:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-xor-versuche:1" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-xor-versuche-2">Vergleich:</label><textarea id="f-q-xor-versuche-2" class="ws-input" rows="3" data-f="q-xor-versuche:2" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-versuche:2" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Die outputs können variieren, aber ein einzelnes Perceptron kann XOR nicht für alle vier Fälle gleichzeitig korrekt darstellen. Nahe 0.50 zeigt die gerundete Anzeige die Entscheidung nicht sicher: Fahre über das output-Neuron für einen genaueren Wert oder beachte die farbige Fehleranzeige.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-fehlversuche" data-q="q-fehlversuche">
+      <p class="ws-q-prompt"><span class="ws-q-label">b</span>Beweisen zwei misslungene Trainingsversuche bereits, dass es kein passendes Weight-Set gibt?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-fehlversuche-0" class="ws-input" rows="3" data-f="q-fehlversuche:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-fehlversuche:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Nein. Möglicherweise hat das Training eine vorhandene Lösung nicht gefunden. Dass ein Perceptron XOR tatsächlich nicht darstellen kann, lässt sich geometrisch begründen; siehe die zusätzliche Geometrieaufgabe.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<p class="ws-text">Die Unmöglichkeit lässt sich auch ohne Training zeigen. Für z = A × wA + B × wB + wBK gilt immer: z(00) + z(11) = z(01) + z(10).</p>
+<section class="ws-task" id="t-xor-nachweis" data-task="t-xor-nachweis" data-num="17">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 17</span></div>
+        <div class="ws-task-text"><p class="ws-text">Bei der Schwelle 0.5 bedeutet Entscheidung 0 eine negative Summe z; Entscheidung 1 erfordert z grösser oder gleich 0.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-xor-nachweis" data-q="q-xor-nachweis">
+      <p class="ws-q-prompt">Welche Vorzeichen müssten die beiden Seiten der Gleichung für XOR haben? Warum ist das ein Widerspruch?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-nachweis-0" class="ws-input" rows="4" data-f="q-xor-nachweis:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-nachweis:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Für XOR müssten z(00) und z(11) negativ sein; ihre Summe wäre negativ. z(01) und z(10) müssten mindestens 0 sein; ihre Summe wäre mindestens 0. Beide Summen sind aber immer gleich. Deshalb kann kein Weight-Set des einzelnen Perceptrons XOR darstellen.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-xor">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+<section class="ws-chapter" id="kap-xor-hidden" data-chapter="kap-xor-hidden">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 8 · ca. 15 min</p><h2 class="ws-h1"><span class="ws-h1-num">8</span>XOR mit einem Hidden Layer</h2></header>
+      <section class="ws-task" id="t-xor-hidden" data-task="t-xor-hidden" data-num="18">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 18</span></div>
+        <div class="ws-task-text"><p class="ws-text">Schliesse das Testfenster mit <strong>close</strong>. Ergänze wieder einen hidden layer: Stelle <strong>Layers</strong> auf 3 und <strong>Hidden layer size</strong> auf 2. Die vier XOR-samples bleiben gleich. Ein hidden layer erzeugt Zwischenwerte, die das output-Neuron auswertet.</p>
+<p class="ws-text">Versuche, die weights selbst einzustellen: Die beiden hidden-Neuronen könnten OR und NAND (NOT AND) ausführen, das output-Neuron könnte deren Ergebnisse wie AND verbinden. Du darfst dazu das Weight-Set <code>[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]</code> über <strong>edit or load weights via JSON</strong> einsetzen.</p>
+<p class="ws-text">Alternativ kannst du trainieren: Stelle learning rate 0.3, momentum 0 und epochs 5000 ein, klicke <strong>random weights</strong> und <strong>train</strong>. Schliesse den Trainingsgraphen mit <strong>close</strong> und prüfe mit <strong>test with train data</strong>. Falls das Training keine Lösung findet, wiederhole es einmal oder verwende das vorgegebene Weight-Set.</p>
+<p class="ws-text">Notiere für alle vier samples die Entscheidungen sowie die beiden hidden-Werte und den output. Schliesse ein offenes Testfenster mit <strong>close</strong>, um die samples in der network visualisation auszuwählen.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-xor-hidden-training" data-q="q-xor-hidden-training">
+      <p class="ws-q-prompt"><span class="ws-q-label">a</span>Löst dein Netz die vier XOR-Fälle? Hast du weights selbst eingestellt oder trainiert?</p>
+      <div class="ws-field" data-kind="table" data-f="q-xor-hidden-training:0"><label class="ws-label" for="f-q-xor-hidden-training-0">Ergebnis:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-xor-hidden-training:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-xor-hidden-training-1">Fazit:</label><textarea id="f-q-xor-hidden-training-1" class="ws-input" rows="2" data-f="q-xor-hidden-training:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-hidden-training:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Beispiel – dein Ergebnis darf abweichen</p>
+      <div class="ws-solution-body"><p class="ws-text">Ein mögliches erfolgreiches Netz liefert Entscheidungen 0, 1, 1, 0. Ein Training findet nicht immer eine Lösung; die outputs variieren.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-xor-zwischenwerte" data-q="q-xor-zwischenwerte">
+      <p class="ws-q-prompt"><span class="ws-q-label">b</span>Notiere die Zwischenwerte und Entscheidungen deines Netzes.</p>
+      <div class="ws-field" data-kind="table" data-f="q-xor-zwischenwerte:0"><label class="ws-label" for="f-q-xor-zwischenwerte-0">XOR mit zwei hidden-Neuronen:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>hidden 1</th><th>hidden 2</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – hidden 1"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – hidden 2"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 · 00 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="1 · 00 – Entscheidung"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – hidden 1"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – hidden 2"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 · 01 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="2 · 01 – Entscheidung"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – hidden 1"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – hidden 2"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="3 · 10 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="3 · 10 – Entscheidung"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – hidden 1"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – hidden 2"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="4 · 11 – output"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="4 · 11 – Entscheidung"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-xor-zwischenwerte:0" hidden>Tabelle leeren</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Beispiel – dein Ergebnis darf abweichen</p>
+      <div class="ws-solution-body"><p class="ws-text">Für das vorgegebene Weight-Set ergeben sich ungefähr die folgenden Werte. Bei anderen gelernten oder selbst gewählten weights können die Zwischenwerte anders sein.</p>
+<div class="ws-table-wrap"><table class="ws-table"><thead><tr><th>Fall</th><th>hidden 1</th><th>hidden 2</th><th>output</th><th>Entscheidung</th></tr></thead><tbody><tr><td>1 · 00</td><td>0.05</td><td>1.00</td><td>0.06</td><td>0</td></tr><tr><td>2 · 01</td><td>0.95</td><td>0.95</td><td>0.92</td><td>1</td></tr><tr><td>3 · 10</td><td>0.95</td><td>0.95</td><td>0.92</td><td>1</td></tr><tr><td>4 · 11</td><td>1.00</td><td>0.05</td><td>0.06</td><td>0</td></tr></tbody></table></div></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-xor-hidden" data-q="q-xor-hidden">
+      <p class="ws-q-prompt"><span class="ws-q-label">c</span>Welche Zwischenwerte und Verbindungen tragen bei deinem Netz zur XOR-Entscheidung bei?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-hidden-0" class="ws-input" rows="3" data-f="q-xor-hidden:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-hidden:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Beim vorgegebenen Set nähern die hidden-Neuronen OR und NAND an; das output-Neuron verbindet sie ungefähr wie AND. Andere erfolgreiche Weight-Sets können andere Zwischenwerte verwenden.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-xor-vergleich" data-q="q-xor-vergleich">
+      <p class="ws-q-prompt"><span class="ws-q-label">d</span>Was blieb gegenüber dem Perceptron-Versuch gleich, was änderte sich? Was zeigt ein funktionierendes Weight-Set?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-vergleich-0" class="ws-input" rows="3" data-f="q-xor-vergleich:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-vergleich:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Inputs, targets und samples blieben gleich. Hinzu kamen zwei hidden-Neuronen und ihre Verbindungen. Ein funktionierendes Set zeigt, dass diese Architektur XOR darstellen kann, auch wenn ein Trainingsversuch keine Lösung findet.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<aside class="ws-merke"><strong class="ws-merke-label">Merke</strong><p class="ws-text">Ein einzelnes Perceptron kann XOR nicht abbilden; ein Netz mit einem geeigneten hidden layer hingegen schon.</p></aside>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-xor-hidden">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+<section class="ws-chapter is-assessment" id="kap-abschluss" data-chapter="kap-abschluss">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 9 · ca. 5 min</p><h2 class="ws-h1"><span class="ws-h1-num">9</span>Abschluss</h2></header>
+      <section class="ws-task" id="t-abschluss" data-task="t-abschluss" data-num="19">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 19</span></div>
         <div class="ws-task-text"><p class="ws-text">Halte die wichtigsten Erkenntnisse fest.</p></div>
         
       </div>
@@ -325,25 +612,38 @@
         <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
       </div>
     </div>
+    </div>
+<div class="ws-q" id="q-abschluss-xor" data-q="q-abschluss-xor">
+      <p class="ws-q-prompt"><span class="ws-q-label">c</span>Warum kann ein einzelnes Perceptron XOR nicht darstellen? Was ermöglicht ein hidden layer?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-abschluss-xor-0" class="ws-input" rows="4" data-f="q-abschluss-xor:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-abschluss-xor:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Beim Perceptron müssen die Summen der XOR-Fälle die Beziehung z(00) + z(11) = z(01) + z(10) erfüllen; die für XOR benötigten Vorzeichen widersprechen dem. Ein hidden layer erzeugt zusätzliche Zwischenwerte, die das output-Neuron gemeinsam auswerten kann.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
     </div></div>
     </section>
       <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-abschluss">Antworten dieses Kapitels löschen</button></footer>
     </section>
-<section class="ws-chapter is-optional" id="kap-vertiefung-weights" data-chapter="kap-vertiefung-weights">
-      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 6</p><h2 class="ws-h1"><span class="ws-h1-num">6</span>Vertiefung: Andere Weights und Targets</h2></header>
-      <section class="ws-task is-optional" id="t-zweites-and" data-task="t-zweites-and" data-num="11" data-optional>
+<section class="ws-chapter is-optional" id="kap-xor-geometrie" data-chapter="kap-xor-geometrie">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 10</p><h2 class="ws-h1"><span class="ws-h1-num">10</span>Vertiefung: XOR geometrisch verstehen</h2></header>
+      <section class="ws-task is-optional" id="t-xor-geometrie" data-task="t-xor-geometrie" data-num="20" data-optional>
       <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 11 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Finde und überprüfe ein zweites ganzzahliges Weight-Set für AND.</p></div>
-        
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 20 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Zeichne auf Papier ein Koordinatensystem wie in <a class="ws-ref" href="#abb-xor-koordinaten">Abb.&nbsp;3</a>. Trage 00, 01, 10 und 11 ein und markiere die beiden XOR-Klassen unterschiedlich.</p></div>
+        <figure class="ws-figure" id="abb-xor-koordinaten" style="--ws-fig-width:55%"><img src="img/xor-koordinaten.svg" alt="Leeres Koordinatensystem mit A auf der waagrechten und B auf der senkrechten Achse; beide Achsen sind bei 0 und 1 beschriftet." loading="lazy" data-zoom><figcaption><strong>Abb.&nbsp;3</strong> · Koordinatensystem für die vier Input-Kombinationen.</figcaption></figure>
       </div>
-      <div class="ws-questions"><div class="ws-q" id="q-zweites-and" data-q="q-zweites-and">
-      <p class="ws-q-prompt">Bleiben die Entscheidungen gleich? Welche outputs liegen näher bei 0 und 1?</p>
-      <div class="ws-field" data-kind="text"><textarea id="f-q-zweites-and-0" class="ws-input" rows="3" data-f="q-zweites-and:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-zweites-and:0" hidden>Löschen</button></div>
+      <div class="ws-questions"><div class="ws-q" id="q-xor-geometrie" data-q="q-xor-geometrie">
+      <p class="ws-q-prompt">Kann eine Gerade die beiden Klassen trennen?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-geometrie-0" class="ws-input" rows="3" data-f="q-xor-geometrie:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-geometrie:0" hidden>Löschen</button></div>
       <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
       <div class="ws-solution" data-solution hidden>
       <p class="ws-solution-head">Musterlösung</p>
-      <div class="ws-solution-body"><p class="ws-text">Zum Beispiel [2, 2, −3] statt [4, 4, −6]: Die Entscheidungen sind gleich, aber bei [4, 4, −6] liegen die outputs näher an 0 beziehungsweise 1.</p></div>
+      <div class="ws-solution-body"><p class="ws-text">Nein. Die Punkte jeder Klasse liegen sich diagonal gegenüber; keine einzelne Gerade trennt beide Klassen vollständig.</p></div>
       
       <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
         <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
@@ -351,19 +651,19 @@
     </div>
     </div></div>
     </section>
-<section class="ws-task is-optional" id="t-or-targets" data-task="t-or-targets" data-num="12" data-optional>
+<section class="ws-task is-optional" id="t-xor-linear" data-task="t-xor-linear" data-num="21" data-optional>
       <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 12 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Setze dein OR-Weight-Set erneut ein. Klicke unter Data auf <strong>edit in table</strong>, ändere die targets bei 01 und 10 auf 1, benenne die Target-Spalte mit <strong>label targets</strong> in OR um und bestätige mit <strong>set data</strong>. Prüfe mit <strong>test with train data</strong>.</p></div>
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 21 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Bei einem Perceptron ist die Grenze z = 0 eine Gerade, sofern die beiden input-weights nicht beide null sind. Sind beide null, entscheidet das Netz für alle inputs gleich.</p></div>
         
       </div>
-      <div class="ws-questions"><div class="ws-q" id="q-or-targets" data-q="q-or-targets">
-      <p class="ws-q-prompt">Welche targets stehen nun in der Tabelle? Hat das Ändern der targets die outputs verändert?</p>
-      <div class="ws-field" data-kind="text"><textarea id="f-q-or-targets-0" class="ws-input" rows="3" data-f="q-or-targets:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-or-targets:0" hidden>Löschen</button></div>
+      <div class="ws-questions"><div class="ws-q" id="q-xor-linear" data-q="q-xor-linear">
+      <p class="ws-q-prompt">Warum kann kein einzelnes Perceptron XOR lösen?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-linear-0" class="ws-input" rows="3" data-f="q-xor-linear:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-linear:0" hidden>Löschen</button></div>
       <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
       <div class="ws-solution" data-solution hidden>
       <p class="ws-solution-head">Musterlösung</p>
-      <div class="ws-solution-body"><p class="ws-text">Die targets sind 0, 1, 1, 1. Die outputs bleiben unverändert, solange inputs, Architektur und weights gleich bleiben.</p></div>
+      <div class="ws-solution-body"><p class="ws-text">Die Entscheidungsschwelle 0.5 entspricht z = 0. Ein einzelnes Perceptron kann damit nur linear trennen oder immer gleich entscheiden. XOR ist nicht linear trennbar.</p></div>
       
       <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
         <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
@@ -371,24 +671,21 @@
     </div>
     </div></div>
     </section>
-      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-vertiefung-weights">Antworten dieses Kapitels löschen</button></footer>
-    </section>
-<section class="ws-chapter is-optional" id="kap-mehrere-outputs" data-chapter="kap-mehrere-outputs">
-      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 7</p><h2 class="ws-h1"><span class="ws-h1-num">7</span>Vertiefung: AND und OR gleichzeitig</h2></header>
-      <section class="ws-task is-optional" id="t-zwei-outputs" data-task="t-zwei-outputs" data-num="13" data-optional>
+<p class="ws-text">Ein hidden layer stellt dieselben inputs anders dar: Jedes sample erhält zwei hidden-Werte. Diese bilden einen Punkt in einem neuen Koordinatensystem. <strong>PCA</strong> (Principal Component Analysis) zeigt die Werte in neuen Richtungen: PC1 beschreibt die Richtung mit der grössten Streuung, PC2 eine weitere dazu senkrechte Richtung. Bei mehr als zwei hidden-Werten zeigt PCA 2D nur einen Ausschnitt; hier hat der hidden layer genau zwei Werte.</p>
+<section class="ws-task is-optional" id="t-xor-pca" data-task="t-xor-pca" data-num="22" data-optional>
       <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 13 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Lade das Projekt <strong>perceptron</strong> erneut. Erhöhe unter <strong>Network architecture</strong> die <strong>Output size</strong> von 1 auf 2. Öffne <strong>edit in table</strong> und beschrifte über <strong>label targets</strong> die beiden Target-Spalten mit AND und OR.</p>
-<p class="ws-text">Trage für die vier samples die target-Paare [0, 0], [0, 1], [0, 1], [1, 1] ein und bestätige mit <strong>set data</strong>. Stelle anschliessend über <strong>edit or load weights via JSON</strong> die weights <code>[[[4, 4, -6], [4, 4, -2]]]</code> ein. Teste alle vier samples.</p></div>
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 22 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Lade das Projekt <strong>XOR</strong> neu. Es hat zwei inputs, zwei hidden-Neuronen und einen output. Setze unter <strong>Weights</strong> mit <strong>edit or load weights via JSON</strong> und <strong>set weights</strong> das Set <code>[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]</code> ein.</p>
+<p class="ws-text">Öffne unter <strong>Testing</strong> die Ansicht <strong>inspect hidden activations</strong> und wähle <strong>hidden 1</strong> und <strong>PCA 2D</strong>. Die Nummern entsprechen den samples in der Data-Tabelle; die Füllfarbe kennzeichnet hier das target, nicht die Vorhersage. Fahre für weitere Informationen über einen Punkt. Vergleiche die Ansicht mit deiner Zeichnung der inputs.</p></div>
         
       </div>
-      <div class="ws-questions"><div class="ws-q" id="q-zwei-outputs" data-q="q-zwei-outputs">
-      <p class="ws-q-prompt">Was verwenden die beiden Entscheidungen gemeinsam? Was hat jedes output-Neuron für sich?</p>
-      <div class="ws-field" data-kind="text"><textarea id="f-q-zwei-outputs-0" class="ws-input" rows="3" data-f="q-zwei-outputs:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-zwei-outputs:0" hidden>Löschen</button></div>
+      <div class="ws-questions"><div class="ws-q" id="q-xor-pca" data-q="q-xor-pca">
+      <p class="ws-q-prompt">Welche samples liegen aufeinander? Kannst du die beiden XOR-Klassen in dieser Ansicht mit einer Geraden trennen? Was hat sich gegenüber dem Input-Raum verändert und welche Aufgabe übernimmt nun das output-Neuron?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-pca-0" class="ws-input" rows="5" data-f="q-xor-pca:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-pca:0" hidden>Löschen</button></div>
       <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
       <div class="ws-solution" data-solution hidden>
       <p class="ws-solution-head">Musterlösung</p>
-      <div class="ws-solution-body"><p class="ws-text">Beide output-Neuronen verwenden dieselben inputs und denselben Bias-Knoten. Jedes besitzt eigene input-weights und ein eigenes weight für seine Verbindung vom Bias-Knoten.</p></div>
+      <div class="ws-solution-body"><p class="ws-text">Bei diesem Weight-Set liegen die samples 2 (01) und 3 (10) aufeinander: Sie haben dieselben beiden hidden-Werte. Ihre Klasse 1 lässt sich durch eine Gerade von den samples 1 (00) und 4 (11) mit Klasse 0 trennen. Der hidden layer hat die inputs nichtlinear in eine neue Darstellung überführt; das output-Neuron kann dort mit einer linearen Grenze entscheiden. Die PCA-Achsen sind Kombinationen der hidden-Werte, nicht die einzelnen Neuronen. Andere Weight-Sets können eine andere Anordnung erzeugen.</p></div>
       
       <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
         <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
@@ -396,24 +693,37 @@
     </div>
     </div></div>
     </section>
-      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-mehrere-outputs">Antworten dieses Kapitels löschen</button></footer>
+<aside class="ws-hinweis"><p class="ws-text">Überlappende Punkte und ihre Nummern können sich verdecken. Vergleiche gegebenenfalls die hidden-Werte der samples einzeln in der network visualisation. Die PCA-Ansicht wird für die Darstellung skaliert; achte auf die Trennbarkeit, nicht auf den optischen Abstand.</p></aside>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-xor-geometrie">Antworten dieses Kapitels löschen</button></footer>
     </section>
-<section class="ws-chapter is-optional" id="kap-xor" data-chapter="kap-xor">
-      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 8</p><h2 class="ws-h1"><span class="ws-h1-num">8</span>Vertiefung: Vom Perceptron zum XOR-Netz</h2></header>
-      <p class="ws-text">XOR bedeutet «entweder A oder B»: Nur wenn genau einer der inputs 1 ist, soll das Ergebnis 1 sein. Die vier targets sind 0, 1, 1, 0.</p>
-<section class="ws-task is-optional" id="t-xor-perceptron" data-task="t-xor-perceptron" data-num="14" data-optional>
+<section class="ws-chapter is-optional" id="kap-logische-funktionen" data-chapter="kap-logische-funktionen">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 11</p><h2 class="ws-h1"><span class="ws-h1-num">11</span>Vertiefung: Fünf logische Funktionen in einem Netz</h2></header>
+      <p class="ws-text">Digitale Computer verknüpfen Bits mit einfachen logischen Funktionen. Aus Kombinationen von AND, OR und NOT lassen sich beliebige boolesche Funktionen für endlich viele Eingaben zusammensetzen; Computer benötigen darüber hinaus unter anderem Speicher und Steuerung. Unser Netz untersucht fünf einzelne Funktionen, es ist kein vollständiger Computer.</p>
+<p class="ws-text">Wir trainieren ein gemeinsames Netz mit zwei inputs, vier hidden-Neuronen und fünf outputs. Jeder output soll eine eigene Funktion ausgeben: NOT A, NOT B, AND, OR oder XOR.</p>
+<p class="ws-table-caption">Die fünf Funktionen</p><div class="ws-table-wrap"><table class="ws-table"><thead><tr><th>A</th><th>B</th><th>NOT A</th><th>NOT B</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+<section class="ws-task is-optional" id="t-logik-einrichten" data-task="t-logik-einrichten" data-num="23" data-optional>
       <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 14 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Lade unter Projects das Projekt <strong>XOR</strong>. Reduziere unter Network architecture die Anzahl <strong>Layers</strong> von 3 auf 2, sodass kein hidden layer mehr vorhanden ist. Versuche, weights für XOR einzustellen.</p></div>
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 23 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Lade das Projekt <strong>XOR</strong> neu. Stelle unter <strong>Network architecture</strong> die <strong>Hidden layer size</strong> auf 4 und die <strong>Output size</strong> auf 5. Die <strong>Layers</strong> bleiben auf 3. Die vier samples mit A und B bleiben erhalten.</p>
+<p class="ws-text">Klicke <strong>edit in table</strong> und beschrifte über <strong>label targets</strong> die fünf Target-Spalten in dieser Reihenfolge: NOT A, NOT B, AND, OR, XOR. Trage für jedes sample alle fünf targets aus der Tabelle ein, auch die erste Spalte. Kontrolliere, dass alle vier samples training samples sind, und bestätige mit <strong>set data</strong>.</p></div>
         
       </div>
-      <div class="ws-questions"><div class="ws-q" id="q-xor-perceptron" data-q="q-xor-perceptron">
-      <p class="ws-q-prompt">Notiere zwei Weight-Sets und die jeweils falsch beurteilten samples. Warum könnte das Netz Schwierigkeiten haben?</p>
-      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-perceptron-0" class="ws-input" rows="4" data-f="q-xor-perceptron:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-perceptron:0" hidden>Löschen</button></div>
+      <label class="ws-done"><input type="checkbox" data-done="t-logik-einrichten"> <span>erledigt</span></label>
+    </section>
+<section class="ws-task is-optional" id="t-logik-training" data-task="t-logik-training" data-num="24" data-optional>
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 24 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Stelle learning rate 0.3, momentum 0 und epochs 5000 ein. Klicke <strong>random weights</strong> und <strong>train</strong>. Schliesse den Trainingsgraphen mit <strong>close</strong>. Wähle nacheinander alle vier samples und lies die fünf outputs in der network visualisation ab. Interpretiere jeden output einzeln: unter 0.5 = 0, ab 0.5 = 1. Falls nicht alle Entscheidungen passen, trainiere weitere 5000 Epochen oder starte einmal mit neuen Zufallsgewichten.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-logik-training" data-q="q-logik-training">
+      <p class="ws-q-prompt">Welche Entscheidungen liefert dein Netz für die fünf Funktionen? Vergleiche jede Spalte mit den targets.</p>
+      <div class="ws-field" data-kind="table" data-f="q-logik-training:0"><label class="ws-label" for="f-q-logik-training-0">Entscheidungen:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>NOT A</th><th>NOT B</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – NOT B"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 · 00 – AND"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="1 · 00 – OR"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c4" aria-label="1 · 00 – XOR"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – NOT B"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 · 01 – AND"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="2 · 01 – OR"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c4" aria-label="2 · 01 – XOR"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – NOT B"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="3 · 10 – AND"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="3 · 10 – OR"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c4" aria-label="3 · 10 – XOR"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – NOT B"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="4 · 11 – AND"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c3" aria-label="4 · 11 – OR"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c4" aria-label="4 · 11 – XOR"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-logik-training:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-logik-training-1">Vergleich:</label><textarea id="f-q-logik-training-1" class="ws-input" rows="3" data-f="q-logik-training:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-logik-training:1" hidden>Löschen</button></div>
       <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
       <div class="ws-solution" data-solution hidden>
       <p class="ws-solution-head">Musterlösung</p>
-      <div class="ws-solution-body"><p class="ws-text">Kein einzelnes Perceptron kann alle vier XOR-Fälle gleichzeitig korrekt trennen: Die beiden Klassen liegen im A-B-Koordinatensystem diagonal gegenüber und sind nicht durch eine einzige Gerade trennbar.</p></div>
+      <div class="ws-solution-body"><p class="ws-text">Ein erfolgreiches Training liefert für 00 die Entscheidungen 1, 1, 0, 0, 0; für 01: 1, 0, 0, 1, 1; für 10: 0, 1, 0, 1, 1; für 11: 0, 0, 1, 1, 0. Die outputs und weights können von Lauf zu Lauf variieren; ein Trainingserfolg ist nicht garantiert.</p></div>
       
       <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
         <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
@@ -421,20 +731,34 @@
     </div>
     </div></div>
     </section>
-<section class="ws-task is-optional" id="t-xor-hidden" data-task="t-xor-hidden" data-num="15" data-optional>
+<section class="ws-task is-optional" id="t-logik-weights" data-task="t-logik-weights" data-num="25" data-optional>
       <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 15 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Ergänze wieder einen hidden layer mit zwei Neuronen. Versuche, selbst weights zu finden. Hilfe: Die hidden-Neuronen könnten OR und NAND (NOT AND) ausführen.</p>
-<p class="ws-text">Falls nötig, gib dieses Weight-Set ein: <code>[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]</code>. Prüfe alle vier samples.</p></div>
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 25 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Betrachte unter <strong>Weights</strong> die zweite innere Liste: Sie enthält für jedes output-Neuron eine eigene Zeile mit vier weights von hidden 1 bis hidden 4 und zuletzt dem weight vom Bias-Knoten. Die erste Zeile gehört zu NOT A, die fünfte zu XOR. Die Zahlen sind gerundet; du kannst auch in der Visualisierung über die Verbindungen fahren.</p>
+<p class="ws-text">Notiere die fünf weights für NOT A und XOR. Wähle dann sample 00 und lies die vier hidden-Werte und den XOR-output in der network visualisation ab.</p></div>
         
       </div>
-      <div class="ws-questions"><div class="ws-q" id="q-xor-hidden" data-q="q-xor-hidden">
-      <p class="ws-q-prompt">Welche Aufgaben übernehmen die hidden-Neuronen und das output-Neuron?</p>
-      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-hidden-0" class="ws-input" rows="3" data-f="q-xor-hidden:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-hidden:0" hidden>Löschen</button></div>
+      <div class="ws-questions"><div class="ws-q" id="q-logik-weights" data-q="q-logik-weights">
+      <p class="ws-q-prompt"><span class="ws-q-label">a</span>Vergleiche die Vorzeichen der Verbindungen zu NOT A und XOR. Was bedeutet ein positives beziehungsweise negatives weight bei gleichem hidden-Wert?</p>
+      <div class="ws-field" data-kind="table" data-f="q-logik-weights:0"><label class="ws-label" for="f-q-logik-weights-0">Weights:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>zu NOT A</th><th>zu XOR</th></tr></thead><tbody><tr data-row="h1"><th scope="row">hidden 1</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="hidden 1 – zu NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="hidden 1 – zu XOR"></td></tr><tr data-row="h2"><th scope="row">hidden 2</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="hidden 2 – zu NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="hidden 2 – zu XOR"></td></tr><tr data-row="h3"><th scope="row">hidden 3</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="hidden 3 – zu NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="hidden 3 – zu XOR"></td></tr><tr data-row="h4"><th scope="row">hidden 4</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="hidden 4 – zu NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="hidden 4 – zu XOR"></td></tr><tr data-row="bias"><th scope="row">Bias-Knoten</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="Bias-Knoten – zu NOT A"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="Bias-Knoten – zu XOR"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-logik-weights:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-logik-weights-1">Vergleich:</label><textarea id="f-q-logik-weights-1" class="ws-input" rows="3" data-f="q-logik-weights:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-logik-weights:1" hidden>Löschen</button></div>
       <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
       <div class="ws-solution" data-solution hidden>
       <p class="ws-solution-head">Musterlösung</p>
-      <div class="ws-solution-body"><p class="ws-text">Die hidden-Neuronen nähern OR und NAND an; das output-Neuron verbindet sie wie AND. Die outputs liegen ungefähr bei 0.1, 0.9, 0.9 und 0.1.</p></div>
+      <div class="ws-solution-body"><p class="ws-text">Die Werte und Vorzeichen hängen vom Training ab. Ein positiver Beitrag erhöht die gewichtete Summe des betreffenden outputs, ein negativer senkt sie. Die anderen hidden-Werte und das weight vom Bias-Knoten wirken ebenfalls mit.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-logik-nachvollzug" data-q="q-logik-nachvollzug">
+      <p class="ws-q-prompt"><span class="ws-q-label">b</span>Berechne für sample 00 näherungsweise die gewichtete Summe des XOR-outputs aus den vier hidden-Werten und den notierten XOR-weights; addiere das weight vom Bias-Knoten. Lies den output im <button type="button" class="ws-inline-tool" data-ws-tool="sigmoid" aria-haspopup="dialog">Sigmoid-Schaubild</button> ab und vergleiche mit der App. Liegt z ausserhalb des Bereichs −6 bis 6, verwende den nächstgelegenen Randwert als Näherung.</p>
+      <div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-logik-nachvollzug-0">Rechnung und Vergleich:</label><textarea id="f-q-logik-nachvollzug-0" class="ws-input" rows="4" data-f="q-logik-nachvollzug:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-logik-nachvollzug:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Für dein Netz gilt z = h1 × w1 + h2 × w2 + h3 × w3 + h4 × w4 + 1 × wBK. Die Sigmoidfunktion bildet z auf den XOR-output ab. Für z kleiner als −6 liegt der output noch näher bei 0, für z grösser als 6 noch näher bei 1. Wegen gerundeter weights und hidden-Werte sind kleine Abweichungen zur App möglich.</p></div>
       
       <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
         <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
@@ -442,30 +766,9 @@
     </div>
     </div></div>
     </section>
-<section class="ws-task is-optional" id="t-xor-training" data-task="t-xor-training" data-num="16" data-optional>
-      <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 16 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Setze die weights mit <strong>random weights</strong> zurück. Wähle learning rate 0.3, momentum 0 und epochs 1000 und klicke <strong>train</strong>. Prüfe mit <strong>test with train data</strong>. Wiederhole den Versuch bei Bedarf.</p></div>
-        
-      </div>
-      <div class="ws-questions"><div class="ws-q" id="q-xor-training" data-q="q-xor-training">
-      <p class="ws-q-prompt">Gelingt das Training jedes Mal? Sind die gelernten weights identisch mit dem vorgegebenen Set?</p>
-      <div class="ws-field" data-kind="text"><textarea id="f-q-xor-training-0" class="ws-input" rows="3" data-f="q-xor-training:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-xor-training:0" hidden>Löschen</button></div>
-      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
-      <div class="ws-solution" data-solution hidden>
-      <p class="ws-solution-head">Musterlösung</p>
-      <div class="ws-solution-body"><p class="ws-text">Die Ergebnisse hängen unter anderem von den Zufallsgewichten ab; auch erfolgreiche Durchläufe können unterschiedliche Weight-Sets ergeben.</p></div>
-      
-      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
-        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
-      </div>
-    </div>
-    </div></div>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-logische-funktionen">Antworten dieses Kapitels löschen</button></footer>
     </section>
-<aside class="ws-merke"><strong class="ws-merke-label">Merke</strong><p class="ws-text">Ein einzelnes Perceptron kann XOR nicht abbilden; ein Netz mit einem geeigneten hidden layer hingegen schon.</p></aside>
-      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-xor">Antworten dieses Kapitels löschen</button></footer>
-    </section>
-      <footer class="ws-footer"><span>NNPlayground · Arbeitsstand: erste Online-Version</span><span>Deine Eingaben werden nur in diesem Browser gespeichert. Sichere sie regelmässig unter «Meine Daten».</span></footer>
+      <footer class="ws-footer"><span>NNPlayground · Arbeitsstand: überarbeitete Online-Version</span><span>Deine Eingaben werden nur in diesem Browser gespeichert. Sichere sie regelmässig unter «Meine Daten».</span></footer>
     </article>
   </main>
 </div>

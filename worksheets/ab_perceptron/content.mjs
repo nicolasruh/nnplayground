@@ -25,18 +25,20 @@ export default {
   appRoot: '../../',
   sigmoidExplorer: true,
   facts: [
-    { label: 'Zeit', value: 'ca. 45 min + Vertiefungen' },
+    { label: 'Zeit', value: 'ca. 90 min + Vertiefungen' },
     { label: 'Niveau', value: '11./12. Klasse' },
     { label: 'Fokus', value: 'berechnen · beobachten · selbst einstellen' },
   ],
   leitfrage: 'Wie erzeugen weights und ein Bias-Knoten aus zwei inputs eine Entscheidung?',
-  footer: 'NNPlayground · Arbeitsstand: erste Online-Version',
+  footer: 'NNPlayground · Arbeitsstand: überarbeitete Online-Version',
   intro: [
     { type: 'heading', text: 'Das kannst du nach diesem Arbeitsblatt' },
     { type: 'goals', items: [
       'Den [[output]] eines Neurons aus seinen [[input|inputs]], [[weights]] und dem [[bias|Bias-Knoten]] nachvollziehen.',
       'Gewichtete Summen berechnen und den output an der Sigmoid-Kurve ablesen.',
       'Weights für AND und OR finden und die Wirkung des Bias-Knotens erklären.',
+      'Unterschiedliche Weight-Sets und ihren Einfluss auf die Entscheidungen vergleichen.',
+      'Die Grenze eines Perceptrons für XOR erklären und ein XOR-Netz mit hidden layer untersuchen.',
     ] },
     { type: 'heading', text: 'Startklar' },
     text(P(
@@ -125,7 +127,81 @@ export default {
           question('q-or', 'Welches weight für die Verbindung vom Bias-Knoten hast du gewählt? Welche outputs und Entscheidungen entstehen?', [line('Weight-Set [wA, wB, wBK]:'), grid('Vier Fälle:', ['output', 'Entscheidung'], cases)], 'Aus [4, 4, −6] wird beispielsweise [4, 4, −2]. Die outputs sind ungefähr 0.12, 0.88, 0.88 und 1.00; die Entscheidungen sind 0, 1, 1, 1.'),
           question('q-bias', 'Erkläre anhand von AND und OR, wie das weight vom Bias-Knoten die Entscheidungsschwelle verschiebt.', [area()], 'Ein weniger negatives weight vom Bias-Knoten lässt schon einen aktiven input genügen. Beim stärker negativen weight für AND müssen beide inputs aktiv sein.'),
         ]),
-        { type: 'hinweis', text: 'Die targets in der App beschreiben weiterhin AND, auch wenn dein Netz nun OR berechnet. Deshalb kann die App für OR-Fälle einen error anzeigen. Targets ändern den output nicht. Du kannst sie in der optionalen Vertiefung anpassen.' },
+        { type: 'hinweis', text: 'Die targets in der App beschreiben weiterhin AND, auch wenn dein Netz nun OR berechnet. Deshalb kann die App für OR-Fälle einen error anzeigen. Targets ändern den output nicht.' },
+      ],
+    },
+    {
+      id: 'kap-gewicht-staerke',
+      title: 'Gleiche Entscheidung, andere Outputs',
+      time: '8 min',
+      blocks: [
+        text('Verschiedene Weight-Sets können dieselben Entscheidungen erzeugen. Wir untersuchen nun getrennt die Entscheidung und den genauen output. Ein output nahe bei 0.5 liegt näher an der Entscheidungsschwelle; das ist hier keine Garantie für die Zuverlässigkeit einer Vorhersage.'),
+        task('t-zweites-and', 'Vergleiche die beiden AND-Weight-Sets [2, 2, −3] und [4, 4, −6]. Berechne die Summen zunächst für sample 2 (01) und sample 4 (11). Lies die outputs im [Sigmoid-Schaubild](sigmoid:) ab und prüfe sie in der App. Die übrigen Zeilen kannst du bei Bedarf ergänzen.', [
+          question('q-zweites-and', 'Bleiben die Entscheidungen gleich? Welche outputs liegen näher bei 0 und 1?', [area()], 'Beide Sets ergeben die Entscheidungen 0, 0, 0, 1. Bei [2, 2, −3] sind die Summen −3, −1, −1, 1; beim doppelten Set −6, −2, −2, 2. Die outputs des zweiten Sets liegen näher bei 0 beziehungsweise 1.'),
+          question('q-and-vergleich-tabelle', 'Notiere Summen, outputs und Entscheidungen der beiden samples.', [grid('Set [2, 2, −3]:', ['Summe', 'output', 'Entscheidung'], cases), grid('Set [4, 4, −6]:', ['Summe', 'output', 'Entscheidung'], cases)], 'Für 01 und 11: Bei [2, 2, −3] sind die Summen −1 und 1, die outputs ungefähr 0.27 und 0.73. Bei [4, 4, −6] sind die Summen −2 und 2, die outputs ungefähr 0.12 und 0.88. Die Entscheidungen bleiben 0 und 1.'),
+        ]),
+        task('t-and-skalierung', 'Vergleiche die Summen der beiden Sets und die Stellung der outputs auf der Sigmoid-Kurve.', [
+          question('q-and-skalierung', 'Was passiert hier beim Verdoppeln aller drei weights? Warum bleiben die Entscheidungen gleich?', [area()], 'Jede Summe wird verdoppelt, ihr Vorzeichen bleibt gleich. Die Sigmoidfunktion liefert deshalb weiterhin auf derselben Seite von 0.5 liegende outputs, aber weiter von 0.5 entfernt. Ein einzelnes weight allein zu verdoppeln hätte nicht unbedingt dieselbe Wirkung.'),
+        ]),
+      ],
+    },
+    {
+      id: 'kap-input-vergleich',
+      title: 'Inputs gezielt gewichten',
+      time: '7 min',
+      blocks: [
+        text('Nun untersuchst du, wie sich unterschiedliche input-weights auswirken. Behalte die Entscheidungsschwelle von 0.5 und das weight vom Bias-Knoten bei −3.'),
+        task('t-input-vorhersage', 'Betrachte das Set [6, 2, −3]. Berechne zuerst für sample 2 (01) und sample 3 (10) die gewichtete Summe und leite daraus die Entscheidung ab. Kontrolliere danach mit der App; die übrigen Zeilen sind freiwillig.', [
+          question('q-input-vorhersage', 'Notiere Summe, output und Entscheidung. Welcher input bestimmt die Entscheidung?', [grid('Set [6, 2, −3]:', ['Summe', 'output', 'Entscheidung'], cases), area('Regel:')], 'Die Summen sind −3, −1, 3 und 5; die outputs ungefähr 0.05, 0.27, 0.95 und 0.99. Die Entscheidungen 0, 0, 1, 1 entsprechen A. B beeinflusst den output, verändert aber bei diesen vier samples die Entscheidung nicht.'),
+        ]),
+        task('t-input-tauschen', 'Vertausche nun die beiden input-weights: [2, 6, −3]. Sage zuerst voraus, was sich ändert. Prüfe danach die samples 2 und 3 in der App; die übrigen Zeilen sind freiwillig.', [
+          question('q-input-tauschen', 'Notiere Summe, output und Entscheidung und vergleiche mit dem vorherigen Set.', [grid('Set [2, 6, −3]:', ['Summe', 'output', 'Entscheidung'], cases), area('Vergleich:')], 'Die Summen sind −3, 3, −1 und 5; die outputs ungefähr 0.05, 0.95, 0.27 und 0.99. Die Entscheidungen 0, 1, 0, 1 entsprechen B. Beim Vertauschen der input-weights tauschen die Fälle 01 und 10 ihre Ergebnisse.'),
+        ]),
+        task('t-input-begruenden', 'Vergleiche die beiden Experimente mit dem AND-Set [4, 4, −6].', [
+          question('q-input-begruenden', 'Warum hat bei den neuen Sets jeweils ein input allein für die Entscheidung mehr Gewicht? Ist der andere input deshalb wirkungslos?', [area('', 4)], 'Der grössere Beitrag 6 übersteigt den festen Beitrag −3 bereits allein; der kleinere Beitrag 2 nicht. Beide weights sind aber ungleich null: Auch der kleinere input verändert die Summe und damit den output. Bei AND reicht dagegen keiner der beiden Beiträge allein.'),
+        ]),
+      ],
+    },
+    {
+      id: 'kap-xor',
+      title: 'Die Grenze des Perceptrons: XOR',
+      time: '15 min',
+      blocks: [
+        text('XOR bedeutet «entweder A oder B»: Nur wenn genau einer der inputs 1 ist, soll das Ergebnis 1 sein. Die vier targets sind 0, 1, 1, 0.'),
+        task('t-xor-perceptron', 'Lade unter Projects das Projekt **XOR**. Reduziere unter Network architecture die Anzahl **Layers** von 3 auf 2, sodass kein hidden layer mehr vorhanden ist. Versuche, weights für XOR einzustellen.', [
+          question('q-xor-perceptron', 'Notiere zwei Weight-Sets und die jeweils falsch beurteilten samples. Warum könnte das Netz Schwierigkeiten haben?', [area('', 4)], 'Kein einzelnes Perceptron kann alle vier XOR-Fälle gleichzeitig korrekt trennen: Die beiden Klassen liegen im A-B-Koordinatensystem diagonal gegenüber und sind nicht durch eine einzige Gerade trennbar.'),
+        ]),
+        text('Beim training verändert die App die weights anhand der Abweichung vom target. Ein misslungenes Training allein beweist jedoch nicht, dass es keine passende Lösung gibt.'),
+        task('t-xor-versuche', P(
+          'Kontrolliere, dass alle vier XOR-samples als training samples markiert sind. Stelle **learning rate = 0.3**, **momentum = 0** und **epochs = 3000** ein. Klicke **random weights**, dann **train**. Schliesse den Trainingsgraphen mit **close**, teste mit **test with train data** und notiere die vier outputs und Entscheidungen.',
+          'Schliesse das Testfenster mit **close**. Starte mit **random weights** ein zweites Mal und wiederhole Training und Test. Begrenze dich auf diese beiden Durchläufe.',
+        ), [
+          question('q-xor-versuche', 'Wie unterscheiden sich die Ergebnisse? Löst ein Durchlauf alle vier XOR-Fälle?', [grid('Erster Durchlauf:', ['output', 'Entscheidung'], cases), grid('Zweiter Durchlauf:', ['output', 'Entscheidung'], cases), area('Vergleich:', 3)], 'Die outputs können variieren, aber ein einzelnes Perceptron kann XOR nicht für alle vier Fälle gleichzeitig korrekt darstellen. Nahe 0.50 zeigt die gerundete Anzeige die Entscheidung nicht sicher: Fahre über das output-Neuron für einen genaueren Wert oder beachte die farbige Fehleranzeige.'),
+          question('q-fehlversuche', 'Beweisen zwei misslungene Trainingsversuche bereits, dass es kein passendes Weight-Set gibt?', [area()], 'Nein. Möglicherweise hat das Training eine vorhandene Lösung nicht gefunden. Dass ein Perceptron XOR tatsächlich nicht darstellen kann, lässt sich geometrisch begründen; siehe die zusätzliche Geometrieaufgabe.'),
+        ]),
+        text('Die Unmöglichkeit lässt sich auch ohne Training zeigen. Für z = A × wA + B × wB + wBK gilt immer: z(00) + z(11) = z(01) + z(10).'),
+        task('t-xor-nachweis', 'Bei der Schwelle 0.5 bedeutet Entscheidung 0 eine negative Summe z; Entscheidung 1 erfordert z grösser oder gleich 0.', [
+          question('q-xor-nachweis', 'Welche Vorzeichen müssten die beiden Seiten der Gleichung für XOR haben? Warum ist das ein Widerspruch?', [area('', 4)], 'Für XOR müssten z(00) und z(11) negativ sein; ihre Summe wäre negativ. z(01) und z(10) müssten mindestens 0 sein; ihre Summe wäre mindestens 0. Beide Summen sind aber immer gleich. Deshalb kann kein Weight-Set des einzelnen Perceptrons XOR darstellen.'),
+        ]),
+      ],
+    },
+    {
+      id: 'kap-xor-hidden',
+      title: 'XOR mit einem Hidden Layer',
+      time: '15 min',
+      blocks: [
+        task('t-xor-hidden', P(
+          'Schliesse das Testfenster mit **close**. Ergänze wieder einen hidden layer: Stelle **Layers** auf 3 und **Hidden layer size** auf 2. Die vier XOR-samples bleiben gleich. Ein hidden layer erzeugt Zwischenwerte, die das output-Neuron auswertet.',
+          'Versuche, die weights selbst einzustellen: Die beiden hidden-Neuronen könnten OR und NAND (NOT AND) ausführen, das output-Neuron könnte deren Ergebnisse wie AND verbinden. Du darfst dazu das Weight-Set `[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]` über **edit or load weights via JSON** einsetzen.',
+          'Alternativ kannst du trainieren: Stelle learning rate 0.3, momentum 0 und epochs 5000 ein, klicke **random weights** und **train**. Schliesse den Trainingsgraphen mit **close** und prüfe mit **test with train data**. Falls das Training keine Lösung findet, wiederhole es einmal oder verwende das vorgegebene Weight-Set.',
+          'Notiere für alle vier samples die Entscheidungen sowie die beiden hidden-Werte und den output. Schliesse ein offenes Testfenster mit **close**, um die samples in der network visualisation auszuwählen.',
+        ), [
+          { id: 'q-xor-hidden-training', prompt: 'Löst dein Netz die vier XOR-Fälle? Hast du weights selbst eingestellt oder trainiert?', fields: [grid('Ergebnis:', ['output', 'Entscheidung'], cases), area('Fazit:', 2)], solution: { text: 'Ein mögliches erfolgreiches Netz liefert Entscheidungen 0, 1, 1, 0. Ein Training findet nicht immer eine Lösung; die outputs variieren.', example: true } },
+          { id: 'q-xor-zwischenwerte', prompt: 'Notiere die Zwischenwerte und Entscheidungen deines Netzes.', fields: [grid('XOR mit zwei hidden-Neuronen:', ['hidden 1', 'hidden 2', 'output', 'Entscheidung'], cases)], solution: { example: true, text: 'Für das vorgegebene Weight-Set ergeben sich ungefähr die folgenden Werte. Bei anderen gelernten oder selbst gewählten weights können die Zwischenwerte anders sein.', blocks: [table('', ['Fall', 'hidden 1', 'hidden 2', 'output', 'Entscheidung'], [['1 · 00', '0.05', '1.00', '0.06', '0'], ['2 · 01', '0.95', '0.95', '0.92', '1'], ['3 · 10', '0.95', '0.95', '0.92', '1'], ['4 · 11', '1.00', '0.05', '0.06', '0']])] } },
+          question('q-xor-hidden', 'Welche Zwischenwerte und Verbindungen tragen bei deinem Netz zur XOR-Entscheidung bei?', [area()], 'Beim vorgegebenen Set nähern die hidden-Neuronen OR und NAND an; das output-Neuron verbindet sie ungefähr wie AND. Andere erfolgreiche Weight-Sets können andere Zwischenwerte verwenden.'),
+          question('q-xor-vergleich', 'Was blieb gegenüber dem Perceptron-Versuch gleich, was änderte sich? Was zeigt ein funktionierendes Weight-Set?', [area()], 'Inputs, targets und samples blieben gleich. Hinzu kamen zwei hidden-Neuronen und ihre Verbindungen. Ein funktionierendes Set zeigt, dass diese Architektur XOR darstellen kann, auch wenn ein Trainingsversuch keine Lösung findet.'),
+        ]),
+        merke('Ein einzelnes Perceptron kann XOR nicht abbilden; ein Netz mit einem geeigneten hidden layer hingegen schon.'),
       ],
     },
     {
@@ -137,54 +213,55 @@ export default {
         task('t-abschluss', 'Halte die wichtigsten Erkenntnisse fest.', [
           question('q-zusammenfassung', 'Wie wirken positives, negatives und null Gewicht? Welche Rolle spielen Bias-Knoten und Sigmoidfunktion?', [area('', 4)], 'Bei steigendem input erhöht ein positives weight die Summe, ein negatives verringert sie; bei null gibt es keinen Einfluss. Der Bias-Knoten verschiebt über sein weight die Summe, die Sigmoidfunktion bildet sie auf einen output zwischen 0 und 1 ab.'),
           question('q-training', 'Bei grossen Netzen können wir nicht alle weights selbst einstellen. Welche Aufgabe muss das training übernehmen?', [area('', 2)], 'Es verändert die weights anhand der Abweichung zwischen output und target, um passende Vorhersagen zu erreichen.'),
+          question('q-abschluss-xor', 'Warum kann ein einzelnes Perceptron XOR nicht darstellen? Was ermöglicht ein hidden layer?', [area('', 4)], 'Beim Perceptron müssen die Summen der XOR-Fälle die Beziehung z(00) + z(11) = z(01) + z(10) erfüllen; die für XOR benötigten Vorzeichen widersprechen dem. Ein hidden layer erzeugt zusätzliche Zwischenwerte, die das output-Neuron gemeinsam auswerten kann.'),
         ]),
       ],
     },
     {
-      id: 'kap-vertiefung-weights',
-      title: 'Vertiefung: Andere Weights und Targets',
+      id: 'kap-xor-geometrie',
+      title: 'Vertiefung: XOR geometrisch verstehen',
       optional: true,
       blocks: [
-        task('t-zweites-and', 'Finde und überprüfe ein zweites ganzzahliges Weight-Set für AND.', [
-          question('q-zweites-and', 'Bleiben die Entscheidungen gleich? Welche outputs liegen näher bei 0 und 1?', [area()], 'Zum Beispiel [2, 2, −3] statt [4, 4, −6]: Die Entscheidungen sind gleich, aber bei [4, 4, −6] liegen die outputs näher an 0 beziehungsweise 1.'),
+        { type: 'task', id: 't-xor-geometrie', text: 'Zeichne auf Papier ein Koordinatensystem wie in {{fig:abb-xor-koordinaten}}. Trage 00, 01, 10 und 11 ein und markiere die beiden XOR-Klassen unterschiedlich.', media: [{ type: 'figure', id: 'abb-xor-koordinaten', src: 'img/xor-koordinaten.svg', alt: 'Leeres Koordinatensystem mit A auf der waagrechten und B auf der senkrechten Achse; beide Achsen sind bei 0 und 1 beschriftet.', caption: 'Koordinatensystem für die vier Input-Kombinationen.', width: 55 }], questions: [
+          question('q-xor-geometrie', 'Kann eine Gerade die beiden Klassen trennen?', [area()], 'Nein. Die Punkte jeder Klasse liegen sich diagonal gegenüber; keine einzelne Gerade trennt beide Klassen vollständig.'),
+        ] },
+        task('t-xor-linear', 'Bei einem Perceptron ist die Grenze z = 0 eine Gerade, sofern die beiden input-weights nicht beide null sind. Sind beide null, entscheidet das Netz für alle inputs gleich.', [
+          question('q-xor-linear', 'Warum kann kein einzelnes Perceptron XOR lösen?', [area()], 'Die Entscheidungsschwelle 0.5 entspricht z = 0. Ein einzelnes Perceptron kann damit nur linear trennen oder immer gleich entscheiden. XOR ist nicht linear trennbar.'),
         ]),
-        task('t-or-targets', 'Setze dein OR-Weight-Set erneut ein. Klicke unter Data auf **edit in table**, ändere die targets bei 01 und 10 auf 1, benenne die Target-Spalte mit **label targets** in OR um und bestätige mit **set data**. Prüfe mit **test with train data**.', [
-          question('q-or-targets', 'Welche targets stehen nun in der Tabelle? Hat das Ändern der targets die outputs verändert?', [area()], 'Die targets sind 0, 1, 1, 1. Die outputs bleiben unverändert, solange inputs, Architektur und weights gleich bleiben.'),
-        ]),
-      ],
-    },
-    {
-      id: 'kap-mehrere-outputs',
-      title: 'Vertiefung: AND und OR gleichzeitig',
-      optional: true,
-      blocks: [
-        task('t-zwei-outputs', P(
-          'Lade das Projekt **perceptron** erneut. Erhöhe unter **Network architecture** die **Output size** von 1 auf 2. Öffne **edit in table** und beschrifte über **label targets** die beiden Target-Spalten mit AND und OR.',
-          'Trage für die vier samples die target-Paare [0, 0], [0, 1], [0, 1], [1, 1] ein und bestätige mit **set data**. Stelle anschliessend über **edit or load weights via JSON** die weights `[[[4, 4, -6], [4, 4, -2]]]` ein. Teste alle vier samples.',
+        text('Ein hidden layer stellt dieselben inputs anders dar: Jedes sample erhält zwei hidden-Werte. Diese bilden einen Punkt in einem neuen Koordinatensystem. **PCA** (Principal Component Analysis) zeigt die Werte in neuen Richtungen: PC1 beschreibt die Richtung mit der grössten Streuung, PC2 eine weitere dazu senkrechte Richtung. Bei mehr als zwei hidden-Werten zeigt PCA 2D nur einen Ausschnitt; hier hat der hidden layer genau zwei Werte.'),
+        task('t-xor-pca', P(
+          'Lade das Projekt **XOR** neu. Es hat zwei inputs, zwei hidden-Neuronen und einen output. Setze unter **Weights** mit **edit or load weights via JSON** und **set weights** das Set `[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]` ein.',
+          'Öffne unter **Testing** die Ansicht **inspect hidden activations** und wähle **hidden 1** und **PCA 2D**. Die Nummern entsprechen den samples in der Data-Tabelle; die Füllfarbe kennzeichnet hier das target, nicht die Vorhersage. Fahre für weitere Informationen über einen Punkt. Vergleiche die Ansicht mit deiner Zeichnung der inputs.',
         ), [
-          question('q-zwei-outputs', 'Was verwenden die beiden Entscheidungen gemeinsam? Was hat jedes output-Neuron für sich?', [area()], 'Beide output-Neuronen verwenden dieselben inputs und denselben Bias-Knoten. Jedes besitzt eigene input-weights und ein eigenes weight für seine Verbindung vom Bias-Knoten.'),
+          question('q-xor-pca', 'Welche samples liegen aufeinander? Kannst du die beiden XOR-Klassen in dieser Ansicht mit einer Geraden trennen? Was hat sich gegenüber dem Input-Raum verändert und welche Aufgabe übernimmt nun das output-Neuron?', [area('', 5)], 'Bei diesem Weight-Set liegen die samples 2 (01) und 3 (10) aufeinander: Sie haben dieselben beiden hidden-Werte. Ihre Klasse 1 lässt sich durch eine Gerade von den samples 1 (00) und 4 (11) mit Klasse 0 trennen. Der hidden layer hat die inputs nichtlinear in eine neue Darstellung überführt; das output-Neuron kann dort mit einer linearen Grenze entscheiden. Die PCA-Achsen sind Kombinationen der hidden-Werte, nicht die einzelnen Neuronen. Andere Weight-Sets können eine andere Anordnung erzeugen.'),
         ]),
+        { type: 'hinweis', text: 'Überlappende Punkte und ihre Nummern können sich verdecken. Vergleiche gegebenenfalls die hidden-Werte der samples einzeln in der network visualisation. Die PCA-Ansicht wird für die Darstellung skaliert; achte auf die Trennbarkeit, nicht auf den optischen Abstand.' },
       ],
     },
     {
-      id: 'kap-xor',
-      title: 'Vertiefung: Vom Perceptron zum XOR-Netz',
+      id: 'kap-logische-funktionen',
+      title: 'Vertiefung: Fünf logische Funktionen in einem Netz',
       optional: true,
       blocks: [
-        text('XOR bedeutet «entweder A oder B»: Nur wenn genau einer der inputs 1 ist, soll das Ergebnis 1 sein. Die vier targets sind 0, 1, 1, 0.'),
-        task('t-xor-perceptron', 'Lade unter Projects das Projekt **XOR**. Reduziere unter Network architecture die Anzahl **Layers** von 3 auf 2, sodass kein hidden layer mehr vorhanden ist. Versuche, weights für XOR einzustellen.', [
-          question('q-xor-perceptron', 'Notiere zwei Weight-Sets und die jeweils falsch beurteilten samples. Warum könnte das Netz Schwierigkeiten haben?', [area('', 4)], 'Kein einzelnes Perceptron kann alle vier XOR-Fälle gleichzeitig korrekt trennen: Die beiden Klassen liegen im A-B-Koordinatensystem diagonal gegenüber und sind nicht durch eine einzige Gerade trennbar.'),
+        text(P(
+          'Digitale Computer verknüpfen Bits mit einfachen logischen Funktionen. Aus Kombinationen von AND, OR und NOT lassen sich beliebige boolesche Funktionen für endlich viele Eingaben zusammensetzen; Computer benötigen darüber hinaus unter anderem Speicher und Steuerung. Unser Netz untersucht fünf einzelne Funktionen, es ist kein vollständiger Computer.',
+          'Wir trainieren ein gemeinsames Netz mit zwei inputs, vier hidden-Neuronen und fünf outputs. Jeder output soll eine eigene Funktion ausgeben: NOT A, NOT B, AND, OR oder XOR.',
+        )),
+        table('Die fünf Funktionen', ['A', 'B', 'NOT A', 'NOT B', 'AND', 'OR', 'XOR'], [['0', '0', '1', '1', '0', '0', '0'], ['0', '1', '1', '0', '0', '1', '1'], ['1', '0', '0', '1', '0', '1', '1'], ['1', '1', '0', '0', '1', '1', '0']]),
+        task('t-logik-einrichten', P(
+          'Lade das Projekt **XOR** neu. Stelle unter **Network architecture** die **Hidden layer size** auf 4 und die **Output size** auf 5. Die **Layers** bleiben auf 3. Die vier samples mit A und B bleiben erhalten.',
+          'Klicke **edit in table** und beschrifte über **label targets** die fünf Target-Spalten in dieser Reihenfolge: NOT A, NOT B, AND, OR, XOR. Trage für jedes sample alle fünf targets aus der Tabelle ein, auch die erste Spalte. Kontrolliere, dass alle vier samples training samples sind, und bestätige mit **set data**.',
+        )),
+        task('t-logik-training', 'Stelle learning rate 0.3, momentum 0 und epochs 5000 ein. Klicke **random weights** und **train**. Schliesse den Trainingsgraphen mit **close**. Wähle nacheinander alle vier samples und lies die fünf outputs in der network visualisation ab. Interpretiere jeden output einzeln: unter 0.5 = 0, ab 0.5 = 1. Falls nicht alle Entscheidungen passen, trainiere weitere 5000 Epochen oder starte einmal mit neuen Zufallsgewichten.', [
+          question('q-logik-training', 'Welche Entscheidungen liefert dein Netz für die fünf Funktionen? Vergleiche jede Spalte mit den targets.', [grid('Entscheidungen:', ['NOT A', 'NOT B', 'AND', 'OR', 'XOR'], cases), area('Vergleich:', 3)], 'Ein erfolgreiches Training liefert für 00 die Entscheidungen 1, 1, 0, 0, 0; für 01: 1, 0, 0, 1, 1; für 10: 0, 1, 0, 1, 1; für 11: 0, 0, 1, 1, 0. Die outputs und weights können von Lauf zu Lauf variieren; ein Trainingserfolg ist nicht garantiert.'),
         ]),
-        task('t-xor-hidden', P(
-          'Ergänze wieder einen hidden layer mit zwei Neuronen. Versuche, selbst weights zu finden. Hilfe: Die hidden-Neuronen könnten OR und NAND (NOT AND) ausführen.',
-          'Falls nötig, gib dieses Weight-Set ein: `[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]`. Prüfe alle vier samples.',
+        task('t-logik-weights', P(
+          'Betrachte unter **Weights** die zweite innere Liste: Sie enthält für jedes output-Neuron eine eigene Zeile mit vier weights von hidden 1 bis hidden 4 und zuletzt dem weight vom Bias-Knoten. Die erste Zeile gehört zu NOT A, die fünfte zu XOR. Die Zahlen sind gerundet; du kannst auch in der Visualisierung über die Verbindungen fahren.',
+          'Notiere die fünf weights für NOT A und XOR. Wähle dann sample 00 und lies die vier hidden-Werte und den XOR-output in der network visualisation ab.',
         ), [
-          question('q-xor-hidden', 'Welche Aufgaben übernehmen die hidden-Neuronen und das output-Neuron?', [area()], 'Die hidden-Neuronen nähern OR und NAND an; das output-Neuron verbindet sie wie AND. Die outputs liegen ungefähr bei 0.1, 0.9, 0.9 und 0.1.'),
+          question('q-logik-weights', 'Vergleiche die Vorzeichen der Verbindungen zu NOT A und XOR. Was bedeutet ein positives beziehungsweise negatives weight bei gleichem hidden-Wert?', [grid('Weights:', ['zu NOT A', 'zu XOR'], [['h1', 'hidden 1'], ['h2', 'hidden 2'], ['h3', 'hidden 3'], ['h4', 'hidden 4'], ['bias', 'Bias-Knoten']]), area('Vergleich:', 3)], 'Die Werte und Vorzeichen hängen vom Training ab. Ein positiver Beitrag erhöht die gewichtete Summe des betreffenden outputs, ein negativer senkt sie. Die anderen hidden-Werte und das weight vom Bias-Knoten wirken ebenfalls mit.'),
+          question('q-logik-nachvollzug', 'Berechne für sample 00 näherungsweise die gewichtete Summe des XOR-outputs aus den vier hidden-Werten und den notierten XOR-weights; addiere das weight vom Bias-Knoten. Lies den output im [Sigmoid-Schaubild](sigmoid:) ab und vergleiche mit der App. Liegt z ausserhalb des Bereichs −6 bis 6, verwende den nächstgelegenen Randwert als Näherung.', [area('Rechnung und Vergleich:', 4)], 'Für dein Netz gilt z = h1 × w1 + h2 × w2 + h3 × w3 + h4 × w4 + 1 × wBK. Die Sigmoidfunktion bildet z auf den XOR-output ab. Für z kleiner als −6 liegt der output noch näher bei 0, für z grösser als 6 noch näher bei 1. Wegen gerundeter weights und hidden-Werte sind kleine Abweichungen zur App möglich.'),
         ]),
-        task('t-xor-training', 'Setze die weights mit **random weights** zurück. Wähle learning rate 0.3, momentum 0 und epochs 1000 und klicke **train**. Prüfe mit **test with train data**. Wiederhole den Versuch bei Bedarf.', [
-          question('q-xor-training', 'Gelingt das Training jedes Mal? Sind die gelernten weights identisch mit dem vorgegebenen Set?', [area()], 'Die Ergebnisse hängen unter anderem von den Zufallsgewichten ab; auch erfolgreiche Durchläufe können unterschiedliche Weight-Sets ergeben.'),
-        ]),
-        merke('Ein einzelnes Perceptron kann XOR nicht abbilden; ein Netz mit einem geeigneten hidden layer hingegen schon.'),
       ],
     },
   ],

@@ -23,12 +23,12 @@ export default {
   subtitle: 'Training und gemeinsame Gewichte',
   appRoot: '../../',
   facts: [
-    { label: 'Zeit', value: 'ca. 45 min + Vertiefungen' },
+    { label: 'Zeit', value: 'ca. 90 min + Vertiefungen' },
     { label: 'Niveau', value: '11./12. Klasse' },
     { label: 'Fokus', value: 'vorhersagen · trainieren · erklären' },
   ],
   leitfrage: 'Wie verändert das Training die weights – und was bedeutet das für andere Beispiele?',
-  footer: 'NNPlayground · Arbeitsstand: erste Online-Version',
+  footer: 'NNPlayground · Arbeitsstand: überarbeitete Online-Version',
   intro: [
     { type: 'heading', text: 'Das kannst du nach diesem Arbeitsblatt' },
     { type: 'goals', items: [
@@ -36,6 +36,7 @@ export default {
       'Eine einzelne Gewichtsänderung für ein einfaches Netz nachvollziehen.',
       'Erklären, warum das [[training]] eines Beispiels auch andere outputs verändert.',
       'Beschreiben, warum mehrere Beispiele wiederholt trainiert werden.',
+      'Trainingsverläufe, learning rates und Ergebnisse mehrerer Durchläufe vergleichen.',
     ] },
     { type: 'heading', text: 'Startklar' },
     text(P(
@@ -117,6 +118,61 @@ export default {
       ],
     },
     {
+      id: 'kap-gradient',
+      title: 'Cost und Gradient Descent',
+      time: '10 min',
+      blocks: [
+        text(P(
+          'Der error beschreibt die gerichtete Abweichung output − target eines outputs. Der loss ist ein nicht negativer Fehlerwert für ein sample; der cost fasst die losses der betrachteten samples als Durchschnitt zusammen. Je kleiner der cost, desto besser passen die outputs insgesamt zu diesen targets.',
+          'Stell dir den cost als Höhe einer Landschaft vor: Die aktuelle Position entspricht allen weights zusammen. Gradient Descent sucht schrittweise eine Richtung bergab und verändert die weights entsprechend. Backpropagation liefert dafür Informationen darüber, wie die weights den Fehler beeinflussen. Die learning rate bestimmt die Schrittgrösse mit.',
+          'Das ist ein Bild, keine Garantie: In dieser App wird nach jedem einzelnen training sample ein Schritt ausgeführt. Die Richtung kann deshalb wechseln und der gemeinsame cost muss nicht nach jedem Schritt sinken.',
+        )),
+        task('t-gradient-graph', 'Starte vom zuletzt trainierten AND-Netz. Schliesse das Testfenster mit **close**, stelle **epochs** auf 100 und klicke **train**. Beobachte den Trainingsgraphen mit cost über die Epochen. Schliesse ihn mit **close** und teste mit **test with train data**.', [
+          question('q-gradient-graph', 'Beschreibe den Verlauf und erkläre, was ein kleiner cost über diese vier training samples aussagt – und was nicht.', [area('', 4)], 'Der cost sinkt typischerweise weiter oder verändert sich bei bereits gutem Training nur wenig. Ein kleiner cost bedeutet passende outputs für diese training samples; er garantiert keine gute Vorhersage für andere Daten. Einzelne Schwankungen sind möglich.'),
+        ]),
+        task('t-gradient-denken', 'Übertrage das Bild der Landschaft auf das Lernen.', [
+          question('q-gradient-denken', 'Was entsprechen Position, Höhe und Schritt? Warum müssen nicht alle Schritte für jedes einzelne sample eine Verbesserung bringen?', [area('', 4)], 'Die Position steht für das gesamte Weight-Set, die Höhe für den gemeinsamen cost und ein Schritt für die Gewichtsänderungen. Ein Schritt nach einem einzelnen sample kann anderen samples schaden, auch wenn das Training insgesamt einen kleinen cost anstrebt.'),
+        ]),
+      ],
+    },
+    {
+      id: 'kap-durchlaeufe',
+      title: 'Gleiche Aufgabe, verschiedene Trainingswege',
+      time: '18 min',
+      blocks: [
+        text('Vergleiche bei allen Durchläufen dieselben vier AND-samples, dieselbe Architektur und dieselben Einstellungen: learning rate 0.3, momentum 0 und 500 epochs. Notiere jeweils die drei weights unter **Weights**, den cost im Testing-Fenster und die vier Entscheidungen. Die Zahlen bei Weights sind gerundet.'),
+        task('t-startgleich', P(
+          'Schliesse das Testfenster mit **close**. Stelle learning rate 0.3, momentum 0 und epochs 500 ein und setze die weights auf `[[[0, 0, 0]]]`. Klicke **train**, schliesse den Graphen mit **close** und teste mit **test with train data**. Notiere die vier outputs und den cost des ersten Laufs unten.',
+          'Schliesse das Testfenster. Klicke unter **Weights** auf **save weights via JSON** und kopiere den vollständigen Text mit **copy to clipboard**. Füge ihn im Feld unten ein und schliesse das Speicherfenster mit **close**. So sicherst du die genauen Werte; die normale Vorschau ist gerundet. Alternativ kannst du die weights mit **save weights to file** als Datei sichern.',
+          'Setze die weights erneut auf null und wiederhole Training und Test. Notiere auch dieses Ergebnis. Schliesse das Testfenster; kopiere deinen gesicherten Text aus dem Arbeitsblatt und füge ihn unter **edit or load weights via JSON** ein. Falls du eine Datei gesichert hast, verwende stattdessen **load weights from file**. Bestätige mit **set weights**. Architektur und Daten bleiben unverändert. Teste ohne weiteres Training erneut und vergleiche outputs und cost mit dem ersten Lauf. Der angezeigte Epochenzähler wird beim Laden zurückgesetzt.',
+        ), [
+          question('q-weights-sichern', 'Sichere hier den vollständigen Weight-Text des ersten Laufs für das spätere Wiederherstellen.', [area('Gesicherte weights (JSON):', 4)], 'Hier stehen die von dir gesicherten vollständigen weights. Sie hängen vom ersten Trainingslauf ab.'),
+          question('q-startgleich', 'Vergleiche beide Weight-Sets, cost und Entscheidungen. Was kann trotz gleichem Start einen Unterschied machen?', [grid('Zwei Durchläufe mit gleichen Startgewichten:', ['weights [A, B, Bias-Knoten]', 'cost', 'Entscheidungen 00/01/10/11'], [['1', '1'], ['2', '2']]), area('Vergleich:')], 'Die Endgewichte und cost-Werte können leicht variieren, weil die samples vor jeder epoch zufällig neu gemischt werden. Typischerweise erreichen beide ähnliche cost-Werte und dieselben AND-Entscheidungen; ein konkretes Ergebnis ist nicht garantiert.'),
+          question('q-weights-wiederherstellen', 'Vergleiche den ersten Lauf mit dem wiederhergestellten Zustand. Was bestimmt bei gleicher Architektur und gleichen inputs die outputs? Was gilt für den cost bei denselben targets?', [grid('Outputs vergleichen:', ['erster Lauf', 'wiederhergestellt'], [['1', '1 · 00'], ['2', '2 · 01'], ['3', '3 · 10'], ['4', '4 · 11']]), area('Cost und Erklärung:', 4)], 'Die outputs und der cost stimmen wieder überein, sofern die vollständigen weights, Architektur und Daten unverändert sind. Bei fester Architektur und Aktivierungsfunktion bestimmen die weights für einen gegebenen input den output; bei gleichen targets damit auch den cost. Wie die weights entstanden sind, spielt für diese Vorhersagen keine Rolle. Die weights allein sichern nicht unbedingt den Zustand für identisches Weitertrainieren, etwa frühere Änderungen für momentum.'),
+        ]),
+        task('t-startzufall', 'Schliesse das Testfenster. Klicke **random weights**, trainiere und teste wie zuvor. Wiederhole dies mit neuen Zufallsgewichten. Verändere Daten und Trainingseinstellungen nicht.', [
+          question('q-startzufall', 'Vergleiche die beiden neuen Ergebnisse mit deinen Durchläufen von {{ref:t-startgleich}}.', [grid('Zwei Durchläufe mit Zufallsgewichten:', ['weights [A, B, Bias-Knoten]', 'cost', 'Entscheidungen 00/01/10/11'], [['1', '1'], ['2', '2']]), area('Vergleich:', 4)], 'Unterschiedliche Startgewichte und Sample-Reihenfolgen können zu unterschiedlichen Endgewichten führen. Bei dieser einfachen AND-Aufgabe sind die Trainingsergebnisse oft ähnlich gut und liefern dieselben Entscheidungen. Das ist weder bei jedem Lauf noch für grössere Aufgaben garantiert.'),
+        ]),
+      ],
+    },
+    {
+      id: 'kap-learning-rate',
+      title: 'Learning Rate und Momentum vergleichen',
+      time: '17 min',
+      blocks: [
+        task('t-learning-rate', 'Schliesse das Testfenster mit **close** und setze die weights wieder auf `[[[0, 0, 0]]]`. Stelle momentum auf 0, wähle sample 4 und klicke mit learning rate `0.1` einmal auf **train current sample**. Setze die weights erneut auf null und wiederhole denselben Schritt mit learning rate `1`.', [
+          question('q-learning-rate', 'Vergleiche jeweils die Veränderung des weights von A. Was unterscheidet die beiden Schritte?', [area()], 'Bei learning rate 0.1 beträgt die Änderung 0.0125, bei 1 beträgt sie 0.125. Der zweite Schritt ist zehnmal so gross. Eine grössere learning rate bedeutet aber nicht grundsätzlich besseres oder stabileres Training.'),
+        ]),
+        task('t-learning-rate-epochen', 'Setze die weights erneut auf null und trainiere alle vier AND-samples mit momentum 0 und learning rate 0.1 für 100 epochs. Schliesse den Trainingsgraphen mit **close** und notiere nach **test with train data** den cost. Schliesse das Testfenster, setze die weights wieder auf null und wiederhole Training und Test mit learning rate 1; schliesse den Graphen auch diesmal mit **close**.', [
+          question('q-learning-rate-epochen', 'Vergleiche die cost-Werte und Entscheidungen. Was wurde verändert und was blieb gleich?', [grid('Vergleich:', ['cost', 'Entscheidungen 00/01/10/11'], [['01', 'learning rate 0.1'], ['1', 'learning rate 1']]), area('Deutung:')], 'Daten, Architektur, Startgewichte, momentum und Zahl der Epochen blieben gleich. Die learning rate verändert die Schrittgrösse; die Reihenfolge wird zusätzlich zufällig gemischt. Der grössere Wert lernt hier oft schneller, garantiert aber nicht allgemein das bessere oder stabilere Ergebnis.'),
+        ]),
+        text('**Momentum** berücksichtigt neben dem aktuellen Schritt auch die vorherige Gewichtsänderung. Es kann gleichgerichtete Schritte verstärken, bei wechselnder Richtung aber auch über ein günstiges Ergebnis hinausführen.'),
+        task('t-momentum', 'Schliesse das Testfenster. Vergleiche momentum 0 und 0.8: Setze für jeden Lauf die weights auf `[[[0, 0, 0]]]`, stelle learning rate 0.3 und epochs 100 ein und trainiere. Schliesse den Trainingsgraphen mit **close** und prüfe mit **test with train data**. Notiere cost und Entscheidungen und schliesse das Testfenster mit **close**, bevor du den zweiten Lauf beginnst.', [
+          question('q-momentum', 'Welche Einstellung wurde geändert? Vergleiche die Ergebnisse und erkläre, warum ein einzelner Vergleich noch keine allgemeingültige Rangfolge beweist.', [grid('Vergleich:', ['cost', 'Entscheidungen 00/01/10/11'], [['0', 'momentum 0'], ['08', 'momentum 0.8']]), area('Deutung:')], 'Momentum verändert, wie stark die vorige Gewichtsänderung den neuen Schritt beeinflusst. Die Ergebnisse können sich unterscheiden; zudem wird die Reihenfolge der samples zufällig gemischt. Ein einzelner Versuch belegt nicht, dass eine Einstellung immer besser ist.'),
+        ]),
+      ],
+    },
+    {
       id: 'kap-abschluss',
       title: 'Abschluss',
       time: '5 min',
@@ -130,24 +186,28 @@ export default {
       ],
     },
     {
-      id: 'kap-learning-rate',
-      title: 'Vertiefung: Learning Rate',
-      optional: true,
-      blocks: [
-        task('t-learning-rate', 'Setze die weights wieder auf `[[[0, 0, 0]]]`. Stelle momentum auf 0 und trainiere sample 4 einmal mit learning rate `0.1`. Setze die weights erneut auf null und wiederhole denselben Schritt mit learning rate `1`.', [
-          question('q-learning-rate', 'Vergleiche jeweils die Veränderung des weights von A. Was unterscheidet die beiden Schritte?', [area()], 'Bei learning rate 0.1 beträgt die Änderung 0.0125, bei 1 beträgt sie 0.125. Der zweite Schritt ist zehnmal so gross. Eine grössere learning rate bedeutet aber nicht grundsätzlich besseres oder stabileres Training.'),
-        ]),
-      ],
-    },
-    {
       id: 'kap-reihenfolge',
       title: 'Vertiefung: Trainingsreihenfolge',
       optional: true,
       blocks: [
-        task('t-reihenfolge', 'Setze die weights auf null. Trainiere sample 4 zehnmal und danach sample 1 zehnmal. Notiere beide outputs. Setze die weights erneut auf null und trainiere die beiden samples je zehnmal, diesmal abwechselnd.', [
+        task('t-reihenfolge', 'Falls das Testfenster noch offen ist, schliesse es mit **close**. Stelle learning rate 0.3 und momentum 0 ein und setze die weights auf null. Wähle sample 4 und klicke zehnmal auf **train current sample**; wähle danach sample 1 und trainiere es zehnmal. Notiere beide outputs. Setze die weights erneut auf null und trainiere die beiden samples je zehnmal, diesmal abwechselnd.', [
           question('q-reihenfolge', 'Vergleiche die Ergebnisse. Wie kann die Reihenfolge einen Unterschied machen?', [area()], 'Die Ergebnisse können sich unterscheiden, obwohl jedes der beiden samples gleich oft trainiert wurde. Jeder Schritt beginnt mit den weights, die durch alle vorherigen Schritte entstanden sind; deshalb kann die Reihenfolge den Verlauf beeinflussen.'),
         ]),
         { type: 'hinweis', text: 'Dies ist ein Vergleich zweier Trainingsfolgen, kein vollständiges AND-Training: Die samples 2 und 3 werden dabei nicht trainiert.' },
+      ],
+    },
+    {
+      id: 'kap-smileys',
+      title: 'Vertiefung: Training mit Smileys',
+      optional: true,
+      blocks: [
+        text('Das Projekt **smileys** ist eine grössere eigenständige Klassifikationsaufgabe: 40 × 40 Pixel sind inputs, ein output beschreibt die Einschätzung von nicht glücklich (0) bis glücklich (1). Einige Beispiele sind training samples, andere test samples. Das Projekt lädt vortrainierte weights.'),
+        task('t-smileys-vergleich', P(
+          'Falls das Testfenster noch offen ist, schliesse es mit **close**. Wähle unter **Projects** das Projekt **smileys**. Stelle learning rate 0.3, momentum 0 und epochs 500 ein. Klicke **random weights**, dann **train**. Schliesse den Trainingsgraphen mit **close** und teste mit **test with train data**. Notiere cost und auffällige outputs. Schliesse das Fenster und teste mit **test with test data**; notiere auch hier cost und Auffälligkeiten.',
+          'Schliesse das Testfenster. Wiederhole den gesamten Versuch mit **random weights** und denselben Einstellungen. Vergleiche beide Läufe; grössere Netze können länger trainieren.',
+        ), [
+          question('q-smileys-vergleich', 'Vergleiche Trainings- und Testresultate beider Läufe. Sind gute Trainingsergebnisse schon ein Beweis für gute Vorhersagen bei neuen Beispielen?', [grid('Zwei Smileys-Durchläufe:', ['training cost', 'test cost', 'Auffälligkeiten'], [['1', '1'], ['2', '2']]), area('Vergleich:', 4)], 'Die konkreten Ergebnisse variieren mit Startgewichten und Reihenfolge. Oft werden die training samples in beiden Läufen gut angepasst; die Ergebnisse bei test samples können sich stärker unterscheiden oder schlechter sein. Gute Trainingswerte allein belegen keine gute Generalisierung.'),
+        ]),
       ],
     },
   ],

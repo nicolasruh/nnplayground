@@ -8,13 +8,13 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../shared/worksheet.css">
 </head>
-<body class="ws" data-ws-id="training" data-ws-title="AB3_training · Wie lernt ein Netz aus Beispielen?" data-app-root="../../" data-required="10">
+<body class="ws" data-ws-id="training" data-ws-title="AB3_training · Wie lernt ein Netz aus Beispielen?" data-app-root="../../" data-required="17">
 <noscript><p class="ws-noscript">Dieses Arbeitsblatt braucht JavaScript, damit deine Eingaben gespeichert werden können.</p></noscript>
 <header class="ws-topbar" id="ws-topbar">
   <button type="button" class="ws-iconbtn" data-act="nav" aria-label="Inhaltsübersicht öffnen" aria-controls="ws-nav" aria-expanded="false">☰</button>
   <div class="ws-top-title"><strong>AB3_training</strong><span class="ws-top-chapter" id="ws-current" aria-live="polite"></span></div>
-  <nav class="ws-progress" aria-label="Fortschritt"><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-ausgangswerte" data-nav-task="t-ausgangswerte" data-state="empty" title="Aufgabe 1: Stelle für den gemeinsamen Ausgangspunkt alle drei weights auf 0: Klicke unter Weights …" aria-label="Aufgabe 1"></a><a class="ws-seg" href="#t-richtung" data-nav-task="t-richtung" data-state="empty" title="Aufgabe 2: Vergleiche die beiden samples und ihre targets." aria-label="Aufgabe 2"></a></span><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-schritt-rechnen" data-nav-task="t-schritt-rechnen" data-state="empty" title="Aufgabe 3: Wähle sample 4 (A = 1, B = 1, target = 1). Vor dem Training sind alle weights 0 und der…" aria-label="Aufgabe 3"></a><a class="ws-seg" href="#t-schritt-pruefen" data-nav-task="t-schritt-pruefen" data-state="empty" title="Aufgabe 4: Prüfe deine Rechnung: Kontrolliere, dass sample 4 ausgewählt ist, und klicke einmal auf…" aria-label="Aufgabe 4"></a><a class="ws-seg" href="#t-anderes-sample" data-nav-task="t-anderes-sample" data-state="empty" title="Aufgabe 5: Wechsle nun zu sample 1. Lies seinen output erneut ab und vergleiche ihn mit dem Ausgan…" aria-label="Aufgabe 5"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-mehrfach" data-nav-task="t-mehrfach" data-state="empty" title="Aufgabe 6: Wähle wieder sample 4. Klicke noch 19-mal auf train current sample, sodass es seit dem …" aria-label="Aufgabe 6"></a><a class="ws-seg" href="#t-gegenbeispiel" data-nav-task="t-gegenbeispiel" data-state="empty" title="Aufgabe 7: Trainiere jetzt sample 1 genau einmal. Vergleiche die drei weights vor und nach diesem …" aria-label="Aufgabe 7"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-epochen" data-nav-task="t-epochen" data-state="empty" title="Aufgabe 8: Prüfe, dass bei allen vier samples in der Data-Tabelle train? angekreuzt ist. Klicke fü…" aria-label="Aufgabe 8"></a><a class="ws-seg" href="#t-and-training" data-nav-task="t-and-training" data-state="empty" title="Aufgabe 9: Schliesse das Testfenster mit close. Stelle epochs auf 500 und klicke auf train. Warte …" aria-label="Aufgabe 9"></a></span><span class="ws-seg-group" style="flex-grow:1"><a class="ws-seg" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Aufgabe 10: Erkläre in eigenen Worten:" aria-label="Aufgabe 10"></a></span><span class="ws-seg-group is-optional" style="flex-grow:1"><a class="ws-seg" href="#t-learning-rate" data-nav-task="t-learning-rate" data-state="empty" title="Aufgabe 11: Setze die weights wieder auf [[[0, 0, 0]]]. Stelle momentum auf 0 und trainiere sample …" aria-label="Aufgabe 11"></a></span><span class="ws-seg-group is-optional" style="flex-grow:1"><a class="ws-seg" href="#t-reihenfolge" data-nav-task="t-reihenfolge" data-state="empty" title="Aufgabe 12: Setze die weights auf null. Trainiere sample 4 zehnmal und danach sample 1 zehnmal. Not…" aria-label="Aufgabe 12"></a></span></nav>
-  <span class="ws-count" id="ws-count" title="Bearbeitete Aufgaben (ohne optionale)">0/10</span>
+  <nav class="ws-progress" aria-label="Fortschritt"><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-ausgangswerte" data-nav-task="t-ausgangswerte" data-state="empty" title="Aufgabe 1: Stelle für den gemeinsamen Ausgangspunkt alle drei weights auf 0: Klicke unter Weights …" aria-label="Aufgabe 1"></a><a class="ws-seg" href="#t-richtung" data-nav-task="t-richtung" data-state="empty" title="Aufgabe 2: Vergleiche die beiden samples und ihre targets." aria-label="Aufgabe 2"></a></span><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-schritt-rechnen" data-nav-task="t-schritt-rechnen" data-state="empty" title="Aufgabe 3: Wähle sample 4 (A = 1, B = 1, target = 1). Vor dem Training sind alle weights 0 und der…" aria-label="Aufgabe 3"></a><a class="ws-seg" href="#t-schritt-pruefen" data-nav-task="t-schritt-pruefen" data-state="empty" title="Aufgabe 4: Prüfe deine Rechnung: Kontrolliere, dass sample 4 ausgewählt ist, und klicke einmal auf…" aria-label="Aufgabe 4"></a><a class="ws-seg" href="#t-anderes-sample" data-nav-task="t-anderes-sample" data-state="empty" title="Aufgabe 5: Wechsle nun zu sample 1. Lies seinen output erneut ab und vergleiche ihn mit dem Ausgan…" aria-label="Aufgabe 5"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-mehrfach" data-nav-task="t-mehrfach" data-state="empty" title="Aufgabe 6: Wähle wieder sample 4. Klicke noch 19-mal auf train current sample, sodass es seit dem …" aria-label="Aufgabe 6"></a><a class="ws-seg" href="#t-gegenbeispiel" data-nav-task="t-gegenbeispiel" data-state="empty" title="Aufgabe 7: Trainiere jetzt sample 1 genau einmal. Vergleiche die drei weights vor und nach diesem …" aria-label="Aufgabe 7"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-epochen" data-nav-task="t-epochen" data-state="empty" title="Aufgabe 8: Prüfe, dass bei allen vier samples in der Data-Tabelle train? angekreuzt ist. Klicke fü…" aria-label="Aufgabe 8"></a><a class="ws-seg" href="#t-and-training" data-nav-task="t-and-training" data-state="empty" title="Aufgabe 9: Schliesse das Testfenster mit close. Stelle epochs auf 500 und klicke auf train. Warte …" aria-label="Aufgabe 9"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-gradient-graph" data-nav-task="t-gradient-graph" data-state="empty" title="Aufgabe 10: Starte vom zuletzt trainierten AND-Netz. Schliesse das Testfenster mit close, stelle ep…" aria-label="Aufgabe 10"></a><a class="ws-seg" href="#t-gradient-denken" data-nav-task="t-gradient-denken" data-state="empty" title="Aufgabe 11: Übertrage das Bild der Landschaft auf das Lernen." aria-label="Aufgabe 11"></a></span><span class="ws-seg-group" style="flex-grow:2"><a class="ws-seg" href="#t-startgleich" data-nav-task="t-startgleich" data-state="empty" title="Aufgabe 12: Schliesse das Testfenster mit close. Stelle learning rate 0.3, momentum 0 und epochs 50…" aria-label="Aufgabe 12"></a><a class="ws-seg" href="#t-startzufall" data-nav-task="t-startzufall" data-state="empty" title="Aufgabe 13: Schliesse das Testfenster. Klicke random weights, trainiere und teste wie zuvor. Wieder…" aria-label="Aufgabe 13"></a></span><span class="ws-seg-group" style="flex-grow:3"><a class="ws-seg" href="#t-learning-rate" data-nav-task="t-learning-rate" data-state="empty" title="Aufgabe 14: Schliesse das Testfenster mit close und setze die weights wieder auf [[[0, 0, 0]]]. Ste…" aria-label="Aufgabe 14"></a><a class="ws-seg" href="#t-learning-rate-epochen" data-nav-task="t-learning-rate-epochen" data-state="empty" title="Aufgabe 15: Setze die weights erneut auf null und trainiere alle vier AND-samples mit momentum 0 un…" aria-label="Aufgabe 15"></a><a class="ws-seg" href="#t-momentum" data-nav-task="t-momentum" data-state="empty" title="Aufgabe 16: Schliesse das Testfenster. Vergleiche momentum 0 und 0.8: Setze für jeden Lauf die weig…" aria-label="Aufgabe 16"></a></span><span class="ws-seg-group" style="flex-grow:1"><a class="ws-seg" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Aufgabe 17: Erkläre in eigenen Worten:" aria-label="Aufgabe 17"></a></span><span class="ws-seg-group is-optional" style="flex-grow:1"><a class="ws-seg" href="#t-reihenfolge" data-nav-task="t-reihenfolge" data-state="empty" title="Aufgabe 18: Falls das Testfenster noch offen ist, schliesse es mit close. Stelle learning rate 0.3 …" aria-label="Aufgabe 18"></a></span><span class="ws-seg-group is-optional" style="flex-grow:1"><a class="ws-seg" href="#t-smileys-vergleich" data-nav-task="t-smileys-vergleich" data-state="empty" title="Aufgabe 19: Falls das Testfenster noch offen ist, schliesse es mit close. Wähle unter Projects das …" aria-label="Aufgabe 19"></a></span></nav>
+  <span class="ws-count" id="ws-count" title="Bearbeitete Aufgaben (ohne optionale)">0/17</span>
   <button type="button" class="ws-btn ws-btn-small" data-act="next" title="Zur nächsten offenen Aufgabe">Weiter ▸</button>
   <button type="button" class="ws-btn ws-btn-small" data-act="screenshots">Screenshots</button>
   <button type="button" class="ws-btn ws-btn-small" data-act="data" id="ws-data-btn">Meine Daten<span class="ws-dirty" hidden title="Seit der letzten Sicherung geändert"></span></button>
@@ -38,15 +38,24 @@
     </li><li class="ws-nav-chap" data-nav-chap="kap-alle-beispiele">
       <a class="ws-nav-link" href="#kap-alle-beispiele"><span class="ws-nav-num">4</span><span>Mit allen Beispielen lernen</span></a>
       <div class="ws-chips"><a class="ws-chip" href="#t-epochen" data-nav-task="t-epochen" data-state="empty" title="Prüfe, dass bei allen vier samples in der Data-Tabelle train? angekreuzt ist. Klicke fü…">8</a><a class="ws-chip" href="#t-and-training" data-nav-task="t-and-training" data-state="empty" title="Schliesse das Testfenster mit close. Stelle epochs auf 500 und klicke auf train. Warte …">9</a></div>
+    </li><li class="ws-nav-chap" data-nav-chap="kap-gradient">
+      <a class="ws-nav-link" href="#kap-gradient"><span class="ws-nav-num">5</span><span>Cost und Gradient Descent</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-gradient-graph" data-nav-task="t-gradient-graph" data-state="empty" title="Starte vom zuletzt trainierten AND-Netz. Schliesse das Testfenster mit close, stelle ep…">10</a><a class="ws-chip" href="#t-gradient-denken" data-nav-task="t-gradient-denken" data-state="empty" title="Übertrage das Bild der Landschaft auf das Lernen.">11</a></div>
+    </li><li class="ws-nav-chap" data-nav-chap="kap-durchlaeufe">
+      <a class="ws-nav-link" href="#kap-durchlaeufe"><span class="ws-nav-num">6</span><span>Gleiche Aufgabe, verschiedene Trainingswege</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-startgleich" data-nav-task="t-startgleich" data-state="empty" title="Schliesse das Testfenster mit close. Stelle learning rate 0.3, momentum 0 und epochs 50…">12</a><a class="ws-chip" href="#t-startzufall" data-nav-task="t-startzufall" data-state="empty" title="Schliesse das Testfenster. Klicke random weights, trainiere und teste wie zuvor. Wieder…">13</a></div>
+    </li><li class="ws-nav-chap" data-nav-chap="kap-learning-rate">
+      <a class="ws-nav-link" href="#kap-learning-rate"><span class="ws-nav-num">7</span><span>Learning Rate und Momentum vergleichen</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-learning-rate" data-nav-task="t-learning-rate" data-state="empty" title="Schliesse das Testfenster mit close und setze die weights wieder auf [[[0, 0, 0]]]. Ste…">14</a><a class="ws-chip" href="#t-learning-rate-epochen" data-nav-task="t-learning-rate-epochen" data-state="empty" title="Setze die weights erneut auf null und trainiere alle vier AND-samples mit momentum 0 un…">15</a><a class="ws-chip" href="#t-momentum" data-nav-task="t-momentum" data-state="empty" title="Schliesse das Testfenster. Vergleiche momentum 0 und 0.8: Setze für jeden Lauf die weig…">16</a></div>
     </li><li class="ws-nav-chap is-assessment" data-nav-chap="kap-abschluss">
-      <a class="ws-nav-link" href="#kap-abschluss"><span class="ws-nav-num">5</span><span>Abschluss</span></a>
-      <div class="ws-chips"><a class="ws-chip" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Erkläre in eigenen Worten:">10</a></div>
-    </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-learning-rate">
-      <a class="ws-nav-link" href="#kap-learning-rate"><span class="ws-nav-num">6</span><span>Vertiefung: Learning Rate</span></a>
-      <div class="ws-chips"><a class="ws-chip" href="#t-learning-rate" data-nav-task="t-learning-rate" data-state="empty" title="Setze die weights wieder auf [[[0, 0, 0]]]. Stelle momentum auf 0 und trainiere sample …">11</a></div>
+      <a class="ws-nav-link" href="#kap-abschluss"><span class="ws-nav-num">8</span><span>Abschluss</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-abschluss" data-nav-task="t-abschluss" data-state="empty" title="Erkläre in eigenen Worten:">17</a></div>
     </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-reihenfolge">
-      <a class="ws-nav-link" href="#kap-reihenfolge"><span class="ws-nav-num">7</span><span>Vertiefung: Trainingsreihenfolge</span></a>
-      <div class="ws-chips"><a class="ws-chip" href="#t-reihenfolge" data-nav-task="t-reihenfolge" data-state="empty" title="Setze die weights auf null. Trainiere sample 4 zehnmal und danach sample 1 zehnmal. Not…">12</a></div>
+      <a class="ws-nav-link" href="#kap-reihenfolge"><span class="ws-nav-num">9</span><span>Vertiefung: Trainingsreihenfolge</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-reihenfolge" data-nav-task="t-reihenfolge" data-state="empty" title="Falls das Testfenster noch offen ist, schliesse es mit close. Stelle learning rate 0.3 …">18</a></div>
+    </li><li class="ws-nav-chap is-optional" data-nav-chap="kap-smileys">
+      <a class="ws-nav-link" href="#kap-smileys"><span class="ws-nav-num">10</span><span>Vertiefung: Training mit Smileys</span></a>
+      <div class="ws-chips"><a class="ws-chip" href="#t-smileys-vergleich" data-nav-task="t-smileys-vergleich" data-state="empty" title="Falls das Testfenster noch offen ist, schliesse es mit close. Wähle unter Projects das …">19</a></div>
     </li>
     </ol>
     <div class="ws-legend" aria-label="Legende">
@@ -60,12 +69,12 @@
         <h1 class="ws-title">Wie lernt ein Netz aus Beispielen?</h1>
         <p class="ws-subtitle">Training und gemeinsame Gewichte</p>
         <div class="ws-meta">
-          <dl class="ws-facts"><div><dt>Zeit</dt><dd>ca. 45 min + Vertiefungen</dd></div><div><dt>Niveau</dt><dd>11./12. Klasse</dd></div><div><dt>Fokus</dt><dd>vorhersagen · trainieren · erklären</dd></div></dl>
+          <dl class="ws-facts"><div><dt>Zeit</dt><dd>ca. 90 min + Vertiefungen</dd></div><div><dt>Niveau</dt><dd>11./12. Klasse</dd></div><div><dt>Fokus</dt><dd>vorhersagen · trainieren · erklären</dd></div></dl>
           <div class="ws-leitfrage"><strong>Leitfrage</strong><p>Wie verändert das Training die weights – und was bedeutet das für andere Beispiele?</p></div>
         </div>
       </header>
       <section class="ws-intro"><h2 class="ws-h2">Das kannst du nach diesem Arbeitsblatt</h2>
-<ol class="ws-goals"><li><span><span class="ws-term" role="button" tabindex="0" data-term="input">Inputs</span>, <span class="ws-term" role="button" tabindex="0" data-term="target">target</span>, <span class="ws-term" role="button" tabindex="0" data-term="output">output / prediction</span> und <span class="ws-term" role="button" tabindex="0" data-term="error">error</span> bei einem Beispiel unterscheiden.</span></li><li><span>Eine einzelne Gewichtsänderung für ein einfaches Netz nachvollziehen.</span></li><li><span>Erklären, warum das <span class="ws-term" role="button" tabindex="0" data-term="training">training</span> eines Beispiels auch andere outputs verändert.</span></li><li><span>Beschreiben, warum mehrere Beispiele wiederholt trainiert werden.</span></li></ol>
+<ol class="ws-goals"><li><span><span class="ws-term" role="button" tabindex="0" data-term="input">Inputs</span>, <span class="ws-term" role="button" tabindex="0" data-term="target">target</span>, <span class="ws-term" role="button" tabindex="0" data-term="output">output / prediction</span> und <span class="ws-term" role="button" tabindex="0" data-term="error">error</span> bei einem Beispiel unterscheiden.</span></li><li><span>Eine einzelne Gewichtsänderung für ein einfaches Netz nachvollziehen.</span></li><li><span>Erklären, warum das <span class="ws-term" role="button" tabindex="0" data-term="training">training</span> eines Beispiels auch andere outputs verändert.</span></li><li><span>Beschreiben, warum mehrere Beispiele wiederholt trainiert werden.</span></li><li><span>Trainingsverläufe, learning rates und Ergebnisse mehrerer Durchläufe vergleichen.</span></li></ol>
 <h2 class="ws-h2">Startklar</h2>
 <p class="ws-text">Öffne die <a href="../../" target="nnplayground-app" rel="noopener">NNPlayground-App</a> und dieses Arbeitsblatt nebeneinander. Ein anderes Arbeitsblatt ist nicht vorausgesetzt. Arbeite nach Möglichkeit zu zweit; wechselt euch beim Bedienen und Protokollieren ab.</p>
 <p class="ws-text">Deine Eingaben werden in diesem Browser gespeichert; sichere sie regelmässig über <strong>Meine Daten</strong>. Gib bei jeder Frage zuerst deine eigene Antwort ein. Danach kannst du die Musterlösung anzeigen und deine Antwort selbst einschätzen.</p>
@@ -280,11 +289,201 @@
 <aside class="ws-hinweis"><p class="ws-text">Falls noch nicht alle vier Entscheidungen stimmen, trainiere weitere 500 Epochen und teste erneut.</p></aside>
       <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-alle-beispiele">Antworten dieses Kapitels löschen</button></footer>
     </section>
-<section class="ws-chapter is-assessment" id="kap-abschluss" data-chapter="kap-abschluss">
-      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 5 · ca. 5 min</p><h2 class="ws-h1"><span class="ws-h1-num">5</span>Abschluss</h2></header>
-      <section class="ws-task" id="t-abschluss" data-task="t-abschluss" data-num="10">
+<section class="ws-chapter" id="kap-gradient" data-chapter="kap-gradient">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 5 · ca. 10 min</p><h2 class="ws-h1"><span class="ws-h1-num">5</span>Cost und Gradient Descent</h2></header>
+      <p class="ws-text">Der error beschreibt die gerichtete Abweichung output − target eines outputs. Der loss ist ein nicht negativer Fehlerwert für ein sample; der cost fasst die losses der betrachteten samples als Durchschnitt zusammen. Je kleiner der cost, desto besser passen die outputs insgesamt zu diesen targets.</p>
+<p class="ws-text">Stell dir den cost als Höhe einer Landschaft vor: Die aktuelle Position entspricht allen weights zusammen. Gradient Descent sucht schrittweise eine Richtung bergab und verändert die weights entsprechend. Backpropagation liefert dafür Informationen darüber, wie die weights den Fehler beeinflussen. Die learning rate bestimmt die Schrittgrösse mit.</p>
+<p class="ws-text">Das ist ein Bild, keine Garantie: In dieser App wird nach jedem einzelnen training sample ein Schritt ausgeführt. Die Richtung kann deshalb wechseln und der gemeinsame cost muss nicht nach jedem Schritt sinken.</p>
+<section class="ws-task" id="t-gradient-graph" data-task="t-gradient-graph" data-num="10">
       <div class="ws-task-box">
         <div class="ws-task-head"><span class="ws-task-num">Aufgabe 10</span></div>
+        <div class="ws-task-text"><p class="ws-text">Starte vom zuletzt trainierten AND-Netz. Schliesse das Testfenster mit <strong>close</strong>, stelle <strong>epochs</strong> auf 100 und klicke <strong>train</strong>. Beobachte den Trainingsgraphen mit cost über die Epochen. Schliesse ihn mit <strong>close</strong> und teste mit <strong>test with train data</strong>.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-gradient-graph" data-q="q-gradient-graph">
+      <p class="ws-q-prompt">Beschreibe den Verlauf und erkläre, was ein kleiner cost über diese vier training samples aussagt – und was nicht.</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-gradient-graph-0" class="ws-input" rows="4" data-f="q-gradient-graph:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-gradient-graph:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Der cost sinkt typischerweise weiter oder verändert sich bei bereits gutem Training nur wenig. Ein kleiner cost bedeutet passende outputs für diese training samples; er garantiert keine gute Vorhersage für andere Daten. Einzelne Schwankungen sind möglich.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<section class="ws-task" id="t-gradient-denken" data-task="t-gradient-denken" data-num="11">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 11</span></div>
+        <div class="ws-task-text"><p class="ws-text">Übertrage das Bild der Landschaft auf das Lernen.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-gradient-denken" data-q="q-gradient-denken">
+      <p class="ws-q-prompt">Was entsprechen Position, Höhe und Schritt? Warum müssen nicht alle Schritte für jedes einzelne sample eine Verbesserung bringen?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-gradient-denken-0" class="ws-input" rows="4" data-f="q-gradient-denken:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-gradient-denken:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Die Position steht für das gesamte Weight-Set, die Höhe für den gemeinsamen cost und ein Schritt für die Gewichtsänderungen. Ein Schritt nach einem einzelnen sample kann anderen samples schaden, auch wenn das Training insgesamt einen kleinen cost anstrebt.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-gradient">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+<section class="ws-chapter" id="kap-durchlaeufe" data-chapter="kap-durchlaeufe">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 6 · ca. 18 min</p><h2 class="ws-h1"><span class="ws-h1-num">6</span>Gleiche Aufgabe, verschiedene Trainingswege</h2></header>
+      <p class="ws-text">Vergleiche bei allen Durchläufen dieselben vier AND-samples, dieselbe Architektur und dieselben Einstellungen: learning rate 0.3, momentum 0 und 500 epochs. Notiere jeweils die drei weights unter <strong>Weights</strong>, den cost im Testing-Fenster und die vier Entscheidungen. Die Zahlen bei Weights sind gerundet.</p>
+<section class="ws-task" id="t-startgleich" data-task="t-startgleich" data-num="12">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 12</span></div>
+        <div class="ws-task-text"><p class="ws-text">Schliesse das Testfenster mit <strong>close</strong>. Stelle learning rate 0.3, momentum 0 und epochs 500 ein und setze die weights auf <code>[[[0, 0, 0]]]</code>. Klicke <strong>train</strong>, schliesse den Graphen mit <strong>close</strong> und teste mit <strong>test with train data</strong>. Notiere die vier outputs und den cost des ersten Laufs unten.</p>
+<p class="ws-text">Schliesse das Testfenster. Klicke unter <strong>Weights</strong> auf <strong>save weights via JSON</strong> und kopiere den vollständigen Text mit <strong>copy to clipboard</strong>. Füge ihn im Feld unten ein und schliesse das Speicherfenster mit <strong>close</strong>. So sicherst du die genauen Werte; die normale Vorschau ist gerundet. Alternativ kannst du die weights mit <strong>save weights to file</strong> als Datei sichern.</p>
+<p class="ws-text">Setze die weights erneut auf null und wiederhole Training und Test. Notiere auch dieses Ergebnis. Schliesse das Testfenster; kopiere deinen gesicherten Text aus dem Arbeitsblatt und füge ihn unter <strong>edit or load weights via JSON</strong> ein. Falls du eine Datei gesichert hast, verwende stattdessen <strong>load weights from file</strong>. Bestätige mit <strong>set weights</strong>. Architektur und Daten bleiben unverändert. Teste ohne weiteres Training erneut und vergleiche outputs und cost mit dem ersten Lauf. Der angezeigte Epochenzähler wird beim Laden zurückgesetzt.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-weights-sichern" data-q="q-weights-sichern">
+      <p class="ws-q-prompt"><span class="ws-q-label">a</span>Sichere hier den vollständigen Weight-Text des ersten Laufs für das spätere Wiederherstellen.</p>
+      <div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-weights-sichern-0">Gesicherte weights (JSON):</label><textarea id="f-q-weights-sichern-0" class="ws-input" rows="4" data-f="q-weights-sichern:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-weights-sichern:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Hier stehen die von dir gesicherten vollständigen weights. Sie hängen vom ersten Trainingslauf ab.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-startgleich" data-q="q-startgleich">
+      <p class="ws-q-prompt"><span class="ws-q-label">b</span>Vergleiche beide Weight-Sets, cost und Entscheidungen. Was kann trotz gleichem Start einen Unterschied machen?</p>
+      <div class="ws-field" data-kind="table" data-f="q-startgleich:0"><label class="ws-label" for="f-q-startgleich-0">Zwei Durchläufe mit gleichen Startgewichten:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>weights [A, B, Bias-Knoten]</th><th>cost</th><th>Entscheidungen 00/01/10/11</th></tr></thead><tbody><tr data-row="1"><th scope="row">1</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 – weights [A, B, Bias-Knoten]"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 – Entscheidungen 00/01/10/11"></td></tr><tr data-row="2"><th scope="row">2</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 – weights [A, B, Bias-Knoten]"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 – Entscheidungen 00/01/10/11"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-startgleich:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-startgleich-1">Vergleich:</label><textarea id="f-q-startgleich-1" class="ws-input" rows="3" data-f="q-startgleich:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-startgleich:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Die Endgewichte und cost-Werte können leicht variieren, weil die samples vor jeder epoch zufällig neu gemischt werden. Typischerweise erreichen beide ähnliche cost-Werte und dieselben AND-Entscheidungen; ein konkretes Ergebnis ist nicht garantiert.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div>
+<div class="ws-q" id="q-weights-wiederherstellen" data-q="q-weights-wiederherstellen">
+      <p class="ws-q-prompt"><span class="ws-q-label">c</span>Vergleiche den ersten Lauf mit dem wiederhergestellten Zustand. Was bestimmt bei gleicher Architektur und gleichen inputs die outputs? Was gilt für den cost bei denselben targets?</p>
+      <div class="ws-field" data-kind="table" data-f="q-weights-wiederherstellen:0"><label class="ws-label" for="f-q-weights-wiederherstellen-0">Outputs vergleichen:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>erster Lauf</th><th>wiederhergestellt</th></tr></thead><tbody><tr data-row="1"><th scope="row">1 · 00</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 · 00 – erster Lauf"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 · 00 – wiederhergestellt"></td></tr><tr data-row="2"><th scope="row">2 · 01</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 · 01 – erster Lauf"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 · 01 – wiederhergestellt"></td></tr><tr data-row="3"><th scope="row">3 · 10</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="3 · 10 – erster Lauf"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="3 · 10 – wiederhergestellt"></td></tr><tr data-row="4"><th scope="row">4 · 11</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="4 · 11 – erster Lauf"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="4 · 11 – wiederhergestellt"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-weights-wiederherstellen:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-weights-wiederherstellen-1">Cost und Erklärung:</label><textarea id="f-q-weights-wiederherstellen-1" class="ws-input" rows="4" data-f="q-weights-wiederherstellen:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-weights-wiederherstellen:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Die outputs und der cost stimmen wieder überein, sofern die vollständigen weights, Architektur und Daten unverändert sind. Bei fester Architektur und Aktivierungsfunktion bestimmen die weights für einen gegebenen input den output; bei gleichen targets damit auch den cost. Wie die weights entstanden sind, spielt für diese Vorhersagen keine Rolle. Die weights allein sichern nicht unbedingt den Zustand für identisches Weitertrainieren, etwa frühere Änderungen für momentum.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<section class="ws-task" id="t-startzufall" data-task="t-startzufall" data-num="13">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 13</span></div>
+        <div class="ws-task-text"><p class="ws-text">Schliesse das Testfenster. Klicke <strong>random weights</strong>, trainiere und teste wie zuvor. Wiederhole dies mit neuen Zufallsgewichten. Verändere Daten und Trainingseinstellungen nicht.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-startzufall" data-q="q-startzufall">
+      <p class="ws-q-prompt">Vergleiche die beiden neuen Ergebnisse mit deinen Durchläufen von <a class="ws-ref" href="#t-startgleich">Aufgabe 12</a>.</p>
+      <div class="ws-field" data-kind="table" data-f="q-startzufall:0"><label class="ws-label" for="f-q-startzufall-0">Zwei Durchläufe mit Zufallsgewichten:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>weights [A, B, Bias-Knoten]</th><th>cost</th><th>Entscheidungen 00/01/10/11</th></tr></thead><tbody><tr data-row="1"><th scope="row">1</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 – weights [A, B, Bias-Knoten]"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 – Entscheidungen 00/01/10/11"></td></tr><tr data-row="2"><th scope="row">2</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 – weights [A, B, Bias-Knoten]"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 – Entscheidungen 00/01/10/11"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-startzufall:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-startzufall-1">Vergleich:</label><textarea id="f-q-startzufall-1" class="ws-input" rows="4" data-f="q-startzufall:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-startzufall:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Unterschiedliche Startgewichte und Sample-Reihenfolgen können zu unterschiedlichen Endgewichten führen. Bei dieser einfachen AND-Aufgabe sind die Trainingsergebnisse oft ähnlich gut und liefern dieselben Entscheidungen. Das ist weder bei jedem Lauf noch für grössere Aufgaben garantiert.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-durchlaeufe">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+<section class="ws-chapter" id="kap-learning-rate" data-chapter="kap-learning-rate">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 7 · ca. 17 min</p><h2 class="ws-h1"><span class="ws-h1-num">7</span>Learning Rate und Momentum vergleichen</h2></header>
+      <section class="ws-task" id="t-learning-rate" data-task="t-learning-rate" data-num="14">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 14</span></div>
+        <div class="ws-task-text"><p class="ws-text">Schliesse das Testfenster mit <strong>close</strong> und setze die weights wieder auf <code>[[[0, 0, 0]]]</code>. Stelle momentum auf 0, wähle sample 4 und klicke mit learning rate <code>0.1</code> einmal auf <strong>train current sample</strong>. Setze die weights erneut auf null und wiederhole denselben Schritt mit learning rate <code>1</code>.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-learning-rate" data-q="q-learning-rate">
+      <p class="ws-q-prompt">Vergleiche jeweils die Veränderung des weights von A. Was unterscheidet die beiden Schritte?</p>
+      <div class="ws-field" data-kind="text"><textarea id="f-q-learning-rate-0" class="ws-input" rows="3" data-f="q-learning-rate:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-learning-rate:0" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Bei learning rate 0.1 beträgt die Änderung 0.0125, bei 1 beträgt sie 0.125. Der zweite Schritt ist zehnmal so gross. Eine grössere learning rate bedeutet aber nicht grundsätzlich besseres oder stabileres Training.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<section class="ws-task" id="t-learning-rate-epochen" data-task="t-learning-rate-epochen" data-num="15">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 15</span></div>
+        <div class="ws-task-text"><p class="ws-text">Setze die weights erneut auf null und trainiere alle vier AND-samples mit momentum 0 und learning rate 0.1 für 100 epochs. Schliesse den Trainingsgraphen mit <strong>close</strong> und notiere nach <strong>test with train data</strong> den cost. Schliesse das Testfenster, setze die weights wieder auf null und wiederhole Training und Test mit learning rate 1; schliesse den Graphen auch diesmal mit <strong>close</strong>.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-learning-rate-epochen" data-q="q-learning-rate-epochen">
+      <p class="ws-q-prompt">Vergleiche die cost-Werte und Entscheidungen. Was wurde verändert und was blieb gleich?</p>
+      <div class="ws-field" data-kind="table" data-f="q-learning-rate-epochen:0"><label class="ws-label" for="f-q-learning-rate-epochen-0">Vergleich:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>cost</th><th>Entscheidungen 00/01/10/11</th></tr></thead><tbody><tr data-row="01"><th scope="row">learning rate 0.1</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="learning rate 0.1 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="learning rate 0.1 – Entscheidungen 00/01/10/11"></td></tr><tr data-row="1"><th scope="row">learning rate 1</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="learning rate 1 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="learning rate 1 – Entscheidungen 00/01/10/11"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-learning-rate-epochen:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-learning-rate-epochen-1">Deutung:</label><textarea id="f-q-learning-rate-epochen-1" class="ws-input" rows="3" data-f="q-learning-rate-epochen:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-learning-rate-epochen:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Daten, Architektur, Startgewichte, momentum und Zahl der Epochen blieben gleich. Die learning rate verändert die Schrittgrösse; die Reihenfolge wird zusätzlich zufällig gemischt. Der grössere Wert lernt hier oft schneller, garantiert aber nicht allgemein das bessere oder stabilere Ergebnis.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+<p class="ws-text"><strong>Momentum</strong> berücksichtigt neben dem aktuellen Schritt auch die vorherige Gewichtsänderung. Es kann gleichgerichtete Schritte verstärken, bei wechselnder Richtung aber auch über ein günstiges Ergebnis hinausführen.</p>
+<section class="ws-task" id="t-momentum" data-task="t-momentum" data-num="16">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 16</span></div>
+        <div class="ws-task-text"><p class="ws-text">Schliesse das Testfenster. Vergleiche momentum 0 und 0.8: Setze für jeden Lauf die weights auf <code>[[[0, 0, 0]]]</code>, stelle learning rate 0.3 und epochs 100 ein und trainiere. Schliesse den Trainingsgraphen mit <strong>close</strong> und prüfe mit <strong>test with train data</strong>. Notiere cost und Entscheidungen und schliesse das Testfenster mit <strong>close</strong>, bevor du den zweiten Lauf beginnst.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-momentum" data-q="q-momentum">
+      <p class="ws-q-prompt">Welche Einstellung wurde geändert? Vergleiche die Ergebnisse und erkläre, warum ein einzelner Vergleich noch keine allgemeingültige Rangfolge beweist.</p>
+      <div class="ws-field" data-kind="table" data-f="q-momentum:0"><label class="ws-label" for="f-q-momentum-0">Vergleich:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>cost</th><th>Entscheidungen 00/01/10/11</th></tr></thead><tbody><tr data-row="0"><th scope="row">momentum 0</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="momentum 0 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="momentum 0 – Entscheidungen 00/01/10/11"></td></tr><tr data-row="08"><th scope="row">momentum 0.8</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="momentum 0.8 – cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="momentum 0.8 – Entscheidungen 00/01/10/11"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-momentum:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-momentum-1">Deutung:</label><textarea id="f-q-momentum-1" class="ws-input" rows="3" data-f="q-momentum:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-momentum:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Momentum verändert, wie stark die vorige Gewichtsänderung den neuen Schritt beeinflusst. Die Ergebnisse können sich unterscheiden; zudem wird die Reihenfolge der samples zufällig gemischt. Ein einzelner Versuch belegt nicht, dass eine Einstellung immer besser ist.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-learning-rate">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+<section class="ws-chapter is-assessment" id="kap-abschluss" data-chapter="kap-abschluss">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 8 · ca. 5 min</p><h2 class="ws-h1"><span class="ws-h1-num">8</span>Abschluss</h2></header>
+      <section class="ws-task" id="t-abschluss" data-task="t-abschluss" data-num="17">
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 17</span></div>
         <div class="ws-task-text"><p class="ws-text">Erkläre in eigenen Worten:</p></div>
         
       </div>
@@ -330,36 +529,12 @@
     </section>
       <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-abschluss">Antworten dieses Kapitels löschen</button></footer>
     </section>
-<section class="ws-chapter is-optional" id="kap-learning-rate" data-chapter="kap-learning-rate">
-      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 6</p><h2 class="ws-h1"><span class="ws-h1-num">6</span>Vertiefung: Learning Rate</h2></header>
-      <section class="ws-task is-optional" id="t-learning-rate" data-task="t-learning-rate" data-num="11" data-optional>
-      <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 11 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Setze die weights wieder auf <code>[[[0, 0, 0]]]</code>. Stelle momentum auf 0 und trainiere sample 4 einmal mit learning rate <code>0.1</code>. Setze die weights erneut auf null und wiederhole denselben Schritt mit learning rate <code>1</code>.</p></div>
-        
-      </div>
-      <div class="ws-questions"><div class="ws-q" id="q-learning-rate" data-q="q-learning-rate">
-      <p class="ws-q-prompt">Vergleiche jeweils die Veränderung des weights von A. Was unterscheidet die beiden Schritte?</p>
-      <div class="ws-field" data-kind="text"><textarea id="f-q-learning-rate-0" class="ws-input" rows="3" data-f="q-learning-rate:0" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-learning-rate:0" hidden>Löschen</button></div>
-      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
-      <div class="ws-solution" data-solution hidden>
-      <p class="ws-solution-head">Musterlösung</p>
-      <div class="ws-solution-body"><p class="ws-text">Bei learning rate 0.1 beträgt die Änderung 0.0125, bei 1 beträgt sie 0.125. Der zweite Schritt ist zehnmal so gross. Eine grössere learning rate bedeutet aber nicht grundsätzlich besseres oder stabileres Training.</p></div>
-      
-      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
-        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
-      </div>
-    </div>
-    </div></div>
-    </section>
-      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-learning-rate">Antworten dieses Kapitels löschen</button></footer>
-    </section>
 <section class="ws-chapter is-optional" id="kap-reihenfolge" data-chapter="kap-reihenfolge">
-      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 7</p><h2 class="ws-h1"><span class="ws-h1-num">7</span>Vertiefung: Trainingsreihenfolge</h2></header>
-      <section class="ws-task is-optional" id="t-reihenfolge" data-task="t-reihenfolge" data-num="12" data-optional>
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 9</p><h2 class="ws-h1"><span class="ws-h1-num">9</span>Vertiefung: Trainingsreihenfolge</h2></header>
+      <section class="ws-task is-optional" id="t-reihenfolge" data-task="t-reihenfolge" data-num="18" data-optional>
       <div class="ws-task-box">
-        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 12 · optional</span></div>
-        <div class="ws-task-text"><p class="ws-text">Setze die weights auf null. Trainiere sample 4 zehnmal und danach sample 1 zehnmal. Notiere beide outputs. Setze die weights erneut auf null und trainiere die beiden samples je zehnmal, diesmal abwechselnd.</p></div>
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 18 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Falls das Testfenster noch offen ist, schliesse es mit <strong>close</strong>. Stelle learning rate 0.3 und momentum 0 ein und setze die weights auf null. Wähle sample 4 und klicke zehnmal auf <strong>train current sample</strong>; wähle danach sample 1 und trainiere es zehnmal. Notiere beide outputs. Setze die weights erneut auf null und trainiere die beiden samples je zehnmal, diesmal abwechselnd.</p></div>
         
       </div>
       <div class="ws-questions"><div class="ws-q" id="q-reihenfolge" data-q="q-reihenfolge">
@@ -379,7 +554,34 @@
 <aside class="ws-hinweis"><p class="ws-text">Dies ist ein Vergleich zweier Trainingsfolgen, kein vollständiges AND-Training: Die samples 2 und 3 werden dabei nicht trainiert.</p></aside>
       <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-reihenfolge">Antworten dieses Kapitels löschen</button></footer>
     </section>
-      <footer class="ws-footer"><span>NNPlayground · Arbeitsstand: erste Online-Version</span><span>Deine Eingaben werden nur in diesem Browser gespeichert. Sichere sie regelmässig unter «Meine Daten».</span></footer>
+<section class="ws-chapter is-optional" id="kap-smileys" data-chapter="kap-smileys">
+      <header class="ws-chapter-head"><p class="ws-kicker">Kapitel 10</p><h2 class="ws-h1"><span class="ws-h1-num">10</span>Vertiefung: Training mit Smileys</h2></header>
+      <p class="ws-text">Das Projekt <strong>smileys</strong> ist eine grössere eigenständige Klassifikationsaufgabe: 40 × 40 Pixel sind inputs, ein output beschreibt die Einschätzung von nicht glücklich (0) bis glücklich (1). Einige Beispiele sind training samples, andere test samples. Das Projekt lädt vortrainierte weights.</p>
+<section class="ws-task is-optional" id="t-smileys-vergleich" data-task="t-smileys-vergleich" data-num="19" data-optional>
+      <div class="ws-task-box">
+        <div class="ws-task-head"><span class="ws-task-num">Aufgabe 19 · optional</span></div>
+        <div class="ws-task-text"><p class="ws-text">Falls das Testfenster noch offen ist, schliesse es mit <strong>close</strong>. Wähle unter <strong>Projects</strong> das Projekt <strong>smileys</strong>. Stelle learning rate 0.3, momentum 0 und epochs 500 ein. Klicke <strong>random weights</strong>, dann <strong>train</strong>. Schliesse den Trainingsgraphen mit <strong>close</strong> und teste mit <strong>test with train data</strong>. Notiere cost und auffällige outputs. Schliesse das Fenster und teste mit <strong>test with test data</strong>; notiere auch hier cost und Auffälligkeiten.</p>
+<p class="ws-text">Schliesse das Testfenster. Wiederhole den gesamten Versuch mit <strong>random weights</strong> und denselben Einstellungen. Vergleiche beide Läufe; grössere Netze können länger trainieren.</p></div>
+        
+      </div>
+      <div class="ws-questions"><div class="ws-q" id="q-smileys-vergleich" data-q="q-smileys-vergleich">
+      <p class="ws-q-prompt">Vergleiche Trainings- und Testresultate beider Läufe. Sind gute Trainingsergebnisse schon ein Beweis für gute Vorhersagen bei neuen Beispielen?</p>
+      <div class="ws-field" data-kind="table" data-f="q-smileys-vergleich:0"><label class="ws-label" for="f-q-smileys-vergleich-0">Zwei Smileys-Durchläufe:</label><div class="ws-table-wrap"><table class="ws-grid"><thead><tr><th>Fall</th><th>training cost</th><th>test cost</th><th>Auffälligkeiten</th></tr></thead><tbody><tr data-row="1"><th scope="row">1</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="1 – training cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="1 – test cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="1 – Auffälligkeiten"></td></tr><tr data-row="2"><th scope="row">2</th><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c0" aria-label="2 – training cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c1" aria-label="2 – test cost"></td><td><input class="ws-cell" type="text" inputmode="decimal" autocomplete="off" data-col="c2" aria-label="2 – Auffälligkeiten"></td></tr></tbody></table></div><button type="button" class="ws-clear" data-clear="q-smileys-vergleich:0" hidden>Tabelle leeren</button></div>
+<div class="ws-field" data-kind="text"><label class="ws-label" for="f-q-smileys-vergleich-1">Vergleich:</label><textarea id="f-q-smileys-vergleich-1" class="ws-input" rows="4" data-f="q-smileys-vergleich:1" placeholder="Deine Antwort …"></textarea><button type="button" class="ws-clear" data-clear="q-smileys-vergleich:1" hidden>Löschen</button></div>
+      <div class="ws-actions"><button type="button" class="ws-btn ws-btn-solution" data-act="solution" disabled title="Schreibe zuerst deine eigene Antwort.">Musterlösung anzeigen</button><span class="ws-rating"></span><span class="ws-feedback" role="status" aria-live="polite"></span></div>
+      <div class="ws-solution" data-solution hidden>
+      <p class="ws-solution-head">Musterlösung</p>
+      <div class="ws-solution-body"><p class="ws-text">Die konkreten Ergebnisse variieren mit Startgewichten und Reihenfolge. Oft werden die training samples in beiden Läufen gut angepasst; die Ergebnisse bei test samples können sich stärker unterscheiden oder schlechter sein. Gute Trainingswerte allein belegen keine gute Generalisierung.</p></div>
+      
+      <div class="ws-selfcheck" role="group" aria-label="Selbsteinschätzung"><span>Meine Antwort enthält das Wesentliche:</span>
+        <button type="button" class="ws-sc" data-sc="yes">ja</button><button type="button" class="ws-sc" data-sc="part">teilweise</button><button type="button" class="ws-sc" data-sc="no">noch nicht</button>
+      </div>
+    </div>
+    </div></div>
+    </section>
+      <footer class="ws-chapter-foot"><button type="button" class="ws-link" data-reset-chapter="kap-smileys">Antworten dieses Kapitels löschen</button></footer>
+    </section>
+      <footer class="ws-footer"><span>NNPlayground · Arbeitsstand: überarbeitete Online-Version</span><span>Deine Eingaben werden nur in diesem Browser gespeichert. Sichere sie regelmässig unter «Meine Daten».</span></footer>
     </article>
   </main>
 </div>

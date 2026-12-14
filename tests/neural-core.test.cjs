@@ -9,6 +9,7 @@ require.extensions['.ts'] = (module, filename) => {
   module._compile(result.outputText, filename);
 };
 const { NeuralCore } = require('../src/neuralNetwork/NeuralCore.ts');
+const { projectPca } = require('../src/ui/inspectComputation.ts');
 
 test('cost is unavailable without training samples and is the average loss otherwise', () => {
   const core = new NeuralCore(1, [], 1);
@@ -35,6 +36,21 @@ test('AB2_perceptron example weight sets implement NOT B, AND, OR and XOR', () =
   }
 });
 
+test('AB2 compares weight strength and unequal input weights with the documented outputs', () => {
+  const inputs = [[0, 0], [0, 1], [1, 0], [1, 1]];
+  const cases = [
+    { weights: [2, 2, -3], expected: [0.05, 0.27, 0.27, 0.73] },
+    { weights: [4, 4, -6], expected: [0.00, 0.12, 0.12, 0.88] },
+    { weights: [6, 2, -3], expected: [0.05, 0.27, 0.95, 0.99] },
+    { weights: [2, 6, -3], expected: [0.05, 0.95, 0.27, 0.99] },
+  ];
+  for (const { weights, expected } of cases) {
+    const core = new NeuralCore(2, [], 1);
+    core.setWeights([[weights]]);
+    inputs.forEach((input, i) => assert.ok(Math.abs(core.evaluate(input)[0] - expected[i]) < 0.005));
+  }
+});
+
 test('AB3_training weight changes affect both the trained and other samples', () => {
   const core = new NeuralCore(2, [], 1);
   core.setRate(0.3);
@@ -56,7 +72,7 @@ test('AB3_training weight changes affect both the trained and other samples', ()
   assert.ok(core.evaluate([1, 1])[0] < previousOutput);
 });
 
-test('AB4_hiddenlayers XOR fallback yields the documented intermediate activations', () => {
+test('AB2_perceptron XOR fallback yields the documented intermediate activations', () => {
   const core = new NeuralCore(2, [2], 1);
   core.setWeights([[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]);
   const cases = [
@@ -69,5 +85,45 @@ test('AB4_hiddenlayers XOR fallback yields the documented intermediate activatio
     const result = core.evaluateWithActivations(input);
     const values = [...result.hiddenLayers[0], result.output[0]];
     values.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < 0.005));
+  }
+});
+
+test('AB2 XOR example is linearly separable in its two-dimensional PCA view', () => {
+  const core = new NeuralCore(2, [2], 1);
+  core.setWeights([[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]);
+  const inputs = [[0, 0], [0, 1], [1, 0], [1, 1]];
+  const hidden = inputs.map((input) => core.evaluateWithActivations(input).hiddenLayers[0]);
+  const points = projectPca(hidden, 2);
+  assert.deepEqual(points[1], points[2]);
+  const [a, b, , c] = points;
+  const twiceArea = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  assert.ok(Math.abs(twiceArea) > 1e-6);
+});
+
+test('AB2 five-output logic network can learn the documented truth table', () => {
+  const cases = [
+    { input: [0, 0], target: [1, 1, 0, 0, 0] },
+    { input: [0, 1], target: [1, 0, 0, 1, 1] },
+    { input: [1, 0], target: [0, 1, 0, 1, 1] },
+    { input: [1, 1], target: [0, 0, 1, 1, 0] },
+  ];
+  const random = Math.random;
+  let seed = 12345;
+  Math.random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+  try {
+    const core = new NeuralCore(2, [4], 5);
+    core.randomWeights();
+    core.setRate(0.3);
+    core.setMomentum(0);
+    for (const { input, target } of cases) core.addTrainingSet(input, target, true);
+    for (let epoch = 0; epoch < 5000; epoch++) core.train();
+    for (const { input, target } of cases) {
+      assert.deepEqual(core.evaluate(input).map((output) => Number(output >= 0.5)), target);
+    }
+  } finally {
+    Math.random = random;
   }
 });

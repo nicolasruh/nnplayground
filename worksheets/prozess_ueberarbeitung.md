@@ -8,6 +8,9 @@
 - **AB2_perceptron – Wie entscheidet ein Neuron?**
   [Online-Version](https://nicolasruh.github.io/nnplayground/worksheets/ab_perceptron/) ·
   Markdown-Kopie: `AB2_perceptron_KOC.md`
+- **AB3_training – Wie lernt ein Netz aus Beispielen?**
+  [Online-Version](https://nicolasruh.github.io/nnplayground/worksheets/ab_training/) ·
+  Markdown-Kopie: `AB3_training_KOC.md`
 
 ## Vorgehen
 

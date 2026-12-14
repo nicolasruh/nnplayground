@@ -2,8 +2,8 @@
 
 ## Gewichte, Bias-Knoten und Aktivierungsfunktion im Perceptron
 
-- **Arbeitsstand:** Erste Online-Version; Zeitbedarf noch nicht im Unterricht erprobt
-- **Dauer:** ca. 45 Minuten Pflichtteil plus optionale Vertiefungen
+- **Arbeitsstand:** Überarbeitete Online-Version; Zeitbedarf noch nicht im Unterricht erprobt
+- **Dauer:** ca. 90 Minuten Pflichtteil plus optionale Vertiefungen
 - **Niveau:** 11./12. Klasse
 - **Fokus:** berechnen · beobachten · selbst einstellen
 
@@ -20,6 +20,8 @@ kennzeichnen. Alles gilt zunächst als Vorschlag. Näheres in der Anleitung
 1. Den output eines Neurons aus seinen inputs, weights und dem Bias-Knoten nachvollziehen.
 2. Gewichtete Summen berechnen und den output an der Sigmoid-Kurve ablesen.
 3. Weights für AND und OR finden und die Wirkung des Bias-Knotens erklären.
+4. Unterschiedliche Weight-Sets und ihren Einfluss auf die Entscheidungen vergleichen.
+5. Die Grenze eines Perceptrons für XOR erklären und ein XOR-Netz mit hidden layer untersuchen.
 
 ## Startklar
 
@@ -96,7 +98,7 @@ keine neue Seite. Die horizontale Mausposition bzw. der Schieberegler setzt z
 und die gestrichelten Hilfslinien; der output wird an der y-Achse abgelesen,
 nicht numerisch eingeblendet. Der Regler ist auch per Tastatur bedienbar und
 stellt einen gerundeten output für Screenreader bereit. Das Overlay lässt sich
-schliessen und wird auch in den Aufgaben 4, 5 und 7 über denselben Begriff
+schliessen und wird auch in den Aufgaben 4, 5, 7, 10 und 25 über denselben Begriff
 geöffnet. Die Online-Implementierung benötigt das entsprechende Webpack-Bundle;
 Build-Hinweise stehen in der [README](../README.md).
 
@@ -226,70 +228,93 @@ Weight-Set [wA, wB, wBK]: _______________
 
 **Musterlösung:** Ein weniger negatives weight vom Bias-Knoten lässt schon einen aktiven input genügen. Beim stärker negativen weight für AND müssen beide inputs aktiv sein.
 
-**Hinweis:** Die targets in der App beschreiben weiterhin AND, auch wenn dein Netz nun OR berechnet. Deshalb kann die App für OR-Fälle einen error anzeigen. Targets ändern den output nicht. Du kannst sie in der optionalen Vertiefung anpassen.
+**Hinweis:** Die targets in der App beschreiben weiterhin AND, auch wenn dein Netz nun OR berechnet. Deshalb kann die App für OR-Fälle einen error anzeigen. Targets ändern den output nicht.
 
 ---
 
-# 5. Abschluss
+# 5. Gleiche Entscheidung, andere Outputs
 
-**Ca. 5 Minuten**
+**Ca. 8 Minuten**
+
+Verschiedene Weight-Sets können dieselben Entscheidungen erzeugen. Wir untersuchen
+Entscheidung und output getrennt. Ein output nahe bei 0.5 liegt näher an der
+Entscheidungsschwelle; das garantiert keine zuverlässige Vorhersage.
 
 ### Aufgabe 10
 
-Halte die wichtigsten Erkenntnisse fest.
+Vergleiche [2, 2, −3] und [4, 4, −6]. Berechne die Summen zunächst für sample
+2 (01) und sample 4 (11), lies die outputs im **Sigmoid-Schaubild** ab und prüfe
+sie in der App. Die übrigen Zeilen kannst du bei Bedarf ergänzen. Bleiben die
+Entscheidungen gleich? Welche outputs liegen näher bei 0 und 1? Notiere Summen,
+outputs und Entscheidungen für beide Sets.
 
-**a)** Wie wirken positives, negatives und null Gewicht? Welche Rolle spielen Bias-Knoten und Sigmoidfunktion?
+**Musterlösung:** Die Summen sind −3, −1, −1, 1 beziehungsweise −6, −2, −2, 2.
+Die outputs sind ungefähr 0.05, 0.27, 0.27, 0.73 beziehungsweise 0.00, 0.12,
+0.12, 0.88. Beide Sets entscheiden 0, 0, 0, 1; das zweite liegt näher an 0 und 1.
 
-**Musterlösung:** Bei steigendem input erhöht ein positives weight die Summe, ein negatives verringert sie; bei null gibt es keinen Einfluss. Der Bias-Knoten verschiebt über sein weight die Summe, die Sigmoidfunktion bildet sie auf einen output zwischen 0 und 1 ab.
-
-**b)** Bei grossen Netzen können wir nicht alle weights selbst einstellen. Welche Aufgabe muss das training übernehmen?
-
-**Musterlösung:** Es verändert die weights anhand der Abweichung zwischen output und target, um passende Vorhersagen zu erreichen.
-
-?? System: Der Abschluss ist online als Lernkontrolle hervorgehoben. Die beiden
-Teilfragen haben eigene Antwortfelder und Musterlösungen.
-
----
-
-# Optionale Vertiefung: Andere Weights und Targets
+?? System: Online gibt es zwei getrennte Tabellen und ein Erklärungsfeld. Das
+Sigmoid-Schaubild öffnet sich auch hier als interaktives Overlay.
 
 ### Aufgabe 11
 
-Finde und überprüfe ein zweites ganzzahliges Weight-Set für AND.
+Vergleiche die Summen und die Position der outputs auf der Sigmoid-Kurve. Was
+passiert beim Verdoppeln aller drei weights? Warum bleiben die Entscheidungen
+gleich?
 
-Bleiben die Entscheidungen gleich? Welche outputs liegen näher bei 0 und 1?
+**Musterlösung:** Jede Summe wird verdoppelt, ihr Vorzeichen bleibt gleich.
+Die outputs bleiben deshalb auf derselben Seite von 0.5, liegen aber weiter
+von 0.5 entfernt. Ein einzelnes weight zu verdoppeln hätte nicht unbedingt
+dieselbe Wirkung.
 
-**Musterlösung:** Zum Beispiel [2, 2, −3] statt [4, 4, −6]: Die Entscheidungen sind gleich, aber bei [4, 4, −6] liegen die outputs näher an 0 beziehungsweise 1.
+---
+
+# 6. Inputs gezielt gewichten
+
+**Ca. 7 Minuten**
+
+Untersuche unterschiedliche input-weights. Die Entscheidungsschwelle bleibt
+0.5 und das weight vom Bias-Knoten −3.
 
 ### Aufgabe 12
 
-Setze dein OR-Weight-Set erneut ein. Klicke unter Data auf **edit in table**, ändere die targets bei 01 und 10 auf 1, benenne die Target-Spalte mit **label targets** in OR um und bestätige mit **set data**. Prüfe mit **test with train data**.
+Betrachte [6, 2, −3]. Berechne zunächst für sample 2 (01) und sample 3 (10)
+die gewichtete Summe und leite die Entscheidung ab. Kontrolliere in der App.
+Notiere Summe, output und Entscheidung. Welcher input bestimmt die Entscheidung?
+Die übrigen Tabellenzeilen sind freiwillig.
 
-Welche targets stehen nun in der Tabelle? Hat das Ändern der targets die outputs verändert?
-
-**Musterlösung:** Die targets sind 0, 1, 1, 1. Die outputs bleiben unverändert, solange inputs, Architektur und weights gleich bleiben.
-
----
-
-# Optionale Vertiefung: AND und OR gleichzeitig
+**Musterlösung:** Summen −3, −1, 3, 5; outputs ungefähr 0.05, 0.27, 0.95,
+0.99; Entscheidungen 0, 0, 1, 1 entsprechen A. B beeinflusst den output, aber
+bei diesen vier samples nicht die Entscheidung.
 
 ### Aufgabe 13
 
-Lade das Projekt **perceptron** erneut. Erhöhe unter **Network architecture** die **Output size** von 1 auf 2. Öffne **edit in table** und beschrifte über **label targets** die beiden Target-Spalten mit AND und OR.
+Vertausche die input-weights: [2, 6, −3]. Sage voraus, was sich ändert. Prüfe
+die samples 2 und 3 in der App und vergleiche Summen, outputs und Entscheidungen.
+Die übrigen Tabellenzeilen sind freiwillig.
 
-Trage für die vier samples die target-Paare [0, 0], [0, 1], [0, 1], [1, 1] ein und bestätige mit **set data**. Stelle anschliessend über **edit or load weights via JSON** die weights `[[[4, 4, -6], [4, 4, -2]]]` ein. Teste alle vier samples.
+**Musterlösung:** Summen −3, 3, −1, 5; outputs ungefähr 0.05, 0.95, 0.27,
+0.99; Entscheidungen 0, 1, 0, 1 entsprechen B. Die Fälle 01 und 10 tauschen
+ihre Ergebnisse.
 
-Was verwenden die beiden Entscheidungen gemeinsam? Was hat jedes output-Neuron für sich?
+### Aufgabe 14
 
-**Musterlösung:** Beide output-Neuronen verwenden dieselben inputs und denselben Bias-Knoten. Jedes besitzt eigene input-weights und ein eigenes weight für seine Verbindung vom Bias-Knoten.
+Vergleiche mit [4, 4, −6]. Warum bestimmt bei den neuen Sets jeweils ein input
+allein die Entscheidung? Ist der andere input deshalb wirkungslos?
+
+**Musterlösung:** Der grössere Beitrag 6 übersteigt den festen Beitrag −3
+allein, der kleinere Beitrag 2 nicht. Beide weights sind ungleich null: Auch
+der kleinere input verändert Summe und output. Bei AND reicht kein Beitrag
+allein.
 
 ---
 
-# Optionale Vertiefung: Vom Perceptron zum XOR-Netz
+# 7. Die Grenze des Perceptrons: XOR
+
+**Ca. 15 Minuten**
 
 XOR bedeutet «entweder A oder B»: Nur wenn genau einer der inputs 1 ist, soll das Ergebnis 1 sein. Die vier targets sind 0, 1, 1, 0.
 
-### Aufgabe 14
+### Aufgabe 15
 
 Lade unter Projects das Projekt **XOR**. Reduziere unter Network architecture die Anzahl **Layers** von 3 auf 2, sodass kein hidden layer mehr vorhanden ist. Versuche, weights für XOR einzustellen.
 
@@ -297,25 +322,271 @@ Notiere zwei Weight-Sets und die jeweils falsch beurteilten samples. Warum könn
 
 **Musterlösung:** Kein einzelnes Perceptron kann alle vier XOR-Fälle gleichzeitig korrekt trennen: Die beiden Klassen liegen im A-B-Koordinatensystem diagonal gegenüber und sind nicht durch eine einzige Gerade trennbar.
 
-### Aufgabe 15
-
-Ergänze wieder einen hidden layer mit zwei Neuronen. Versuche, selbst weights zu finden. Hilfe: Die hidden-Neuronen könnten OR und NAND (NOT AND) ausführen.
-
-Falls nötig, gib dieses Weight-Set ein: `[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]`. Prüfe alle vier samples.
-
-Welche Aufgaben übernehmen die hidden-Neuronen und das output-Neuron?
-
-**Musterlösung:** Die hidden-Neuronen nähern OR und NAND an; das output-Neuron verbindet sie wie AND. Die outputs liegen ungefähr bei 0.1, 0.9, 0.9 und 0.1.
+Beim training verändert die App weights anhand der Abweichung vom target.
+Ein misslungenes Training allein beweist nicht, dass es keine Lösung gibt.
 
 ### Aufgabe 16
 
-Setze die weights mit **random weights** zurück. Wähle learning rate 0.3, momentum 0 und epochs 1000 und klicke **train**. Prüfe mit **test with train data**. Wiederhole den Versuch bei Bedarf.
+Kontrolliere, dass alle vier XOR-samples training samples sind. Stelle learning
+rate 0.3, momentum 0 und epochs 3000 ein. Klicke **random weights**, dann
+**train**. Schliesse den Trainingsgraphen mit **close**, teste mit **test with
+train data** und notiere die vier outputs und Entscheidungen. Schliesse das
+Testfenster, starte mit **random weights** neu und wiederhole Training und Test.
+Begrenze dich auf zwei Durchläufe.
 
-Gelingt das Training jedes Mal? Sind die gelernten weights identisch mit dem vorgegebenen Set?
+Wie unterscheiden sich die Ergebnisse? Löst ein Durchlauf alle vier XOR-Fälle?
+Beweisen zwei misslungene Versuche, dass es kein passendes Weight-Set gibt?
 
-**Musterlösung:** Die Ergebnisse hängen unter anderem von den Zufallsgewichten ab; auch erfolgreiche Durchläufe können unterschiedliche Weight-Sets ergeben.
+**Musterlösung:** Outputs variieren, aber ein Perceptron kann XOR nicht für
+alle vier Fälle gleichzeitig darstellen. Zwei Fehlversuche allein beweisen das
+nicht: Das Training könnte eine vorhandene Lösung verfehlt haben. Die
+Geometrieaufgabe begründet die Architekturgrenze. Bei gerundet 0.50 die
+Entscheidung über die genauere Anzeige am output-Neuron oder die farbige
+Fehleranzeige prüfen.
+
+?? System: Online stehen zwei unabhängig gespeicherte Tabellen und separate
+Antwortfelder zur Verfügung.
+
+Die Unmöglichkeit lässt sich auch ohne Training zeigen. Für
+z = A × wA + B × wB + wBK gilt immer:
+
+**z(00) + z(11) = z(01) + z(10).**
+
+### Aufgabe 17
+
+Bei der Schwelle 0.5 bedeutet Entscheidung 0 eine negative Summe z; Entscheidung
+1 erfordert z grösser oder gleich 0. Welche Vorzeichen müssten die beiden Seiten
+der Gleichung für XOR haben? Warum ist das ein Widerspruch?
+
+**Musterlösung:** Für XOR müssten z(00) und z(11) negativ sein; ihre Summe wäre
+negativ. z(01) und z(10) müssten mindestens 0 sein; ihre Summe wäre mindestens
+0. Beide Summen sind aber immer gleich. Deshalb kann kein Weight-Set des
+einzelnen Perceptrons XOR darstellen.
+
+---
+
+# 8. XOR mit einem Hidden Layer
+
+**Ca. 15 Minuten**
+
+### Aufgabe 18
+
+Schliesse das Testfenster. Stelle **Layers** auf 3 und **Hidden layer size** auf
+2. Die XOR-samples bleiben gleich. Ein hidden layer erzeugt Zwischenwerte, die
+das output-Neuron auswertet.
+
+Versuche, die weights selbst einzustellen: Die beiden hidden-Neuronen könnten
+OR und NAND (NOT AND) ausführen, das output-Neuron könnte deren Ergebnisse wie
+AND verbinden. Du darfst dazu über **edit or load weights via JSON** dieses Set
+einsetzen: `[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]`.
+
+Alternativ kannst du trainieren: Stelle learning rate 0.3, momentum 0 und epochs
+5000 ein, klicke **random weights** und **train**. Schliesse den Trainingsgraphen
+mit **close** und prüfe mit **test with train data**. Falls das Training keine
+Lösung findet, wiederhole es einmal oder verwende das vorgegebene Weight-Set.
+
+Notiere für alle vier samples die Entscheidungen sowie die beiden hidden-Werte
+und den output. Schliesse ein offenes Testfenster mit **close**, um die samples
+in der network visualisation auszuwählen. Löst dein Netz die vier XOR-Fälle?
+Hast du weights selbst eingestellt oder trainiert? Welche Zwischenwerte und
+Verbindungen tragen zu den Entscheidungen bei? Was blieb gegenüber dem
+Perceptron-Versuch gleich und was änderte sich?
+
+**Beispiel – dein Ergebnis darf abweichen:** Ein mögliches erfolgreiches Netz
+liefert Entscheidungen 0, 1, 1, 0. Beim vorgegebenen Set nähern die
+hidden-Neuronen OR und NAND an; das output-Neuron verbindet sie wie AND.
+Andere erfolgreiche Weight-Sets können andere Zwischenwerte verwenden:
+
+| Fall | hidden 1 | hidden 2 | output | Entscheidung |
+|---|---:|---:|---:|---:|
+| 00 | 0.05 | 1.00 | 0.06 | 0 |
+| 01 | 0.95 | 0.95 | 0.92 | 1 |
+| 10 | 0.95 | 0.95 | 0.92 | 1 |
+| 11 | 1.00 | 0.05 | 0.06 | 0 |
+
+Inputs, targets und samples blieben gleich. Hinzu kamen zwei hidden-Neuronen
+und ihre Verbindungen. Ein funktionierendes Set zeigt, dass diese Architektur
+XOR darstellen kann, auch wenn ein Trainingsversuch keine Lösung findet.
 
 **Merke:** Ein einzelnes Perceptron kann XOR nicht abbilden; ein Netz mit einem geeigneten hidden layer hingegen schon.
 
-?? System: Die drei Vertiefungskapitel sind online als optional gekennzeichnet
-und zählen nicht zum Fortschritt des Pflichtteils.
+---
+
+# 9. Abschluss
+
+**Ca. 5 Minuten**
+
+### Aufgabe 19
+
+**a)** Wie wirken positives, negatives und null Gewicht? Welche Rolle spielen
+Bias-Knoten und Sigmoidfunktion?
+
+**Musterlösung:** Ein positives weight erhöht bei steigendem input die Summe,
+ein negatives verringert sie; bei null gibt es keinen Einfluss. Der Bias-Knoten
+verschiebt über sein weight die Summe, die Sigmoidfunktion bildet sie auf einen
+output zwischen 0 und 1 ab.
+
+**b)** Welche Aufgabe übernimmt das training bei grossen Netzen?
+
+**Musterlösung:** Es verändert die weights anhand der Abweichung zwischen
+output und target, um passende Vorhersagen zu erreichen.
+
+**c)** Warum kann ein einzelnes Perceptron XOR nicht darstellen? Was ermöglicht
+ein hidden layer?
+
+**Musterlösung:** Die für XOR benötigten Vorzeichen widersprechen der Beziehung
+z(00) + z(11) = z(01) + z(10). Ein hidden layer erzeugt zusätzliche
+Zwischenwerte, die das output-Neuron gemeinsam auswerten kann.
+
+?? System: Der Abschluss ist online als Lernkontrolle hervorgehoben. Die
+Teilfragen haben eigene Antwortfelder und Musterlösungen.
+
+---
+
+# Optionale Vertiefung: XOR geometrisch verstehen
+
+### Aufgabe 20
+
+Zeichne auf Papier ein Koordinatensystem wie in der Abbildung. Trage 00, 01,
+10 und 11 ein und markiere die beiden XOR-Klassen unterschiedlich. Kann eine
+Gerade die beiden Klassen trennen?
+
+![Leeres Koordinatensystem für A und B, jeweils bei 0 und 1 beschriftet.](img/xor-koordinaten.svg)
+
+**Musterlösung:** Nein. Die Punkte jeder Klasse liegen sich diagonal
+gegenüber; keine einzelne Gerade trennt beide Klassen vollständig.
+
+### Aufgabe 21
+
+Bei einem Perceptron ist die Grenze z = 0 eine Gerade, sofern die beiden
+input-weights nicht beide null sind. Sind beide null, entscheidet das Netz für
+alle inputs gleich. Warum kann kein einzelnes Perceptron XOR lösen?
+
+**Musterlösung:** Die Entscheidungsschwelle 0.5 entspricht z = 0. Ein einzelnes
+Perceptron kann damit nur linear trennen oder immer gleich entscheiden. XOR ist
+nicht linear trennbar.
+
+Ein hidden layer stellt dieselben inputs anders dar: Jedes sample erhält zwei
+hidden-Werte. Diese bilden einen Punkt in einem neuen Koordinatensystem.
+**PCA** (Principal Component Analysis) zeigt die Werte in neuen Richtungen:
+PC1 beschreibt die Richtung mit der grössten Streuung, PC2 eine weitere dazu
+senkrechte Richtung. Bei mehr als zwei hidden-Werten zeigt PCA 2D nur einen
+Ausschnitt; hier hat der hidden layer genau zwei Werte.
+
+### Aufgabe 22
+
+Lade das Projekt **XOR** neu. Es hat zwei inputs, zwei hidden-Neuronen und einen
+output. Setze unter **Weights** mit **edit or load weights via JSON** und
+**set weights** das Set `[[[6, 6, -3], [-6, -6, 9]], [[6, 6, -9]]]` ein.
+
+Öffne unter **Testing** die Ansicht **inspect hidden activations** und wähle
+**hidden 1** und **PCA 2D**. Die Nummern entsprechen den samples in der
+Data-Tabelle; die Füllfarbe kennzeichnet hier das target, nicht die Vorhersage.
+Fahre für weitere Informationen über einen Punkt. Vergleiche die Ansicht mit
+deiner Zeichnung der inputs.
+
+Welche samples liegen aufeinander? Kannst du die beiden XOR-Klassen in dieser
+Ansicht mit einer Geraden trennen? Was hat sich gegenüber dem Input-Raum
+verändert und welche Aufgabe übernimmt nun das output-Neuron?
+
+**Musterlösung:** Bei diesem Weight-Set liegen die samples 2 (01) und 3 (10)
+aufeinander: Sie haben dieselben beiden hidden-Werte. Ihre Klasse 1 lässt sich
+durch eine Gerade von den samples 1 (00) und 4 (11) mit Klasse 0 trennen. Der
+hidden layer hat die inputs nichtlinear in eine neue Darstellung überführt;
+das output-Neuron kann dort mit einer linearen Grenze entscheiden. Die
+PCA-Achsen sind Kombinationen der hidden-Werte, nicht die einzelnen Neuronen.
+Andere Weight-Sets können eine andere Anordnung erzeugen.
+
+**Hinweis:** Überlappende Punkte und ihre Nummern können sich verdecken.
+Vergleiche gegebenenfalls die hidden-Werte der samples einzeln in der network
+visualisation. Die PCA-Ansicht wird für die Darstellung skaliert; achte auf die
+Trennbarkeit, nicht auf den optischen Abstand.
+
+?? System: Alle Vertiefungskapitel sind online als optional gekennzeichnet
+und zählen nicht zum Fortschritt des Pflichtteils. Das Koordinatensystem ist
+eine Vorlage für die Zeichnung auf Papier.
+
+---
+
+# Optionale Vertiefung: Fünf logische Funktionen in einem Netz
+
+Digitale Computer verknüpfen Bits mit einfachen logischen Funktionen. Aus
+Kombinationen von AND, OR und NOT lassen sich beliebige boolesche Funktionen
+für endlich viele Eingaben zusammensetzen; Computer benötigen darüber hinaus
+unter anderem Speicher und Steuerung. Unser Netz untersucht fünf einzelne
+Funktionen, es ist kein vollständiger Computer.
+
+Wir trainieren ein gemeinsames Netz mit zwei inputs, vier hidden-Neuronen und
+fünf outputs. Jeder output soll eine eigene Funktion ausgeben: NOT A, NOT B,
+AND, OR oder XOR.
+
+| A | B | NOT A | NOT B | AND | OR | XOR |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 1 | 1 | 0 |
+
+### Aufgabe 23
+
+Lade das Projekt **XOR** neu. Stelle unter **Network architecture** die
+**Hidden layer size** auf 4 und die **Output size** auf 5. Die **Layers**
+bleiben auf 3. Die vier samples mit A und B bleiben erhalten.
+
+Klicke **edit in table** und beschrifte über **label targets** die fünf
+Target-Spalten in dieser Reihenfolge: NOT A, NOT B, AND, OR, XOR. Trage für
+jedes sample alle fünf targets aus der Tabelle ein, auch die erste Spalte.
+Kontrolliere, dass alle vier samples training samples sind, und bestätige mit
+**set data**.
+
+### Aufgabe 24
+
+Stelle learning rate 0.3, momentum 0 und epochs 5000 ein. Klicke **random
+weights** und **train**. Schliesse den Trainingsgraphen mit **close**. Wähle
+nacheinander alle vier samples und lies die fünf outputs in der network
+visualisation ab. Interpretiere jeden output einzeln: unter 0.5 = 0, ab 0.5 = 1.
+Falls nicht alle Entscheidungen passen, trainiere weitere 5000 Epochen oder
+starte einmal mit neuen Zufallsgewichten.
+
+Welche Entscheidungen liefert dein Netz für die fünf Funktionen? Vergleiche
+jede Spalte mit den targets.
+
+**Musterlösung:** Ein erfolgreiches Training liefert für 00 die Entscheidungen
+1, 1, 0, 0, 0; für 01: 1, 0, 0, 1, 1; für 10: 0, 1, 0, 1, 1; für 11: 0, 0,
+1, 1, 0. Outputs und weights variieren; ein Trainingserfolg ist nicht
+garantiert.
+
+### Aufgabe 25
+
+Betrachte unter **Weights** die zweite innere Liste: Sie enthält für jedes
+output-Neuron eine eigene Zeile mit vier weights von hidden 1 bis hidden 4 und
+zuletzt dem weight vom Bias-Knoten. Die erste Zeile gehört zu NOT A, die fünfte
+zu XOR. Die Zahlen sind gerundet; du kannst auch in der Visualisierung über die
+Verbindungen fahren.
+
+Notiere die fünf weights für NOT A und XOR. Wähle dann sample 00 und lies die
+vier hidden-Werte und den XOR-output in der network visualisation ab.
+
+**a)** Vergleiche die Vorzeichen der Verbindungen zu NOT A und XOR. Was bedeutet
+ein positives beziehungsweise negatives weight bei gleichem hidden-Wert?
+
+**Musterlösung:** Werte und Vorzeichen hängen vom Training ab. Ein positiver
+Beitrag erhöht die gewichtete Summe des betreffenden outputs, ein negativer
+senkt sie. Die anderen hidden-Werte und das weight vom Bias-Knoten wirken
+ebenfalls mit.
+
+**b)** Berechne für sample 00 näherungsweise die gewichtete Summe des
+XOR-outputs aus den vier hidden-Werten und den notierten XOR-weights; addiere
+das weight vom Bias-Knoten. Lies den output im **Sigmoid-Schaubild** ab und
+vergleiche mit der App. Liegt z ausserhalb des Bereichs −6 bis 6, verwende den
+nächstgelegenen Randwert als Näherung.
+
+**Musterlösung:** Für dein Netz gilt
+z = h1 × w1 + h2 × w2 + h3 × w3 + h4 × w4 + 1 × wBK. Die Sigmoidfunktion bildet
+z auf den XOR-output ab. Für z kleiner als −6 liegt der output noch näher bei 0,
+für z grösser als 6 noch näher bei 1. Wegen gerundeter weights und hidden-Werte
+sind kleine Abweichungen zur App möglich.
+
+?? System: Online werden die Entscheidungen und die weights in Tabellen
+festgehalten. Das Sigmoid-Schaubild ist auch hier als Overlay erreichbar.
+Die Ergebnisse hängen vom Training ab und werden nicht auf feste Zahlen geprüft.
