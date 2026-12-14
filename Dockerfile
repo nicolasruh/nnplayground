@@ -8,7 +8,7 @@ RUN npm ci
 COPY . ./
 RUN npm run build
 
-FROM nginx:1.19-alpine
+FROM nginx:1.29-alpine
 
 # Hackary to listen on the port that cloud run expects
 COPY nginx.conf.template /etc/nginx/conf.d/default.conf.template
