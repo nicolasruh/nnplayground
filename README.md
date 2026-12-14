@@ -23,6 +23,36 @@ The production bundle uses an external source map. The largest remaining
 contribution is the bundled example data, especially QuickDraw; loading
 projects on demand could reduce the initial download in a future change.
 
+### Sharing a project link
+
+**Share this project via link** creates a self-contained link and attempts to
+copy it automatically. Recipients need access to the same website; a localhost
+address only works on their own computer. Anyone with the link can see its
+contents. The link opens the saved project state, not subsequent edits.
+
+Links are limited to 8,000 characters to improve compatibility, although
+individual apps and platforms may impose lower limits. The share button is
+available only when the complete project, including all samples, fits. For
+larger projects, share the project as a JSON file instead.
+
+### Sharing and combining data
+
+Under **Data**, use **save data via JSON** to select samples and save or copy
+them without project settings or weights. Share the file through an existing
+classroom channel. **Edit or load data via JSON** accepts one or several files
+as a replacement preview. **Combine data** instead starts with the current
+data and previews additions from data or project JSON files; nothing changes
+until **set data**.
+
+Imports check dimensions, target labels and numeric values in the 0–1 range.
+Exact duplicates are skipped by default and can be included in **combine data**
+when the train/test assignment matches. Conflicting targets are reported and can be
+included explicitly only when train/test assignments agree; input overlap
+across train and test is reported and imported overlaps are skipped. Existing
+data is never silently removed. Missing labels are reported; matching sizes
+and labels do not establish that the data has the same meaning. The current
+architecture and weights remain unchanged when combined data is applied.
+
 ### Share a Prototype Online (GitHub Pages)
 
 This repository includes a workflow at ``.github/workflows/deploy-gh-pages.yml`` that deploys the app to GitHub Pages on every push to ``main``.

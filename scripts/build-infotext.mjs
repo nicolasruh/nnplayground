@@ -2,11 +2,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const indexPath = new URL('../index.html', import.meta.url);
 const sources = [
-  { language: 'en', label: 'English', path: new URL('../infotext_en.html', import.meta.url) },
-  { language: 'de', label: 'Deutsch', path: new URL('../infotext_de.html', import.meta.url) },
+  { language: 'en', label: 'English', path: new URL('../infotext_en.html', import.meta.url), tooltipPath: new URL('../tooltiptext_en.html', import.meta.url) },
+  { language: 'de', label: 'Deutsch', path: new URL('../infotext_de.html', import.meta.url), tooltipPath: new URL('../tooltiptext_de.html', import.meta.url) },
 ];
 const startMarker = '<!-- INFO CONTENT START -->';
 const endMarker = '<!-- INFO CONTENT END -->';
+const tooltipStartMarker = '<!-- TOOLTIP CONTENT START -->';
+const tooltipEndMarker = '<!-- TOOLTIP CONTENT END -->';
 
 const escapeAttribute = (value) => value
   .replace(/&/g, '&amp;')
@@ -83,6 +85,7 @@ ${section.content}${subsectionMarkup}
 const fragments = await Promise.all(sources.map(async (source) => ({
   ...source,
   sections: parseSections(await readFile(source.path, 'utf8')),
+  tooltips: await readFile(source.tooltipPath, 'utf8'),
 })));
 
 const expectedIds = fragments[0].sections.flatMap((section) => [section.id, ...section.subsections.map((subsection) => subsection.id)]);
@@ -92,6 +95,29 @@ for (const fragment of fragments.slice(1)) {
     throw new Error(`${fragment.path.pathname} does not match the English heading structure.`);
   }
 }
+
+const tooltipIds = (fragment) => {
+  const ids = [...fragment.tooltips.matchAll(/<div class="tooltip" id="([^"]+)">/g)].map((match) => match[1]);
+  if (!ids.length || new Set(ids).size !== ids.length) {
+    throw new Error(`${fragment.tooltipPath.pathname} must contain uniquely identified tooltips.`);
+  }
+  return ids.sort();
+};
+const expectedTooltipIds = tooltipIds(fragments[0]);
+for (const fragment of fragments.slice(1)) {
+  if (tooltipIds(fragment).join('|') !== expectedTooltipIds.join('|')) {
+    throw new Error(`${fragment.tooltipPath.pathname} does not match the English tooltip IDs.`);
+  }
+}
+
+const generatedTooltips = `${tooltipStartMarker}
+  <section id="id_tooltips" hidden>
+${fragments.map((fragment) => fragment.tooltips.trim().replace(
+    /(<div class="tooltip" id=")([^"]+)(")/g,
+    (_, prefix, id, suffix) => `${prefix}${id}-${fragment.language}${suffix}`,
+  )).join('\n')}
+  </section>
+${tooltipEndMarker}`;
 
 const languageButtons = fragments.map((fragment, index) => `
       <button type="button" class="info-language-button${index === 0 ? ' is-active' : ''}" data-info-language="${fragment.language}" aria-pressed="${index === 0}">${fragment.label}</button>`).join('');
@@ -177,6 +203,7 @@ ${languageContent}
           button.classList.toggle('is-active', active);
           button.setAttribute('aria-pressed', String(active));
         });
+        document.dispatchEvent(new Event('info-language-change'));
       };
 
       accordion.querySelectorAll('.info-section-toggle, .info-subsection-toggle').forEach((button) => {
@@ -213,10 +240,13 @@ ${languageContent}
 ${endMarker}`;
 
 const indexHtml = await readFile(indexPath, 'utf8');
-const startIndex = indexHtml.indexOf(startMarker);
-const endIndex = indexHtml.indexOf(endMarker);
-if (startIndex === -1 || endIndex === -1 || endIndex < startIndex) {
-  throw new Error('Could not find infotext markers in index.html.');
-}
-
-await writeFile(indexPath, `${indexHtml.slice(0, startIndex)}${generatedMarkup}${indexHtml.slice(endIndex + endMarker.length)}`);
+const replaceMarkedContent = (html, start, end, content) => {
+  const startIndex = html.indexOf(start);
+  const endIndex = html.indexOf(end);
+  if (startIndex === -1 || endIndex === -1 || endIndex < startIndex) {
+    throw new Error(`Could not find ${start} markers in index.html.`);
+  }
+  return `${html.slice(0, startIndex)}${content}${html.slice(endIndex + end.length)}`;
+};
+const withInfotext = replaceMarkedContent(indexHtml, startMarker, endMarker, generatedMarkup);
+await writeFile(indexPath, replaceMarkedContent(withInfotext, tooltipStartMarker, tooltipEndMarker, generatedTooltips));

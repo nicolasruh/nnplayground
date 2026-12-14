@@ -4,6 +4,8 @@ import { DataLayout } from './dataLayout';
 export interface MainTableRenderOptions {
   layout: DataLayout;
   samples: TrainSample[];
+  inputSize: number;
+  outputSize: number;
   selectedSampleIndex: number;
   getTargetLabel: (idx: number, short: boolean) => string;
   inputWindowStart: number;
@@ -16,8 +18,8 @@ export const renderMainTableLabels = (options: MainTableRenderOptions): string =
   const inputLabel = (idx: number) => `i${idx + 1}`;
   const targetLabel = (idx: number) => getTargetLabel(idx, true);
   const trainLabel = 'train?';
-  const inputCount = samples.length > 0 ? samples[0].input.length : 1;
-  const targetCount = samples.length > 0 ? samples[0].output.length : 1;
+  const inputCount = samples.length > 0 ? samples[0].input.length : options.inputSize;
+  const targetCount = samples.length > 0 ? samples[0].output.length : options.outputSize;
   const useInputWindow = inputCount > 16;
   const compactTargets = targetCount > 3;
   const visibleInputCount = useInputWindow ? 15 : inputCount;
@@ -59,9 +61,9 @@ export const renderMainTableLabels = (options: MainTableRenderOptions): string =
 
 export const renderMainTableData = (options: MainTableRenderOptions): string => {
   const { samples, selectedSampleIndex, inputWindowStart, rowOffset = 0, editMode = false } = options;
-  const inputCount = samples.length > 0 ? samples[0].input.length : 1;
+  const inputCount = samples.length > 0 ? samples[0].input.length : options.inputSize;
   const useInputWindow = inputCount > 16;
-  const targetCount = samples.length > 0 ? samples[0].output.length : 1;
+  const targetCount = samples.length > 0 ? samples[0].output.length : options.outputSize;
   const compactTargets = targetCount > 3;
   const visibleInputCount = useInputWindow ? 15 : inputCount;
   const maxWindowStart = Math.max(0, inputCount - visibleInputCount);

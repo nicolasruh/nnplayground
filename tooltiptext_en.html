@@ -1,0 +1,111 @@
+<div class="tooltip" id="tt-project-json-help">
+  <p>JSON is plain text with fixed rules: field names are in double quotes, curly braces <code>{ }</code> group fields, and square brackets <code>[ ]</code> form lists. Commas and colons must stay in place.</p>
+  <p>Project structure (the placeholders are not valid JSON):</p>
+  <pre class="json-format-example">{
+  "projectType": name,
+  "architecture": {
+    "inputSize": count, "hiddenSizes": [counts],
+    "outputSize": count
+  },
+  "learning": { "rate": number, "momentum": number, "epochs": count },
+  "data": { ... }, "weights": [ ... ]
+}</pre>
+  <p><code>data</code> and <code>weights</code> have their own structures; see the help for data and weights. Architecture, data and weights must match.</p>
+</div>
+<div class="tooltip" id="tt-weights-json-help">
+  <p>JSON is plain text: square brackets <code>[ ]</code> form lists and commas separate their elements. Each layer transition has a list containing one list per destination neuron, with its incoming weights followed by its bias weight.</p>
+  <p>Example with four inputs, two hidden neurons and one output (placeholders instead of numbers):</p>
+  <pre class="json-format-example">[
+  [
+    [i1→h1, i2→h1, i3→h1, i4→h1, bias→h1],
+    [i1→h2, i2→h2, i3→h2, i4→h2, bias→h2]
+  ],
+  [
+    [h1→o1, h2→o1, bias→o1]
+  ]
+]</pre>
+  <p>The placeholders are only for illustration and are not valid JSON: use numbers instead. The number and order of weights must match the architecture.</p>
+</div>
+<div class="tooltip" id="tt-data-json-help">
+  <p>JSON is plain text with fixed brackets and commas. Field names such as <code>"samples"</code> and <code>"targetLabels"</code> use double quotes; square brackets form lists.</p>
+  <p>Example with two inputs and one target:</p>
+  <pre class="json-format-example">{
+  "samples": [
+    [[0, 1], [1], [true]],
+    [[1, 0], [0], [false]]
+  ],
+  "targetLabels": ["yes"]
+}</pre>
+  <p>Each sample contains input values, target values, and <code>[true]</code> for training or <code>[false]</code> for testing. The number of values must match the architecture; optional target labels must match the number of targets.</p>
+</div>
+<div class="tooltip" id="tt_project-selector-help">
+  <p>Choose one of the preconfigured example projects:</p>
+  <ul>
+    <li>basic: simple network with 3 inputs, 1 hidden layer with 3 neurons and 2 outputs</li>
+    <li>perceptron: basically just one (output) neuron with two inputs</li>
+    <li>XOR: simple 2x2x1 network that can learn the XOR task</li>
+    <li>2x2: simple 4x3x1 network, includes all 16 possible (discrete) input samples</li>
+    <li>3x3: simple 9x4x1 network, includes 4 of the 2^9 possible (discrete) input samples</li>
+    <li>4x4: simple 16x4x1 network, includes 4 of the 2^16 possible (discrete) input samples</li>
+    <li>5x5: simple 25x25x25 network, includes 4 of the 2^25 possible (discrete) input samples</li>
+    <li>smileys: 1600x11x1 network for deciding whether a smiley drawn on a 40x40 pixel grayscale canvas is happy or not. 11 examples are included, 5 of which are earmarked for testing only</li>
+    <li>MNIST-mini: 256x12x10 network for the task of recognizing handwritten digits from the MNIST dataset (16x16 pixels each). 1000 examples included, 20% of which are earmarked for testing only</li>
+    <li>quickdraw 5cat: 784-input project based on Google Quick, Draw! data (28x28 pixels) with 5 categories</li>
+  </ul>
+  All examples can be explored and modified. You can also save your own projects to a plain-text JSON format and load them later by pasting the JSON.
+</div>
+<div class="tooltip" id="tt_architecture-help">
+  <p>The network architecture can be configured here, for example:</p>
+  <ul>
+    <li>change input size and output size</li>
+    <li>determine the number of hidden layers</li>
+    <li>change neuron count of each hidden layer</li>
+  </ul>
+  <p>Large architectures with many neurons and layers can be slow to train and test. In this app some parameters, such as input size, output size and the number of hidden layers, are capped because larger values would break the visualisation.</p>
+</div>
+<div class="tooltip" id="tt_weights-help">
+  <p>The numerical values of all weights in the network can be inspected here. Values are automatically updated when they change, for example during training.</p>
+  <p>In the JSON structure, each layer is represented as one array with nested arrays for each downstream neuron.</p>
+  <p>Using the controls below, you can:</p>
+  <ul>
+    <li>randomize weights: set all weights to random values</li>
+    <li>edit or load weights via JSON: modify, paste or load weights from a file</li>
+    <li>save weights via JSON: export the current weights to a JSON file.</li>
+  </ul>
+  <p>When working with JSON, it is important to keep architecture, data and weights consistent to avoid shape errors.</p>
+</div>
+<div class="tooltip" id="tt_data-help">
+  <p>Manage the samples that feed the network. You can:</p>
+  <ul>
+    <li>edit samples directly in the table view or visual editor<br>
+      <span>(e.g. set input values, target values, target labels, and earmark samples for either training or testing)</span></li>
+    <li>edit or load data via JSON<br>
+      <span>In JSON form, each sample is stored as one entry with input values, target values and a train/test flag. You can edit the structure directly or use the table and visual editor for convenience.</span></li>
+    <li>save data via JSON: choose samples and save or copy them for sharing</li>
+    <li>combine data: preview and check multiple files together with the current data before applying them</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_training-help">
+  <p>Train the model with the configured data and settings.</p>
+  <ul>
+    <li>train the current sample or one full epoch</li>
+    <li>run long training with live progress</li>
+    <li>stop, continue or reset training at any time</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_testing-help">
+  <p>Evaluate how well the model predicts outputs.</p>
+  <ul>
+    <li>test on train data or test-only data</li>
+    <li>sort by index, error or predicted confidence</li>
+    <li>inspect hidden activations for deeper analysis</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_visualisation-help">
+  <p>This canvas visualizes the current neural network state.</p>
+  <ul>
+    <li>node values and connection weights update live</li>
+    <li>the selected sample input is shown directly in the input controls</li>
+    <li>training changes can be observed step by step</li>
+  </ul>
+</div>

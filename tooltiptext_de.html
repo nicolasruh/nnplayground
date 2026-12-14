@@ -1,0 +1,111 @@
+<div class="tooltip" id="tt-project-json-help">
+  <p>JSON ist einfacher Text mit festen Regeln: Feldnamen stehen in doppelten Anführungszeichen, geschweifte Klammern <code>{ }</code> fassen Felder zusammen, eckige Klammern <code>[ ]</code> bilden Listen. Kommas und Doppelpunkte müssen erhalten bleiben.</p>
+  <p>Aufbau eines Projekts (die Platzhalter sind kein gültiges JSON):</p>
+  <pre class="json-format-example">{
+  "projectType": Name,
+  "architecture": {
+    "inputSize": Anzahl, "hiddenSizes": [Anzahlen],
+    "outputSize": Anzahl
+  },
+  "learning": { "rate": Zahl, "momentum": Zahl, "epochs": Anzahl },
+  "data": { ... }, "weights": [ ... ]
+}</pre>
+  <p><code>data</code> und <code>weights</code> haben eigene Strukturen; siehe die Hilfen bei Daten und Gewichten. Architektur, Daten und Gewichte müssen zusammenpassen.</p>
+</div>
+<div class="tooltip" id="tt-weights-json-help">
+  <p>JSON ist einfacher Text: Eckige Klammern <code>[ ]</code> bilden Listen, Kommas trennen deren Elemente. Pro Schichtübergang gibt es eine Liste; darin steht pro Zielneuron eine Liste seiner eingehenden Gewichte, zuletzt das Bias-Gewicht.</p>
+  <p>Beispiel mit vier Inputs, zwei Hidden-Neuronen und einem Output (Platzhalter statt Zahlen):</p>
+  <pre class="json-format-example">[
+  [
+    [i1→h1, i2→h1, i3→h1, i4→h1, bias→h1],
+    [i1→h2, i2→h2, i3→h2, i4→h2, bias→h2]
+  ],
+  [
+    [h1→o1, h2→o1, bias→o1]
+  ]
+]</pre>
+  <p>Die Platzhalter dienen nur zur Erklärung und sind kein gültiges JSON: Im Text müssen Zahlen stehen. Anzahl und Reihenfolge der Gewichte müssen zur Architektur passen.</p>
+</div>
+<div class="tooltip" id="tt-data-json-help">
+  <p>JSON ist einfacher Text mit festen Klammern und Kommas. Feldnamen wie <code>"samples"</code> und <code>"targetLabels"</code> stehen in doppelten Anführungszeichen; eckige Klammern bilden Listen.</p>
+  <p>Beispiel mit zwei Inputs und einem Target:</p>
+  <pre class="json-format-example">{
+  "samples": [
+    [[0, 1], [1], [true]],
+    [[1, 0], [0], [false]]
+  ],
+  "targetLabels": ["ja"]
+}</pre>
+  <p>Jedes Sample enthält Inputwerte, Targetwerte und <code>[true]</code> für Training bzw. <code>[false]</code> für Test. Die Anzahl der Werte muss zur Architektur passen; optionale Target-Labels müssen zur Anzahl Targets passen.</p>
+</div>
+<div class="tooltip" id="tt_project-selector-help">
+  <p>Wähle eines der vorkonfigurierten Beispielprojekte:</p>
+  <ul>
+    <li>basic: einfaches Netz mit 3 Inputs, einer Hidden-Schicht mit 3 Neuronen und 2 Outputs</li>
+    <li>perceptron: im Wesentlichen ein einzelnes Output-Neuron mit zwei Inputs</li>
+    <li>XOR: einfaches 2x2x1-Netz, das die XOR-Aufgabe lernen kann</li>
+    <li>2x2: einfaches 4x3x1-Netz mit allen 16 möglichen (diskreten) Input-Samples</li>
+    <li>3x3: einfaches 9x4x1-Netz mit 4 der 2^9 möglichen (diskreten) Input-Samples</li>
+    <li>4x4: einfaches 16x4x1-Netz mit 4 der 2^16 möglichen (diskreten) Input-Samples</li>
+    <li>5x5: einfaches 25x25x25-Netz mit 4 der 2^25 möglichen (diskreten) Input-Samples</li>
+    <li>smileys: 1600x11x1-Netz, das entscheidet, ob ein auf einer 40x40-Pixel-Graustufenfläche gezeichneter Smiley glücklich ist. 11 Beispiele sind enthalten, 5 davon nur zum Testen</li>
+    <li>MNIST-mini: 256x12x10-Netz zur Erkennung handgeschriebener Ziffern aus dem MNIST-Datensatz (je 16x16 Pixel). 1000 Beispiele sind enthalten, 20 % davon nur zum Testen</li>
+    <li>quickdraw 5cat: Projekt mit 784 Inputs und 5 Kategorien, basierend auf Daten von Google Quick, Draw! (28x28 Pixel)</li>
+  </ul>
+  Alle Beispiele können untersucht und verändert werden. Eigene Projekte lassen sich auch als JSON-Text speichern und später durch Einfügen des JSON wieder laden.
+</div>
+<div class="tooltip" id="tt_architecture-help">
+  <p>Hier lässt sich die Netzwerkarchitektur konfigurieren, zum Beispiel:</p>
+  <ul>
+    <li>Anzahl Inputs und Outputs ändern</li>
+    <li>Anzahl Hidden-Schichten festlegen</li>
+    <li>Anzahl Neuronen jeder Hidden-Schicht ändern</li>
+  </ul>
+  <p>Grosse Architekturen mit vielen Neuronen und Schichten können langsam zu trainieren und zu testen sein. Einige Parameter, etwa die Anzahl Inputs, Outputs und Hidden-Schichten, sind begrenzt, weil grössere Werte die Visualisierung überfordern würden.</p>
+</div>
+<div class="tooltip" id="tt_weights-help">
+  <p>Hier lassen sich die Zahlenwerte aller Gewichte im Netz ansehen. Sie werden bei Änderungen automatisch aktualisiert, zum Beispiel während des Trainings.</p>
+  <p>In der JSON-Struktur wird jeder Schichtübergang als Liste mit einer weiteren Liste pro Zielneuron dargestellt.</p>
+  <p>Mit den Bedienelementen unten kannst du:</p>
+  <ul>
+    <li>random weights: alle Gewichte auf Zufallswerte setzen</li>
+    <li>edit or load weights via JSON: Gewichte ändern, einfügen oder aus einer Datei laden</li>
+    <li>save weights via JSON: die aktuellen Gewichte als JSON-Datei exportieren</li>
+  </ul>
+  <p>Bei JSON müssen Architektur, Daten und Gewichte zusammenpassen, damit keine Fehler durch unterschiedliche Dimensionen entstehen.</p>
+</div>
+<div class="tooltip" id="tt_data-help">
+  <p>Hier verwaltest du die Samples für das Netz. Du kannst:</p>
+  <ul>
+    <li>Samples direkt in der Tabelle oder im visuellen Editor bearbeiten<br>
+      <span>(z. B. Inputwerte, Targetwerte und Target-Labels festlegen und Samples dem Training oder Test zuordnen)</span></li>
+    <li>edit or load data via JSON: Daten bearbeiten oder laden<br>
+      <span>Im JSON ist jedes Sample ein Eintrag mit Inputwerten, Targetwerten und einer Train/Test-Zuordnung. Du kannst die Struktur direkt bearbeiten oder die Tabelle und den visuellen Editor nutzen.</span></li>
+    <li>save data via JSON: Samples auswählen und zum Teilen speichern oder kopieren</li>
+    <li>combine data: mehrere Dateien zusammen mit den aktuellen Daten prüfen, bevor du sie übernimmst</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_training-help">
+  <p>Trainiere das Modell mit den eingestellten Daten und Parametern.</p>
+  <ul>
+    <li>das aktuelle Sample oder eine ganze Epoche trainieren</li>
+    <li>längeres Training mit laufender Fortschrittsanzeige durchführen</li>
+    <li>das Training jederzeit stoppen, fortsetzen oder zurücksetzen</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_testing-help">
+  <p>Prüfe, wie gut das Modell Outputs vorhersagt.</p>
+  <ul>
+    <li>mit Trainingsdaten oder reinen Testdaten testen</li>
+    <li>nach Index, Fehler oder Vorhersagesicherheit sortieren</li>
+    <li>Aktivierungen der Hidden-Schichten genauer untersuchen</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_visualisation-help">
+  <p>Diese Darstellung zeigt den aktuellen Zustand des neuronalen Netzes.</p>
+  <ul>
+    <li>Neuronwerte und Verbindungsgewichte werden laufend aktualisiert</li>
+    <li>der Input des gewählten Samples wird direkt in den Input-Bedienelementen angezeigt</li>
+    <li>Veränderungen beim Training lassen sich Schritt für Schritt beobachten</li>
+  </ul>
+</div>

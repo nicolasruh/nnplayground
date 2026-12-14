@@ -806,7 +806,7 @@ export default {
         },
         {
           type: 'hinweis',
-          text: 'Noch ein praktischer Hinweis: Den aktuellen Zustand eines Projekts kannst du (ganz oben) speichern. Klicke dafür auf **save project via JSON** und kopiere alles in eine Textdatei. Später kannst du diesen Zustand wiederherstellen, indem du **load or edit project via JSON** wählst und die gespeicherten Daten in das Textfenster kopierst.',
+          text: 'Noch ein praktischer Hinweis: Den aktuellen Zustand eines Projekts kannst du (ganz oben) speichern. Klicke dafür auf **save project via JSON** und dann auf **save project to file**. Später kannst du den Zustand über **edit or load project via JSON** und **load project from file** wiederherstellen.',
         },
         {
           type: 'task',

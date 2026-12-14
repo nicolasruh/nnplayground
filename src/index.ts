@@ -3,11 +3,13 @@ import { NeuralCore } from './neuralNetwork/NeuralCore';
 import { TrainSample } from './neuralNetwork/HelperObjects';
 import { createDataLayout, type DataLayout } from './ui/dataLayout';
 import { applyRandomTrainSelection, ensureSamplesNotEmpty, normalizePercent } from './neuralNetwork/sampleSelection';
+import { mergeDataSets, type DataSet, type NamedDataSet, type SerializedSample } from './neuralNetwork/dataMerge';
 import { renderMainTableLabels, renderMainTableData } from './ui/mainTableRenderer';
 import { buildDendrogram, chooseRandomSubsetIndices, projectPca } from './ui/inspectComputation';
 import { renderInspectNearestCanvas, renderInspectPca2DCanvas } from './ui/inspectCanvasRendering';
 import { buildInspectLayerButtonsHtml, createResetInspectSubsetState, getInspectOverlayOpenState, isValidInspectLayerIdx, setActiveInspectModeButton, type InspectMode } from './features/inspect/inspectOverlayController';
 import { buildTestingOverlayTexts, getNextTestingMode } from './features/testing/testingOverlayController';
+import { createProjectLink, MAX_PROJECT_LINK_LENGTH, parseProjectLink } from './features/projectShare';
 import { getTestingActiveSortSelector, getTestingCorrectColor, getTestingSingleCostColor, isOneHotTarget, sortTestingRows, type TestingSortDirection, type TestingSortField } from './ui/testingComputations';
 import { buildTestingCorrectCellHtml as renderTestingCorrectCellHtml, buildTestingCostCellHtml as renderTestingCostCellHtml, buildTestingModelCellHtml as renderTestingModelCellHtml, buildTestingOutputCellHtml as renderTestingOutputCellHtml, buildTestingTargetCellHtml as renderTestingTargetCellHtml } from './ui/testingRendering';
 import basicProject from '../Projekts/basic.json';
@@ -23,12 +25,7 @@ import quickdrawFiveCatProject from '../Projekts/quickdraw_5cat.json';
 
 declare const Plotly: any;
 
-type SerializedSample = [number[], number[], [boolean]];
-
-type ProjectData = {
-  samples: SerializedSample[];
-  targetLabels?: string[];
-};
+type ProjectData = DataSet;
 
 type ProjectArchitecture = {
   inputSize: number;
@@ -238,6 +235,15 @@ let interfaceHelpTooltip: HTMLDivElement;
 (window as any).cancelTrainingDataEditor = () => {
   cancelTrainingDataEditor();
 }
+
+(window as any).openSaveDataOverlay = () => { openSaveDataOverlay(); }
+(window as any).closeSaveDataOverlay = () => { closeSaveDataOverlay(); }
+(window as any).selectDataForExport = (selected: boolean) => { selectDataForExport(selected); }
+(window as any).saveDataToFile = () => { saveDataToFile(); }
+(window as any).copyDataToClipboard = () => { copyDataToClipboard(); }
+(window as any).openCombineDataOverlay = () => { openCombineDataOverlay(); }
+(window as any).closeCombineDataOverlay = () => { closeCombineDataOverlay(); }
+(window as any).applyCombinedData = () => { applyCombinedData(); }
 
 (window as any).setTrainingData = () => {
   applyTrainingDataFromEditor();
@@ -527,6 +533,8 @@ let interfaceHelpTooltip: HTMLDivElement;
   copyWeightsToClipboard();
 }
 
+(window as any).saveWeightsToFile = () => { saveWeightsToFile(); }
+
 (window as any).setWeights = () => {
   applyWeightsFromEditor();
 }
@@ -547,12 +555,12 @@ let interfaceHelpTooltip: HTMLDivElement;
   saveProjectToFile();
 }
 
+(window as any).openShareProjectOverlay = () => { void openShareProjectOverlay(); }
+(window as any).copyProjectLink = () => { void copyProjectLink(); }
+(window as any).closeShareProjectOverlay = () => { closeShareProjectOverlay(); }
+
 (window as any).openLoadProjectOverlay = () => {
   openLoadProjectOverlay();
-}
-
-(window as any).loadProjectFromFile = () => {
-  loadProjectFromFile();
 }
 
 (window as any).cancelLoadProjectOverlay = () => {
@@ -727,8 +735,16 @@ let testingSortDirection: TestingSortDirection = 'asc';
 let projectSelect: HTMLSelectElement;
 let saveProjectBtn: HTMLButtonElement;
 let loadProjectBtn: HTMLButtonElement;
+let shareProjectBtn: HTMLButtonElement;
+let projectShareOverlay: HTMLElement;
+let projectShareOutput: HTMLInputElement;
+let projectShareStatus: HTMLElement;
+let copyProjectLinkBtn: HTMLButtonElement;
+let preserveEmptyProjectData = false;
+let sharedProjectMissingSamples = false;
 let projectSaveOverlay: HTMLElement;
 let projectSaveOutput: HTMLTextAreaElement;
+let projectSaveError: HTMLElement;
 let projectEditorOverlay: HTMLElement;
 let projectEditorInput: HTMLTextAreaElement;
 let projectEditorError: HTMLElement;
@@ -748,7 +764,30 @@ let mainDataDeleteAllOverlay: HTMLElement;
 let trainingSetInput: HTMLTextAreaElement;
 let trainingDataEditorOverlay: HTMLElement;
 let trainingDataEditorError: HTMLElement;
+let trainingDataImportInfo: HTMLElement;
 let dataAdjustArchitectureCheckbox: HTMLInputElement;
+let dataSaveOverlay: HTMLElement;
+let dataSaveSamples: HTMLElement;
+let dataSaveOutput: HTMLTextAreaElement;
+let dataSavePreview: HTMLElement;
+let dataSelectSpecific: HTMLInputElement;
+let dataSelectionPanel: HTMLElement;
+let dataSaveCount: HTMLElement;
+let dataSaveError: HTMLElement;
+let dataCombineOverlay: HTMLElement;
+let dataCombineOutput: HTMLTextAreaElement;
+let dataCombineInfo: HTMLElement;
+let dataCombineError: HTMLElement;
+let dataCombineIncludeConflicts: HTMLInputElement;
+let dataCombineIncludeDuplicates: HTMLInputElement;
+let combineBase: ProjectData;
+let combineImports: NamedDataSet[] = [];
+let combineReadErrors: string[] = [];
+let exportSamples: SerializedSample[] = [];
+let trainingDataEditorSession = 0;
+let dataCombineSession = 0;
+let weightsEditorSession = 0;
+let projectEditorSession = 0;
 let weightsPreviewInput: HTMLTextAreaElement;
 let weightsEditorOverlay: HTMLElement;
 let weightsEditorInput: HTMLTextAreaElement;
@@ -756,6 +795,7 @@ let weightsEditorError: HTMLElement;
 let weightsAdjustArchitectureCheckbox: HTMLInputElement;
 let weightsSaveOverlay: HTMLElement;
 let weightsSaveOutput: HTMLTextAreaElement;
+let weightsSaveError: HTMLElement;
 let editableDataSamples: TrainSample[] = [];
 let mainDataScrollSyncing = false;
 let editablePreviewTooltip: HTMLDivElement;
@@ -887,8 +927,8 @@ ${sampleLines.join(',\n')}
     .trimStart();
 
   return `{
-  "samples": ${samplesBlock},
-  "targetLabels": ${labelsBlock}
+  "samples": ${samplesBlock}${data.targetLabels ? `,
+  "targetLabels": ${labelsBlock}` : ''}
 }`;
 };
 
@@ -1135,7 +1175,9 @@ const normalizeProjectConfig = (raw: any): ProjectConfig => {
   };
 };
 
-const applyProjectConfig = (project: ProjectConfig, projectType?: string) => {
+const applyProjectConfig = (project: ProjectConfig, projectType?: string, dataOmitted = false) => {
+  preserveEmptyProjectData = project.data.samples.length === 0;
+  sharedProjectMissingSamples = dataOmitted;
   inputSize = project.architecture.inputSize;
   hiddenSizes = project.architecture.hiddenSizes.slice();
   outputSize = project.architecture.outputSize;
@@ -1325,11 +1367,26 @@ const clampEditableValue = (value: number) => {
 
 const clampUnitValue = (value: number) => Math.max(0, Math.min(1, value));
 
+let interfaceHelpHideTimer: number | null = null;
+
+const cancelInterfaceHelpHide = () => {
+  if (interfaceHelpHideTimer !== null) {
+    window.clearTimeout(interfaceHelpHideTimer);
+    interfaceHelpHideTimer = null;
+  }
+};
+
 const hideInterfaceHelpTooltip = () => {
+  cancelInterfaceHelpHide();
   if (!interfaceHelpTooltip) {
     return;
   }
   interfaceHelpTooltip.style.display = 'none';
+};
+
+const scheduleInterfaceHelpHide = () => {
+  cancelInterfaceHelpHide();
+  interfaceHelpHideTimer = window.setTimeout(hideInterfaceHelpTooltip, 200);
 };
 
 const showInterfaceHelpTooltip = (tooltipSourceId: string, anchorEl: HTMLElement) => {
@@ -1337,13 +1394,17 @@ const showInterfaceHelpTooltip = (tooltipSourceId: string, anchorEl: HTMLElement
     return;
   }
 
-  const sourceEl = document.getElementById(tooltipSourceId) as HTMLElement | null;
+  const language = document.querySelector<HTMLElement>('[data-info-language][aria-pressed="true"]')?.dataset.infoLanguage || 'en';
+  const sourceEl = document.getElementById(`${tooltipSourceId}-${language}`);
   if (!sourceEl) {
+    console.error(`Missing ${language} tooltip: ${tooltipSourceId}`);
     hideInterfaceHelpTooltip();
     return;
   }
 
+  cancelInterfaceHelpHide();
   interfaceHelpTooltip.innerHTML = sourceEl.innerHTML;
+  interfaceHelpTooltip.classList.toggle('json-format-tooltip', !!sourceEl.querySelector('.json-format-example'));
   interfaceHelpTooltip.style.display = 'block';
 
   const anchorRect = anchorEl.getBoundingClientRect();
@@ -1367,8 +1428,8 @@ const bindInterfaceHelpTooltip = (triggerId: string, tooltipSourceId: string) =>
   const show = () => showInterfaceHelpTooltip(tooltipSourceId, triggerEl);
   triggerEl.addEventListener('mouseenter', show);
   triggerEl.addEventListener('focus', show);
-  triggerEl.addEventListener('mouseleave', hideInterfaceHelpTooltip);
-  triggerEl.addEventListener('blur', hideInterfaceHelpTooltip);
+  triggerEl.addEventListener('mouseleave', scheduleInterfaceHelpHide);
+  triggerEl.addEventListener('blur', scheduleInterfaceHelpHide);
 };
 
 const hideEditableDataPreview = () => {
@@ -1721,6 +1782,8 @@ const renderMainDataBody = (samples: TrainSample[], layout: DataLayout, forceRen
   bodyHtml += renderMainTableData({
     layout,
     samples: subset,
+    inputSize: neuralCore.getInputSize(),
+    outputSize: neuralCore.getOutputSize(),
     selectedSampleIndex,
     getTargetLabel,
     inputWindowStart: inputColumnWindowStart,
@@ -4132,6 +4195,207 @@ const parseTrainingDataFromEditor = (expectedInputSize?: number, expectedOutputS
   return parseTrainingDataPayload(parsed, expectedInputSize, expectedOutputSize);
 };
 
+const currentData = (): ProjectData => ({
+  samples: getSerializedSamples(),
+  targetLabels: targetLabels.slice(),
+});
+
+const readDataFiles = async (files: File[]) => {
+  const data: NamedDataSet[] = [];
+  const errors: string[] = [];
+  for (const file of files) {
+    try {
+      const raw = JSON.parse(await file.text());
+      const payload = raw && typeof raw === 'object' && !Array.isArray(raw) && !('samples' in raw) && raw.data
+        ? raw.data : raw;
+      const parsed = parseTrainingDataPayload(payload);
+      if (!parsed.samples.length || !parsed.inputSize || !parsed.outputSize) {
+        throw new Error('Data must contain samples with at least one input and target.');
+      }
+      const rawSamples = Array.isArray(payload) ? payload : payload.samples;
+      rawSamples.forEach((sample: unknown[], index: number) => {
+        for (const values of [sample[0], sample[1]]) {
+          if (!Array.isArray(values) || values.some((value) => typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1)) {
+            throw new Error(`Sample ${index + 1}: inputs and targets must be numbers from 0 to 1.`);
+          }
+        }
+      });
+      data.push({
+        name: file.name,
+        data: {
+          samples: parsed.samples.map((sample): SerializedSample => [sample.input, sample.output, [sample.trainSample]]),
+          targetLabels: parsed.targetLabels,
+        },
+      });
+    } catch (error) {
+      errors.push(`${file.name}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  return { data, errors };
+};
+
+const formatMergeReport = (report: ReturnType<typeof mergeDataSets>, errors: string[]) => [
+  `${report.data.samples.length} samples in preview; ${report.added} added, ${report.duplicates} duplicates (${report.duplicatesIncluded} included, ${report.duplicates - report.duplicatesIncluded} skipped), ${report.conflicts} target conflicts, ${report.splitConflicts} train/test conflicts.`,
+  ...errors,
+  ...report.messages,
+].join('\n');
+
+const loadTrainingDataFiles = async (fileInput: HTMLInputElement) => {
+  const files = Array.from(fileInput.files || []);
+  fileInput.value = '';
+  if (!files.length) return;
+  const session = trainingDataEditorSession;
+  fileInput.disabled = true;
+  try {
+    const result = await readDataFiles(files);
+    if (session !== trainingDataEditorSession) return;
+    if (!result.data.length) {
+      trainingDataImportInfo.textContent = result.errors.join('\n');
+      return;
+    }
+    const [first, ...others] = result.data;
+    const report = mergeDataSets(first.data, others);
+    trainingSetInput.value = formatDataBlock(report.data);
+    trainingDataEditorError.textContent = '';
+    trainingDataImportInfo.textContent = [
+      `Loaded ${first.name} as the replacement dataset.`,
+      ...(!first.data.targetLabels ? [`${first.name}: target labels are missing; verify the meaning of the targets.`] : []),
+      formatMergeReport(report, result.errors),
+      'Target conflicts are skipped. Use combine data to review and optionally include them.',
+    ].join('\n');
+    focusJsonEditorAtTop(trainingSetInput);
+  } finally {
+    fileInput.disabled = false;
+  }
+};
+
+const renderCombinedData = () => {
+  const report = mergeDataSets(combineBase, combineImports, dataCombineIncludeConflicts.checked, dataCombineIncludeDuplicates.checked);
+  dataCombineOutput.value = formatDataBlock(report.data);
+  dataCombineInfo.textContent = formatMergeReport(report, combineReadErrors);
+};
+
+const openCombineDataOverlay = () => {
+  dataCombineSession++;
+  combineBase = currentData();
+  combineImports = [];
+  combineReadErrors = [];
+  dataCombineIncludeConflicts.checked = false;
+  dataCombineIncludeDuplicates.checked = false;
+  dataCombineError.textContent = '';
+  renderCombinedData();
+  dataCombineOverlay.style.display = 'flex';
+  focusJsonEditorAtTop(dataCombineOutput);
+};
+
+const closeCombineDataOverlay = () => {
+  dataCombineSession++;
+  dataCombineOverlay.style.display = 'none';
+  combineImports = [];
+  combineReadErrors = [];
+};
+
+const importCombinedDataFiles = async (fileInput: HTMLInputElement) => {
+  const files = Array.from(fileInput.files || []);
+  fileInput.value = '';
+  if (!files.length) return;
+  const session = dataCombineSession;
+  fileInput.disabled = true;
+  try {
+    const result = await readDataFiles(files);
+    if (session !== dataCombineSession) return;
+    combineImports.push(...result.data);
+    combineReadErrors.push(...result.errors);
+    renderCombinedData();
+  } finally {
+    fileInput.disabled = false;
+  }
+};
+
+const applyCombinedData = () => {
+  if ((document.getElementById('data-combine-file-input') as HTMLInputElement).disabled) {
+    dataCombineError.textContent = 'Wait until the selected files have been read.';
+    return;
+  }
+  try {
+    const parsed = parseTrainingDataPayload(
+      JSON.parse(dataCombineOutput.value),
+      neuralCore.getInputSize(),
+      neuralCore.getOutputSize()
+    );
+    setParsedTrainingData(parsed, false);
+    closeCombineDataOverlay();
+  } catch (error) {
+    dataCombineError.textContent = `Could not set data: ${error instanceof Error ? error.message : String(error)}`;
+  }
+};
+
+const updateDataExport = () => {
+  const checked = Array.from(dataSaveSamples.querySelectorAll<HTMLInputElement>('input:checked'));
+  const selected = new Set(checked.map((box) => Number(box.value)));
+  const samples = exportSamples.filter((_, index) => selected.has(index));
+  dataSaveCount.textContent = `${samples.length} of ${exportSamples.length} samples selected`;
+  dataSaveOutput.value = formatDataBlock({ samples, targetLabels: targetLabels.slice() });
+  dataSaveOutput.hidden = true;
+  const lines = formatDataBlock({ samples: exportSamples, targetLabels: targetLabels.slice() }).split('\n');
+  dataSavePreview.textContent = '';
+  lines.forEach((line, index) => {
+    const sampleIndex = index - 2;
+    if (sampleIndex >= 0 && sampleIndex < exportSamples.length) {
+      const sampleLine = document.createElement('span');
+      sampleLine.textContent = line;
+      if (!selected.has(sampleIndex)) sampleLine.className = 'excluded-sample';
+      dataSavePreview.appendChild(sampleLine);
+    } else {
+      dataSavePreview.appendChild(document.createTextNode(line));
+    }
+    if (index < lines.length - 1) dataSavePreview.appendChild(document.createTextNode('\n'));
+  });
+  dataSaveError.textContent = '';
+};
+
+const openSaveDataOverlay = () => {
+  exportSamples = getSerializedSamples();
+  dataSelectSpecific.checked = false;
+  dataSelectionPanel.hidden = true;
+  dataSaveSamples.textContent = '';
+  exportSamples.forEach((sample, index) => {
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.value = String(index);
+    checkbox.checked = true;
+    checkbox.addEventListener('change', updateDataExport);
+    label.append(checkbox, document.createTextNode(` ${index + 1}: ${sample[1].join(', ')} (${sample[2][0] ? 'train' : 'test'})`));
+    dataSaveSamples.appendChild(label);
+  });
+  updateDataExport();
+  dataSaveOverlay.style.display = 'flex';
+  dataSavePreview.scrollTop = 0;
+  dataSavePreview.scrollLeft = 0;
+};
+
+const closeSaveDataOverlay = () => { dataSaveOverlay.style.display = 'none'; };
+
+const selectDataForExport = (selected: boolean) => {
+  dataSaveSamples.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((box) => { box.checked = selected; });
+  updateDataExport();
+};
+
+const hasExportSamples = () => {
+  if (dataSaveSamples.querySelector('input:checked')) return true;
+  dataSaveError.textContent = 'Select at least one sample.';
+  return false;
+};
+
+const saveDataToFile = () => {
+  if (hasExportSamples()) downloadJson(dataSaveOutput.value, 'data.json');
+};
+
+const copyDataToClipboard = () => {
+  if (hasExportSamples()) void copyJsonToClipboard(dataSaveOutput, dataSaveError, 'JSON', true);
+};
+
 const inferArchitectureFromWeights = (weights: any) => {
   if (!Array.isArray(weights) || weights.length === 0) {
     throw 'Weights JSON must contain at least one layer matrix.';
@@ -4196,10 +4460,12 @@ const openTrainingDataEditor = () => {
   if (!trainingDataEditorOverlay || !trainingSetInput) {
     return;
   }
+  trainingDataEditorSession++;
 
   if (trainingDataEditorError) {
     trainingDataEditorError.textContent = '';
   }
+  trainingDataImportInfo.textContent = '';
   if (dataAdjustArchitectureCheckbox) {
     dataAdjustArchitectureCheckbox.checked = false;
   }
@@ -4212,6 +4478,7 @@ const cancelTrainingDataEditor = () => {
   if (!trainingDataEditorOverlay) {
     return;
   }
+  trainingDataEditorSession++;
 
   trainingDataEditorOverlay.style.display = 'none';
   if (trainingDataEditorError) {
@@ -4222,7 +4489,45 @@ const cancelTrainingDataEditor = () => {
   }
 };
 
+const setParsedTrainingData = (parsed: ReturnType<typeof parseTrainingDataPayload>, shouldAdjustArchitecture: boolean) => {
+  if (shouldAdjustArchitecture && parsed.samples.length > 0) {
+    if (parsed.inputSize == null || parsed.outputSize == null) {
+      throw new Error('Could not infer architecture from data.');
+    }
+    inputSize = parsed.inputSize;
+    outputSize = parsed.outputSize;
+    initCore(false);
+    syncTargetLabelsWithOutputSize();
+  }
+
+  if (parsed.targetLabels) {
+    targetLabels = parsed.targetLabels.slice();
+  } else {
+    syncTargetLabelsWithOutputSize();
+  }
+
+  neuralCore.setTrainingSamples([]);
+  parsed.samples.forEach((sample) => {
+    neuralCore.addTrainingSet(sample.input, sample.output, sample.trainSample);
+  });
+
+  const samples = neuralCore.getTrainingSamples();
+  if (samples.length > 0) {
+    selectedSampleIndex = 0;
+    input = samples[0].input.slice();
+    isManualInput = false;
+  } else {
+    selectedSampleIndex = -1;
+  }
+  resetEpochHistory();
+  updateUI();
+};
+
 const applyTrainingDataFromEditor = () => {
+  if ((document.getElementById('training-data-file-input') as HTMLInputElement).disabled) {
+    trainingDataEditorError.textContent = 'Wait until the selected files have been read.';
+    return;
+  }
   try {
     const shouldAdjustArchitecture = dataAdjustArchitectureCheckbox ? dataAdjustArchitectureCheckbox.checked : false;
     const parsed = parseTrainingDataFromEditor(
@@ -4230,39 +4535,8 @@ const applyTrainingDataFromEditor = () => {
       shouldAdjustArchitecture ? undefined : neuralCore.getOutputSize()
     );
 
-    if (shouldAdjustArchitecture && parsed.samples.length > 0) {
-      if (parsed.inputSize == null || parsed.outputSize == null) {
-        throw 'Could not infer architecture from data.';
-      }
-      inputSize = parsed.inputSize;
-      outputSize = parsed.outputSize;
-      initCore(false);
-      syncTargetLabelsWithOutputSize();
-    }
-
-    if (parsed.targetLabels) {
-      targetLabels = parsed.targetLabels.slice();
-    } else {
-      syncTargetLabelsWithOutputSize();
-    }
-
-    neuralCore.setTrainingSamples([]);
-    parsed.samples.forEach((sample) => {
-      neuralCore.addTrainingSet(sample.input, sample.output, sample.trainSample);
-    });
-
-    const samples = neuralCore.getTrainingSamples();
-    if (samples.length > 0) {
-      selectedSampleIndex = 0;
-      input = samples[0].input.slice();
-      isManualInput = false;
-    } else {
-      selectedSampleIndex = -1;
-    }
-
+    setParsedTrainingData(parsed, shouldAdjustArchitecture);
     cancelTrainingDataEditor();
-    resetEpochHistory();
-    updateUI();
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     if (trainingDataEditorError) {
@@ -4303,11 +4577,6 @@ ${withLayerCommas.join('\n')}
 };
 
 const serializeExactWeights = () => formatWeightsForDisplay(neuralCore.getWeights(), (weight) => `${weight}`);
-
-const serializeEditorInitialWeights = () => formatWeightsForDisplay(
-  neuralCore.getWeights(),
-  (weight) => weight.toFixed(2)
-);
 
 const serializePreviewWeights = () => formatWeightsForDisplay(
   neuralCore.getWeights(),
@@ -4351,63 +4620,75 @@ const makeProjectFileNameBase = (fileName: string) => {
   return fileName.replace(/\.json$/i, '').trim();
 };
 
+const downloadJson = (text: string, fileName: string) => {
+  const blob = new Blob([text], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+
+const copyJsonToClipboard = async (output: HTMLTextAreaElement | HTMLInputElement, error: HTMLElement, description = 'JSON', revealForFallback = false): Promise<boolean> => {
+  error.textContent = '';
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(output.value);
+      return true;
+    }
+  } catch (clipboardError) {
+    console.warn('Clipboard API unavailable:', clipboardError);
+  }
+  if (revealForFallback) output.hidden = false;
+  output.focus();
+  output.select();
+  try {
+    if (document.execCommand && document.execCommand('copy')) {
+      if (revealForFallback) output.hidden = true;
+      return true;
+    }
+  } catch (copyError) {
+    console.warn('Clipboard fallback failed:', copyError);
+  }
+  error.textContent = `Could not copy to clipboard. The ${description} is selected; copy it manually.`;
+  return false;
+};
+
 const saveProjectToFile = () => {
   if (!projectSaveOutput) {
     return;
   }
-
-  const blob = new Blob([projectSaveOutput.value], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const downloadLink = document.createElement('a');
-  downloadLink.href = url;
-  downloadLink.download = 'custom.json';
-  document.body.appendChild(downloadLink);
-  downloadLink.click();
-  document.body.removeChild(downloadLink);
-  URL.revokeObjectURL(url);
+  downloadJson(projectSaveOutput.value, 'custom.json');
 };
 
-const loadProjectFromFile = () => {
-  if (!projectEditorInput || !projectEditorError) {
-    return;
-  }
-
-  const fileInput = document.createElement('input');
-  fileInput.type = 'file';
-  fileInput.accept = '.json,application/json';
-  fileInput.onchange = async () => {
-    const selectedFile = fileInput.files && fileInput.files[0];
-    if (!selectedFile) {
-      return;
+const loadProjectFromFile = async (fileInput: HTMLInputElement) => {
+  const file = fileInput.files?.[0];
+  fileInput.value = '';
+  if (!file) return;
+  const session = projectEditorSession;
+  fileInput.disabled = true;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (session !== projectEditorSession) return;
+    const fileProjectType = makeProjectFileNameBase(file.name);
+    if (fileProjectType.length > 0 && parsed && typeof parsed === 'object') {
+      parsed.projectType = fileProjectType;
+      if ('project-type' in parsed) delete parsed['project-type'];
     }
-
-    try {
-      const rawText = await selectedFile.text();
-      const parsed = JSON.parse(rawText);
-      const fileProjectType = makeProjectFileNameBase(selectedFile.name);
-
-      if (fileProjectType.length > 0 && parsed && typeof parsed === 'object') {
-        const currentType = typeof parsed.projectType === 'string'
-          ? parsed.projectType
-          : (typeof parsed['project-type'] === 'string' ? parsed['project-type'] : '');
-        if (currentType !== fileProjectType) {
-          parsed.projectType = fileProjectType;
-          if ('project-type' in parsed) {
-            delete parsed['project-type'];
-          }
-        }
-      }
-
-      projectEditorInput.value = formatProjectForDisplay(normalizeProjectConfig(parsed));
-      projectEditorError.textContent = '';
-      focusJsonEditorAtTop(projectEditorInput);
-    } catch (err) {
+    projectEditorInput.value = formatProjectForDisplay(normalizeProjectConfig(parsed));
+    projectEditorError.textContent = '';
+    focusJsonEditorAtTop(projectEditorInput);
+  } catch (err) {
+    if (session === projectEditorSession) {
       const message = err instanceof Error ? err.message : String(err);
       projectEditorError.textContent = `Could not read project file: ${message}`;
     }
-  };
-
-  fileInput.click();
+  } finally {
+    fileInput.disabled = false;
+  }
 };
 
 const resizeCanvasToContainer = () => {
@@ -4460,6 +4741,10 @@ const setWeightControlsDisabled = (disabled: boolean) => {
   if (loadProjectBtn) {
     loadProjectBtn.disabled = disabled;
   }
+  if (shareProjectBtn) {
+    shareProjectBtn.disabled = disabled;
+    if (!disabled) updateShareProjectAvailability();
+  }
   if (projectSelect) {
     projectSelect.disabled = disabled;
   }
@@ -4469,6 +4754,7 @@ const openWeightsEditor = () => {
   if (!weightsEditorOverlay || !weightsEditorInput) {
     return;
   }
+  weightsEditorSession++;
 
   if (weightsEditorError) {
     weightsEditorError.textContent = '';
@@ -4476,15 +4762,39 @@ const openWeightsEditor = () => {
   if (weightsAdjustArchitectureCheckbox) {
     weightsAdjustArchitectureCheckbox.checked = false;
   }
-  weightsEditorInput.value = serializeEditorInitialWeights();
+  weightsEditorInput.value = serializeExactWeights();
   weightsEditorOverlay.style.display = 'flex';
   focusJsonEditorAtTop(weightsEditorInput);
+};
+
+const loadWeightsFromFile = async (fileInput: HTMLInputElement) => {
+  const file = fileInput.files?.[0];
+  fileInput.value = '';
+  if (!file) return;
+  const session = weightsEditorSession;
+  fileInput.disabled = true;
+  try {
+    const raw = JSON.parse(await file.text());
+    if (session !== weightsEditorSession) return;
+    inferArchitectureFromWeights(raw);
+    const weights: number[][][] = raw.map((layer: unknown[][]) => layer.map((values: unknown[]) => values.map(Number)));
+    weightsEditorInput.value = formatWeightsForDisplay(weights, (weight) => String(weight));
+    weightsEditorError.textContent = '';
+    focusJsonEditorAtTop(weightsEditorInput);
+  } catch (error) {
+    if (session === weightsEditorSession) {
+      weightsEditorError.textContent = `Could not read weights file: ${error instanceof Error ? error.message : String(error)}`;
+    }
+  } finally {
+    fileInput.disabled = false;
+  }
 };
 
 const cancelWeightsEditor = () => {
   if (!weightsEditorOverlay) {
     return;
   }
+  weightsEditorSession++;
 
   weightsEditorOverlay.style.display = 'none';
   if (weightsEditorError) {
@@ -4501,6 +4811,7 @@ const openSaveWeightsOverlay = () => {
   }
 
   weightsSaveOutput.value = serializeExactWeights();
+  weightsSaveError.textContent = '';
   weightsSaveOverlay.style.display = 'flex';
   focusJsonEditorAtTop(weightsSaveOutput);
 };
@@ -4518,19 +4829,70 @@ const copyWeightsToClipboard = async () => {
     return;
   }
 
-  const textToCopy = weightsSaveOutput.value;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(textToCopy);
-      return;
-    }
-  } catch (err) {
-    // Fallback to execCommand below.
-  }
+  await copyJsonToClipboard(weightsSaveOutput, weightsSaveError);
+};
 
-  weightsSaveOutput.focus();
-  weightsSaveOutput.select();
-  document.execCommand('copy');
+const saveWeightsToFile = () => {
+  downloadJson(weightsSaveOutput.value, 'weights.json');
+};
+
+const copyProjectLink = async () => {
+  if (await copyJsonToClipboard(projectShareOutput, projectShareStatus, 'link')) {
+    projectShareStatus.textContent = 'Link copied to clipboard.';
+    projectShareStatus.className = 'text-success small mt-2';
+  } else {
+    projectShareStatus.className = 'text-danger small mt-2';
+  }
+};
+
+const updateShareProjectAvailability = () => {
+  if (!shareProjectBtn || !neuralCore || fullTrainingRunning || trainOneEpochRunning) return;
+  const samples = neuralCore.getTrainingSamples();
+  if (samples.length > 0) sharedProjectMissingSamples = false;
+  const sizes = [neuralCore.getInputSize(), ...neuralCore.getHiddenLayerSizes(), neuralCore.getOutputSize()];
+  const minimumWeightCharacters = sizes.slice(1).reduce((sum, size, index) => sum + size * (sizes[index] + 1), 0);
+  const minimumSampleCharacters = samples.reduce((sum, sample) => sum + sample.input.length + sample.output.length, 0);
+  shareProjectBtn.hidden = sharedProjectMissingSamples
+    || minimumWeightCharacters + minimumSampleCharacters > MAX_PROJECT_LINK_LENGTH
+    || createProjectLink(window.location.href, getCurrentProjectConfig()) === null;
+};
+
+const openShareProjectOverlay = async () => {
+  projectShareOutput.value = '';
+  projectShareStatus.textContent = '';
+  projectShareStatus.className = 'small mt-2';
+  copyProjectLinkBtn.disabled = true;
+  projectShareOverlay.style.display = 'flex';
+  try {
+    const link = sharedProjectMissingSamples ? null : createProjectLink(window.location.href, getCurrentProjectConfig());
+    if (!link) throw new Error('The complete project is too large for a link. Save it as a JSON file instead.');
+    projectShareOutput.value = link;
+    copyProjectLinkBtn.disabled = false;
+    await copyProjectLink();
+  } catch (error) {
+    projectShareStatus.className = 'text-danger small mt-2';
+    projectShareStatus.textContent = error instanceof Error ? error.message : String(error);
+  }
+};
+
+const closeShareProjectOverlay = () => {
+  projectShareOverlay.style.display = 'none';
+};
+
+const loadSharedProject = (): boolean => {
+  try {
+    const shared = parseProjectLink(window.location.hash);
+    if (!shared) return false;
+    const project = normalizeProjectConfig(shared.project);
+    applyProjectConfig(project, project.projectType, shared.dataOmitted);
+    if (shared.dataOmitted) {
+      alert('This project link does not include samples. Import the separately shared data using “edit or load data via JSON”.');
+    }
+    return true;
+  } catch (error) {
+    alert(`Could not load shared project: ${error instanceof Error ? error.message : String(error)}`);
+    return false;
+  }
 };
 
 const openSaveProjectOverlay = () => {
@@ -4543,6 +4905,7 @@ const openSaveProjectOverlay = () => {
     projectType: 'custom',
   };
   projectSaveOutput.value = formatProjectForDisplay(customProjectConfig);
+  projectSaveError.textContent = '';
   projectSaveOverlay.style.display = 'flex';
   focusJsonEditorAtTop(projectSaveOutput);
 };
@@ -4559,30 +4922,14 @@ const copyProjectToClipboard = async () => {
     return;
   }
 
-  const textToCopy = projectSaveOutput.value;
-  let copied = false;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(textToCopy);
-      copied = true;
-    }
-  } catch (err) {
-    // Fallback to execCommand below.
-  }
-
-  if (!copied) {
-    projectSaveOutput.focus();
-    projectSaveOutput.select();
-    document.execCommand('copy');
-  }
-
-  closeSaveProjectOverlay();
+  await copyJsonToClipboard(projectSaveOutput, projectSaveError);
 };
 
 const openLoadProjectOverlay = () => {
   if (!projectEditorOverlay || !projectEditorInput) {
     return;
   }
+  projectEditorSession++;
 
   if (projectEditorError) {
     projectEditorError.textContent = '';
@@ -4597,6 +4944,7 @@ const cancelLoadProjectOverlay = () => {
   if (!projectEditorOverlay) {
     return;
   }
+  projectEditorSession++;
   projectEditorOverlay.style.display = 'none';
   if (projectEditorError) {
     projectEditorError.textContent = '';
@@ -4605,6 +4953,10 @@ const cancelLoadProjectOverlay = () => {
 
 const applyProjectFromEditor = async () => {
   if (!projectEditorInput) {
+    return;
+  }
+  if ((document.getElementById('project-file-input') as HTMLInputElement).disabled) {
+    projectEditorError.textContent = 'Wait until the selected file has been read.';
     return;
   }
 
@@ -4630,6 +4982,10 @@ const applyProjectFromEditor = async () => {
 
 const applyWeightsFromEditor = () => {
   if (!weightsEditorInput) {
+    return;
+  }
+  if ((document.getElementById('weights-file-input') as HTMLInputElement).disabled) {
+    weightsEditorError.textContent = 'Wait until the selected file has been read.';
     return;
   }
 
@@ -5127,6 +5483,11 @@ const main = () => {
   projectSelect = document.getElementById('project-select') as HTMLSelectElement;
   saveProjectBtn = document.getElementById('save-project-btn') as HTMLButtonElement;
   loadProjectBtn = document.getElementById('load-project-btn') as HTMLButtonElement;
+  shareProjectBtn = document.getElementById('share-project-btn') as HTMLButtonElement;
+  projectShareOverlay = document.getElementById('project-share-overlay');
+  projectShareOutput = document.getElementById('project-share-output') as HTMLInputElement;
+  projectShareStatus = document.getElementById('project-share-status');
+  copyProjectLinkBtn = document.getElementById('copy-project-link-btn') as HTMLButtonElement;
   editInTableBtn = document.getElementById('edit-in-table-btn') as HTMLButtonElement;
   trainingSetDataOutput = document.getElementById('training-set-data-output') as HTMLInputElement;
   trainingSetLabelsOutput = document.getElementById('training-set-neurons-output') as HTMLInputElement;
@@ -5138,7 +5499,32 @@ const main = () => {
   trainingSetInput = document.getElementById('training-set-input') as HTMLTextAreaElement;
   trainingDataEditorOverlay = document.getElementById('training-data-editor-overlay');
   trainingDataEditorError = document.getElementById('training-data-editor-error');
+  trainingDataImportInfo = document.getElementById('training-data-import-info');
   dataAdjustArchitectureCheckbox = document.getElementById('data-adjust-architecture-checkbox') as HTMLInputElement;
+  dataSaveOverlay = document.getElementById('data-save-overlay');
+  dataSaveSamples = document.getElementById('data-save-samples');
+  dataSaveOutput = document.getElementById('data-save-output') as HTMLTextAreaElement;
+  dataSavePreview = document.getElementById('data-save-preview');
+  dataSelectSpecific = document.getElementById('data-select-specific') as HTMLInputElement;
+  dataSelectionPanel = document.getElementById('data-selection-panel');
+  dataSelectSpecific.addEventListener('change', () => {
+    dataSelectionPanel.hidden = !dataSelectSpecific.checked;
+    if (!dataSelectSpecific.checked) selectDataForExport(true);
+  });
+  dataSaveCount = document.getElementById('data-save-count');
+  dataSaveError = document.getElementById('data-save-error');
+  dataCombineOverlay = document.getElementById('data-combine-overlay');
+  dataCombineOutput = document.getElementById('data-combine-output') as HTMLTextAreaElement;
+  dataCombineInfo = document.getElementById('data-combine-info');
+  dataCombineError = document.getElementById('data-combine-error');
+  dataCombineIncludeConflicts = document.getElementById('data-combine-include-conflicts') as HTMLInputElement;
+  dataCombineIncludeConflicts.addEventListener('change', renderCombinedData);
+  dataCombineIncludeDuplicates = document.getElementById('data-combine-include-duplicates') as HTMLInputElement;
+  dataCombineIncludeDuplicates.addEventListener('change', renderCombinedData);
+  const dataFileInput = document.getElementById('training-data-file-input') as HTMLInputElement;
+  dataFileInput.addEventListener('change', () => { void loadTrainingDataFiles(dataFileInput); });
+  const combineFileInput = document.getElementById('data-combine-file-input') as HTMLInputElement;
+  combineFileInput.addEventListener('change', () => { void importCombinedDataFiles(combineFileInput); });
   trainCurrentSampleBtn = document.getElementById('train-current-sample-btn') as HTMLButtonElement;
   trainOneEpochBtn = document.getElementById('train-one-epoch-btn') as HTMLButtonElement;
   runFullTrainingBtn = document.getElementById('run-full-training-btn') as HTMLButtonElement;
@@ -5217,6 +5603,9 @@ const main = () => {
     canvas.addEventListener('mouseleave', () => hideVisualizerWeightHover());
   }
   itersInput.addEventListener('input', updateTrainButtonLabel);
+  [rateInput, momentumInput, itersInput].forEach((control) => {
+    control.addEventListener('input', updateShareProjectAvailability);
+  });
   window.addEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key !== 'Escape') {
       return;
@@ -5245,11 +5634,17 @@ const main = () => {
   weightsAdjustArchitectureCheckbox = document.getElementById('weights-adjust-architecture-checkbox') as HTMLInputElement;
   weightsSaveOverlay = document.getElementById('weights-save-overlay');
   weightsSaveOutput = document.getElementById('weights-save-output') as HTMLTextAreaElement;
+  weightsSaveError = document.getElementById('weights-save-error');
+  const weightsFileInput = document.getElementById('weights-file-input') as HTMLInputElement;
+  weightsFileInput.addEventListener('change', () => { void loadWeightsFromFile(weightsFileInput); });
   projectSaveOverlay = document.getElementById('project-save-overlay');
   projectSaveOutput = document.getElementById('project-save-output') as HTMLTextAreaElement;
+  projectSaveError = document.getElementById('project-save-error');
   projectEditorOverlay = document.getElementById('project-editor-overlay');
   projectEditorInput = document.getElementById('project-editor-input') as HTMLTextAreaElement;
   projectEditorError = document.getElementById('project-editor-error');
+  const projectFileInput = document.getElementById('project-file-input') as HTMLInputElement;
+  projectFileInput.addEventListener('change', () => { void loadProjectFromFile(projectFileInput); });
   editablePixelEditorOverlay = document.getElementById('editable-pixel-editor-overlay');
   editablePixelOverlayTitle = document.getElementById('editable-pixel-overlay-title');
   editablePixelApplyBtn = document.getElementById('editable-pixel-apply-btn') as HTMLButtonElement;
@@ -5282,8 +5677,17 @@ const main = () => {
   interfaceHelpTooltip = document.createElement('div');
   interfaceHelpTooltip.className = 'interface-help-tooltip';
   interfaceHelpTooltip.style.display = 'none';
+  interfaceHelpTooltip.addEventListener('mouseenter', cancelInterfaceHelpHide);
+  interfaceHelpTooltip.addEventListener('mouseleave', scheduleInterfaceHelpHide);
+  document.addEventListener('info-language-change', hideInterfaceHelpTooltip);
   document.body.appendChild(interfaceHelpTooltip);
   bindInterfaceHelpTooltip('project-selector-help-btn', 'tt_project-selector-help');
+  bindInterfaceHelpTooltip('project-json-help-btn', 'tt-project-json-help');
+  bindInterfaceHelpTooltip('weights-json-help-btn', 'tt-weights-json-help');
+  bindInterfaceHelpTooltip('data-json-help-btn', 'tt-data-json-help');
+  bindInterfaceHelpTooltip('project-save-json-help-btn', 'tt-project-json-help');
+  bindInterfaceHelpTooltip('weights-save-json-help-btn', 'tt-weights-json-help');
+  bindInterfaceHelpTooltip('data-save-json-help-btn', 'tt-data-json-help');
   bindInterfaceHelpTooltip('architecture-help-btn', 'tt_architecture-help');
   bindInterfaceHelpTooltip('weights-help-btn', 'tt_weights-help');
   bindInterfaceHelpTooltip('data-help-btn', 'tt_data-help');
@@ -5401,7 +5805,12 @@ const main = () => {
     });
   });
 
-  loadPresetProject('basic');
+  window.addEventListener('hashchange', () => { loadSharedProject(); });
+  if (!loadSharedProject()) {
+    loadPresetProject('basic').catch((err) => {
+      alert(`Could not load the default project: ${err instanceof Error ? err.message : String(err)}`);
+    });
+  }
 }
 const initCore = (_loadDefaults = true) => {
   neuralCore = new NeuralCore(inputSize, hiddenSizes, outputSize);
@@ -5420,7 +5829,12 @@ const initCore = (_loadDefaults = true) => {
 }
 
 const updateUI = () => {
-  ensureTrainingSamplesNotEmpty();
+  if (!preserveEmptyProjectData) {
+    ensureTrainingSamplesNotEmpty();
+  } else if (neuralCore.getTrainingSamples().length > 0) {
+    preserveEmptyProjectData = false;
+  }
+  updateShareProjectAvailability();
 
   if (inspectHiddenBtn) {
     const hasHiddenLayer = neuralCore.getHiddenLayerSizes().length > 0;
@@ -5708,6 +6122,8 @@ const updateUI = () => {
   trainingSetLabelsOutput.innerHTML = renderMainTableLabels({
     layout: mainDataLayout,
     samples: renderSamples,
+    inputSize: neuralCore.getInputSize(),
+    outputSize: neuralCore.getOutputSize(),
     selectedSampleIndex,
     getTargetLabel,
     inputWindowStart: inputColumnWindowStart,

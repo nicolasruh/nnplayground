@@ -54,10 +54,13 @@
         <option value="quickdraw_5cat">quickdraw 5cat</option>
       </select>
       <button type="button" id="load-project-btn" class="btn btn-outline-primary btn-sm project-json-btn"
-        onclick="openLoadProjectOverlay()">load or edit project via JSON
+        onclick="openLoadProjectOverlay()">edit or load project via JSON
       </button>
       <button type="button" id="save-project-btn" class="btn btn-outline-dark btn-sm project-json-btn"
         onclick="openSaveProjectOverlay()">save project via JSON
+      </button>
+      <button type="button" id="share-project-btn" class="btn btn-outline-dark btn-sm project-json-btn" hidden
+        onclick="openShareProjectOverlay()">share this project via link
       </button>
     </div>
   </div>
@@ -114,7 +117,13 @@
             onclick="openVisualDataEditor()">edit visually
           </button>
           <button type="button" class="btn btn-outline-secondary btn-sm"
-            onclick="openTrainingDataEditor()">load or edit data via JSON
+            onclick="openTrainingDataEditor()">edit or load data via JSON
+          </button>
+          <button type="button" class="btn btn-outline-dark btn-sm"
+            onclick="openSaveDataOverlay()">save data via JSON
+          </button>
+          <button type="button" class="btn btn-outline-dark btn-sm"
+            onclick="openCombineDataOverlay()">combine data
           </button>
         </div>
         <div class="table-responsive main-data-table-wrap">
@@ -325,15 +334,20 @@
   </div>
   <div id="weights-editor-overlay" class="weights-editor-overlay" style="display: none;">
     <div class="weights-editor-dialog">
-      <h5 class="mb-2">change weights manually</h5>
-      <p class="text-muted mb-3">Edit JSON manually or paste a previous configuration. Make sure the format matches the current architecture.</p>
+      <div class="section-heading-with-help mb-2">
+        <h5 class="mb-0">edit or load weights via JSON</h5>
+        <button type="button" id="weights-json-help-btn" class="btn btn-outline-secondary btn-sm heading-help-btn" aria-label="Weights JSON format help">?</button>
+      </div>
+      <p class="text-muted mb-3">Edit, paste or load JSON. Make sure the format matches the current architecture.</p>
       <textarea class="form-control weights-editor-input" id="weights-editor-input" rows="12"></textarea>
       <div id="weights-editor-error" class="text-danger small mt-2"></div>
-      <div class="d-flex justify-content-end mt-3">
+      <div class="d-flex justify-content-end flex-wrap mt-3">
         <div class="form-check form-check-inline mr-3">
           <input class="form-check-input" type="checkbox" id="weights-adjust-architecture-checkbox">
-          <label class="form-check-label" for="weights-adjust-architecture-checkbox">adjust architectuer to these weights</label>
+          <label class="form-check-label" for="weights-adjust-architecture-checkbox">adjust architecture to these weights</label>
         </div>
+        <input id="weights-file-input" type="file" accept=".json,application/json" hidden>
+        <button type="button" class="btn btn-outline-secondary mr-2" onclick="document.getElementById('weights-file-input').click()">load weights from file</button>
         <button type="button" class="btn btn-primary mr-2" onclick="applyWeightsFromEditor()">set weights</button>
         <button type="button" class="btn btn-secondary" onclick="cancelWeightsEditor()">cancel</button>
       </div>
@@ -341,35 +355,61 @@
   </div>
   <div id="weights-save-overlay" class="weights-editor-overlay" style="display: none;">
     <div class="weights-editor-dialog">
-      <h5 class="mb-2">Save weights</h5>
-      <p class="text-muted mb-3">to save, paste this weights configuration into any text editor</p>
+      <div class="section-heading-with-help mb-2">
+        <h5 class="mb-0">Save weights</h5>
+        <button type="button" id="weights-save-json-help-btn" class="btn btn-outline-secondary btn-sm heading-help-btn" aria-label="Weights JSON format help">?</button>
+      </div>
+      <p class="text-muted mb-3">Save or copy the current weights as JSON.</p>
       <textarea class="form-control weights-editor-input" id="weights-save-output" rows="12" readonly></textarea>
-      <div class="d-flex justify-content-end mt-3">
-        <button type="button" class="btn btn-primary mr-2" onclick="copyWeightsToClipboard()">copy ti clipboard</button>
+      <div id="weights-save-error" class="text-danger small mt-2" role="status"></div>
+      <div class="d-flex justify-content-end flex-wrap mt-3">
+        <button type="button" class="btn btn-outline-secondary mr-2" onclick="saveWeightsToFile()">save weights to file</button>
+        <button type="button" class="btn btn-primary mr-2" onclick="copyWeightsToClipboard()">copy to clipboard</button>
         <button type="button" class="btn btn-secondary" onclick="closeSaveWeightsOverlay()">close</button>
       </div>
     </div>
   </div>
   <div id="project-save-overlay" class="weights-editor-overlay" style="display: none;">
     <div class="weights-editor-dialog">
-      <h5 class="mb-2">Save project</h5>
-      <p class="text-muted mb-3">To save, paste this full project JSON into any text editor. You can copy it directly.</p>
+      <div class="section-heading-with-help mb-2">
+        <h5 class="mb-0">save project via JSON</h5>
+        <button type="button" id="project-save-json-help-btn" class="btn btn-outline-secondary btn-sm heading-help-btn" aria-label="Project JSON format help">?</button>
+      </div>
+      <p class="text-muted mb-3">Save or copy the full project as JSON.</p>
       <textarea class="form-control weights-editor-input" id="project-save-output" rows="12" readonly></textarea>
-      <div class="d-flex justify-content-end mt-3">
+      <div id="project-save-error" class="text-danger small mt-2" role="status"></div>
+      <div class="d-flex justify-content-end flex-wrap mt-3">
         <button type="button" class="btn btn-outline-secondary mr-2" onclick="saveProjectToFile()">save project to file</button>
         <button type="button" class="btn btn-primary mr-2" onclick="copyProjectToClipboard()">copy to clipboard</button>
         <button type="button" class="btn btn-secondary" onclick="closeSaveProjectOverlay()">close</button>
       </div>
     </div>
   </div>
+  <div id="project-share-overlay" class="weights-editor-overlay" style="display: none;">
+    <div class="weights-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="project-share-title">
+      <h5 id="project-share-title" class="mb-2">Share project via link</h5>
+      <p class="text-muted mb-2">This link contains the project, including architecture, weights, data and settings. Anyone with the link can open a copy of the project in their browser.</p>
+      <label for="project-share-output">Project link</label>
+      <input class="form-control" id="project-share-output" type="text" readonly>
+      <div id="project-share-status" class="small mt-2" role="status"></div>
+      <div class="d-flex justify-content-end flex-wrap mt-3">
+        <button type="button" id="copy-project-link-btn" class="btn btn-primary mr-2" onclick="copyProjectLink()">copy link</button>
+        <button type="button" class="btn btn-secondary" onclick="closeShareProjectOverlay()">close</button>
+      </div>
+    </div>
+  </div>
   <div id="project-editor-overlay" class="weights-editor-overlay" style="display: none;">
     <div class="weights-editor-dialog">
-      <h5 class="mb-2">load project</h5>
-      <p class="text-muted mb-3">Paste a full project JSON object. Architecture, learning settings, data and weights must be consistent.</p>
+      <div class="section-heading-with-help mb-2">
+        <h5 class="mb-0">edit or load project via JSON</h5>
+        <button type="button" id="project-json-help-btn" class="btn btn-outline-secondary btn-sm heading-help-btn" aria-label="Project JSON format help">?</button>
+      </div>
+      <p class="text-muted mb-3">Edit, paste or load a full project JSON object. Architecture, learning settings, data and weights must be consistent.</p>
       <textarea class="form-control weights-editor-input" id="project-editor-input" rows="12"></textarea>
       <div id="project-editor-error" class="text-danger small mt-2"></div>
-      <div class="d-flex justify-content-end mt-3">
-        <button type="button" class="btn btn-outline-secondary mr-2" onclick="loadProjectFromFile()">load project from file</button>
+      <div class="d-flex justify-content-end flex-wrap mt-3">
+        <input id="project-file-input" type="file" accept=".json,application/json" hidden>
+        <button type="button" class="btn btn-outline-secondary mr-2" onclick="document.getElementById('project-file-input').click()">load project from file</button>
         <button type="button" class="btn btn-primary mr-2" onclick="applyProjectFromEditor()">set project</button>
         <button type="button" class="btn btn-secondary" onclick="cancelLoadProjectOverlay()">cancel</button>
       </div>
@@ -377,20 +417,83 @@
   </div>
   <div id="training-data-editor-overlay" class="weights-editor-overlay" style="display: none;">
     <div class="weights-editor-dialog">
-      <h5 class="mb-2">set data with JSON</h5>
-      <p class="text-muted mb-3">Edit JSON manually or paste a previous configuration. Make sure the format matches the current architecture.</p>
+      <div class="section-heading-with-help mb-2">
+        <h5 class="mb-0">edit or load data via JSON</h5>
+        <button type="button" id="data-json-help-btn" class="btn btn-outline-secondary btn-sm heading-help-btn" aria-label="Data JSON format help">?</button>
+      </div>
+      <p class="text-muted mb-3">Edit, paste or load data. Multiple files are combined into a replacement preview; existing data is not included.</p>
       <textarea class="form-control weights-editor-input" id="training-set-input" rows="12"></textarea>
       <div id="training-data-editor-error" class="text-danger small mt-2"></div>
-      <div class="d-flex justify-content-end mt-3">
+      <div id="training-data-import-info" class="data-import-info mt-2" role="status"></div>
+      <div class="d-flex justify-content-end flex-wrap mt-3">
         <div class="form-check form-check-inline mr-3">
           <input class="form-check-input" type="checkbox" id="data-adjust-architecture-checkbox">
           <label class="form-check-label" for="data-adjust-architecture-checkbox">adjust architecture to these data</label>
         </div>
+        <input id="training-data-file-input" type="file" accept=".json,application/json" multiple hidden>
+        <button type="button" class="btn btn-outline-secondary mr-2" onclick="document.getElementById('training-data-file-input').click()">load data from file(s)</button>
         <button type="button" class="btn btn-primary mr-2" onclick="applyTrainingDataFromEditor()">set data</button>
         <button type="button" class="btn btn-secondary" onclick="cancelTrainingDataEditor()">cancel</button>
       </div>
     </div>
   </div>
+      <div id="data-save-overlay" class="weights-editor-overlay" style="display: none;">
+        <div class="weights-editor-dialog">
+          <div class="section-heading-with-help mb-2">
+            <h5 class="mb-0">save data via JSON</h5>
+            <button type="button" id="data-save-json-help-btn" class="btn btn-outline-secondary btn-sm heading-help-btn" aria-label="Data JSON format help">?</button>
+          </div>
+          <p class="text-muted mb-2">Save or copy data as JSON. Weights and project settings are not included.</p>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="data-select-specific">
+            <label class="form-check-label" for="data-select-specific">select specific samples</label>
+          </div>
+          <div id="data-selection-panel" hidden>
+            <div class="data-selection-controls">
+              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="selectDataForExport(true)">select all</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="selectDataForExport(false)">select none</button>
+              <span id="data-save-count"></span>
+            </div>
+            <div id="data-save-samples" class="data-save-samples" aria-label="Samples to export"></div>
+            <p class="text-muted small mt-2 mb-0">Grey samples are not included when saving or copying.</p>
+          </div>
+          <pre class="form-control weights-editor-input data-save-preview mt-2" id="data-save-preview" tabindex="0" aria-label="Data JSON preview"></pre>
+          <textarea class="form-control weights-editor-input mt-2" id="data-save-output" rows="12" readonly hidden aria-label="Selected data JSON for manual copying"></textarea>
+          <div id="data-save-error" class="text-danger small mt-2" role="status"></div>
+          <div class="d-flex justify-content-end flex-wrap mt-3">
+            <button type="button" class="btn btn-outline-secondary mr-2" onclick="saveDataToFile()">save data to file</button>
+            <button type="button" class="btn btn-primary mr-2" onclick="copyDataToClipboard()">copy to clipboard</button>
+            <button type="button" class="btn btn-secondary" onclick="closeSaveDataOverlay()">close</button>
+          </div>
+        </div>
+      </div>
+      <div id="data-combine-overlay" class="weights-editor-overlay" style="display: none;">
+        <div class="weights-editor-dialog">
+          <h5 class="mb-2">combine data</h5>
+          <p class="text-muted mb-2">The current data is included. Import one or more data or project JSON files; review the result before setting it.</p>
+          <div id="data-combine-info" class="data-import-info mb-2" role="status"></div>
+          <textarea class="form-control weights-editor-input" id="data-combine-output" rows="12" readonly aria-label="Combined data JSON"></textarea>
+          <div id="data-combine-error" class="text-danger small mt-2" role="alert"></div>
+          <div class="data-combine-actions mt-3">
+            <div class="data-combine-options">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="data-combine-include-duplicates">
+                <label class="form-check-label" for="data-combine-include-duplicates">include duplicates</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="data-combine-include-conflicts">
+                <label class="form-check-label" for="data-combine-include-conflicts">include conflicting targets when train/test assignments match</label>
+              </div>
+            </div>
+            <div class="data-combine-buttons">
+              <input id="data-combine-file-input" type="file" accept=".json,application/json" multiple hidden>
+              <button type="button" class="btn btn-outline-secondary mr-2" onclick="document.getElementById('data-combine-file-input').click()">import from file(s)</button>
+              <button type="button" class="btn btn-primary mr-2" onclick="applyCombinedData()">set data</button>
+              <button type="button" class="btn btn-secondary" onclick="closeCombineDataOverlay()">cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
   <div id="editable-pixel-editor-overlay" class="weights-editor-overlay" style="display: none;">
     <div class="weights-editor-dialog editable-pixel-editor-dialog">
       <h5 id="editable-pixel-overlay-title" class="mb-2">edit samples visually</h5>
@@ -1289,6 +1392,7 @@
           button.classList.toggle('is-active', active);
           button.setAttribute('aria-pressed', String(active));
         });
+        document.dispatchEvent(new Event('info-language-change'));
       };
 
       accordion.querySelectorAll('.info-section-toggle, .info-subsection-toggle').forEach((button) => {
@@ -1323,83 +1427,232 @@
     })();
   </script>
 <!-- INFO CONTENT END -->
-  <section id="id_tooltips">
-    <div class="tooltip" id="tt_project-selector-help">
-      <p>Choose one of the preconfigured example projects:</p>
-      <ul>
-        <li>basic: simple network with 3 inputs, 1 hidden layer with 3 neurons and 2 outputs</li>
-        <li>perceptron: basically just one (output) neuron with two inputs</li>
-        <li>XOR: simple 2x2x1 network that can learn the XOR task</li>
-        <li>2x2: simple 4x3x1 network, includes all 16 possible (discrete) input samples</li>
-        <li>3x3: simple 9x4x1 network, includes 4 of the 2^9 possible (discrete) input samples</li>
-        <li>4x4: simple 16x4x1 network, includes 4 of the 2^16 possible (discrete) input samples</li>
-        <li>5x5: simple 25x25x25 network, includes 4 of the 2^25 possible (discrete) input samples</li>
-        <li>smileys: 1600x11x1 network for deciding whether a smiley drawn on a 40x40 pixel grayscale canvas is happy or not. 11 examples are included, 5 of which are earmarked for testing only</li>
-        <li>MNIST-mini: 256x12x10 network for the task of recognizing handwritten digits from the MNIST dataset (16x16 pixels each). 1000 examples included, 20% of which are earmarked for testing only</li>
-        <li>quickdraw 5cat: 784-input project based on Google Quick, Draw! data (28x28 pixels) with 5 categories</li>
-      </ul>
-      All examples can be explored and modified. You can also save your own projects to a plain-text JSON format and load them later by pasting the JSON.
-    </div>
-    <div class="tooltip" id="tt_architecture-help">
-      <p>The network architecture can be configured here, for example:</p>
-      <ul>
-        <li>change input size and output size</li>
-        <li>determine the number of hidden layers</li>
-        <li>change neuron count of each hidden layer</li>
-      </ul>
-      <p>Large architectures with many neurons and layers can be slow to train and test. In this app some parameters, such as input size, output size and the number of hidden layers, are capped because larger values would break the visualisation.</p>
-    </div>
-    <div class="tooltip" id="tt_weights-help">
-      <p>The numerical values of all weights in the network can be inspected here. Values are automatically updated when they change, for example during training.</p>
-      <p>In the JSON structure, each layer is represented as one array with nested arrays for each downstream neuron.</p>
-      <p>Using the controls below, you can:</p>
-      <ul> 
-        <li>randomize weights: set all weights to random values</li>
-        <li>edit or load weights manually via JSON: modify the structure directly or paste in new values using the JSON format</li>
-        <li>save weights via JSON: export the current weights to a JSON file.</li>
-      </ul>
-
-      <p>When working with JSON, it is important to keep architecture, data and weights consistent to avoid shape errors.</p>
-    </div>
-    <div class="tooltip" id="tt_data-help">
-      <p>Manage the samples that feed the network. You can:</p>
-      <ul>
-        <li>
-          edit samples directly in the table view or visual editor<br>
-          <span>(e.g. set input values, target values, target labels, and earmark samples for either training or testing)</span>
-        </li>
-        <li>load or edit data via JSON<br>
-          <span>In JSON form, each sample is stored as one entry with input values, target values and a train/test flag. You can edit the structure directly or use the table and visual editor for convenience.</span>
-        </li>
-
-      </ul>
-      
-    </div>
-    <div class="tooltip" id="tt_training-help">
-      <p>Train the model with the configured data and settings.</p>
-      <ul>
-        <li>train the current sample or one full epoch</li>
-        <li>run long training with live progress</li>
-        <li>stop, continue or reset training at any time</li>
-      </ul>
-    </div>
-    <div class="tooltip" id="tt_testing-help">
-      <p>Evaluate how well the model predicts outputs.</p>
-      <ul>
-        <li>test on train data or test-only data</li>
-        <li>sort by index, error or predicted confidence</li>
-        <li>inspect hidden activations for deeper analysis</li>
-      </ul>
-    </div>
-    <div class="tooltip" id="tt_visualisation-help">
-      <p>This canvas visualizes the current neural network state.</p>
-      <ul>
-        <li>node values and connection weights update live</li>
-        <li>the selected sample input is shown directly in the input controls</li>
-        <li>training changes can be observed step by step</li>
-      </ul>
-    </div>
+<!-- TOOLTIP CONTENT START -->
+  <section id="id_tooltips" hidden>
+<div class="tooltip" id="tt-project-json-help-en">
+  <p>JSON is plain text with fixed rules: field names are in double quotes, curly braces <code>{ }</code> group fields, and square brackets <code>[ ]</code> form lists. Commas and colons must stay in place.</p>
+  <p>Project structure (the placeholders are not valid JSON):</p>
+  <pre class="json-format-example">{
+  "projectType": name,
+  "architecture": {
+    "inputSize": count, "hiddenSizes": [counts],
+    "outputSize": count
+  },
+  "learning": { "rate": number, "momentum": number, "epochs": count },
+  "data": { ... }, "weights": [ ... ]
+}</pre>
+  <p><code>data</code> and <code>weights</code> have their own structures; see the help for data and weights. Architecture, data and weights must match.</p>
+</div>
+<div class="tooltip" id="tt-weights-json-help-en">
+  <p>JSON is plain text: square brackets <code>[ ]</code> form lists and commas separate their elements. Each layer transition has a list containing one list per destination neuron, with its incoming weights followed by its bias weight.</p>
+  <p>Example with four inputs, two hidden neurons and one output (placeholders instead of numbers):</p>
+  <pre class="json-format-example">[
+  [
+    [i1→h1, i2→h1, i3→h1, i4→h1, bias→h1],
+    [i1→h2, i2→h2, i3→h2, i4→h2, bias→h2]
+  ],
+  [
+    [h1→o1, h2→o1, bias→o1]
+  ]
+]</pre>
+  <p>The placeholders are only for illustration and are not valid JSON: use numbers instead. The number and order of weights must match the architecture.</p>
+</div>
+<div class="tooltip" id="tt-data-json-help-en">
+  <p>JSON is plain text with fixed brackets and commas. Field names such as <code>"samples"</code> and <code>"targetLabels"</code> use double quotes; square brackets form lists.</p>
+  <p>Example with two inputs and one target:</p>
+  <pre class="json-format-example">{
+  "samples": [
+    [[0, 1], [1], [true]],
+    [[1, 0], [0], [false]]
+  ],
+  "targetLabels": ["yes"]
+}</pre>
+  <p>Each sample contains input values, target values, and <code>[true]</code> for training or <code>[false]</code> for testing. The number of values must match the architecture; optional target labels must match the number of targets.</p>
+</div>
+<div class="tooltip" id="tt_project-selector-help-en">
+  <p>Choose one of the preconfigured example projects:</p>
+  <ul>
+    <li>basic: simple network with 3 inputs, 1 hidden layer with 3 neurons and 2 outputs</li>
+    <li>perceptron: basically just one (output) neuron with two inputs</li>
+    <li>XOR: simple 2x2x1 network that can learn the XOR task</li>
+    <li>2x2: simple 4x3x1 network, includes all 16 possible (discrete) input samples</li>
+    <li>3x3: simple 9x4x1 network, includes 4 of the 2^9 possible (discrete) input samples</li>
+    <li>4x4: simple 16x4x1 network, includes 4 of the 2^16 possible (discrete) input samples</li>
+    <li>5x5: simple 25x25x25 network, includes 4 of the 2^25 possible (discrete) input samples</li>
+    <li>smileys: 1600x11x1 network for deciding whether a smiley drawn on a 40x40 pixel grayscale canvas is happy or not. 11 examples are included, 5 of which are earmarked for testing only</li>
+    <li>MNIST-mini: 256x12x10 network for the task of recognizing handwritten digits from the MNIST dataset (16x16 pixels each). 1000 examples included, 20% of which are earmarked for testing only</li>
+    <li>quickdraw 5cat: 784-input project based on Google Quick, Draw! data (28x28 pixels) with 5 categories</li>
+  </ul>
+  All examples can be explored and modified. You can also save your own projects to a plain-text JSON format and load them later by pasting the JSON.
+</div>
+<div class="tooltip" id="tt_architecture-help-en">
+  <p>The network architecture can be configured here, for example:</p>
+  <ul>
+    <li>change input size and output size</li>
+    <li>determine the number of hidden layers</li>
+    <li>change neuron count of each hidden layer</li>
+  </ul>
+  <p>Large architectures with many neurons and layers can be slow to train and test. In this app some parameters, such as input size, output size and the number of hidden layers, are capped because larger values would break the visualisation.</p>
+</div>
+<div class="tooltip" id="tt_weights-help-en">
+  <p>The numerical values of all weights in the network can be inspected here. Values are automatically updated when they change, for example during training.</p>
+  <p>In the JSON structure, each layer is represented as one array with nested arrays for each downstream neuron.</p>
+  <p>Using the controls below, you can:</p>
+  <ul>
+    <li>randomize weights: set all weights to random values</li>
+    <li>edit or load weights via JSON: modify, paste or load weights from a file</li>
+    <li>save weights via JSON: export the current weights to a JSON file.</li>
+  </ul>
+  <p>When working with JSON, it is important to keep architecture, data and weights consistent to avoid shape errors.</p>
+</div>
+<div class="tooltip" id="tt_data-help-en">
+  <p>Manage the samples that feed the network. You can:</p>
+  <ul>
+    <li>edit samples directly in the table view or visual editor<br>
+      <span>(e.g. set input values, target values, target labels, and earmark samples for either training or testing)</span></li>
+    <li>edit or load data via JSON<br>
+      <span>In JSON form, each sample is stored as one entry with input values, target values and a train/test flag. You can edit the structure directly or use the table and visual editor for convenience.</span></li>
+    <li>save data via JSON: choose samples and save or copy them for sharing</li>
+    <li>combine data: preview and check multiple files together with the current data before applying them</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_training-help-en">
+  <p>Train the model with the configured data and settings.</p>
+  <ul>
+    <li>train the current sample or one full epoch</li>
+    <li>run long training with live progress</li>
+    <li>stop, continue or reset training at any time</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_testing-help-en">
+  <p>Evaluate how well the model predicts outputs.</p>
+  <ul>
+    <li>test on train data or test-only data</li>
+    <li>sort by index, error or predicted confidence</li>
+    <li>inspect hidden activations for deeper analysis</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_visualisation-help-en">
+  <p>This canvas visualizes the current neural network state.</p>
+  <ul>
+    <li>node values and connection weights update live</li>
+    <li>the selected sample input is shown directly in the input controls</li>
+    <li>training changes can be observed step by step</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt-project-json-help-de">
+  <p>JSON ist einfacher Text mit festen Regeln: Feldnamen stehen in doppelten Anführungszeichen, geschweifte Klammern <code>{ }</code> fassen Felder zusammen, eckige Klammern <code>[ ]</code> bilden Listen. Kommas und Doppelpunkte müssen erhalten bleiben.</p>
+  <p>Aufbau eines Projekts (die Platzhalter sind kein gültiges JSON):</p>
+  <pre class="json-format-example">{
+  "projectType": Name,
+  "architecture": {
+    "inputSize": Anzahl, "hiddenSizes": [Anzahlen],
+    "outputSize": Anzahl
+  },
+  "learning": { "rate": Zahl, "momentum": Zahl, "epochs": Anzahl },
+  "data": { ... }, "weights": [ ... ]
+}</pre>
+  <p><code>data</code> und <code>weights</code> haben eigene Strukturen; siehe die Hilfen bei Daten und Gewichten. Architektur, Daten und Gewichte müssen zusammenpassen.</p>
+</div>
+<div class="tooltip" id="tt-weights-json-help-de">
+  <p>JSON ist einfacher Text: Eckige Klammern <code>[ ]</code> bilden Listen, Kommas trennen deren Elemente. Pro Schichtübergang gibt es eine Liste; darin steht pro Zielneuron eine Liste seiner eingehenden Gewichte, zuletzt das Bias-Gewicht.</p>
+  <p>Beispiel mit vier Inputs, zwei Hidden-Neuronen und einem Output (Platzhalter statt Zahlen):</p>
+  <pre class="json-format-example">[
+  [
+    [i1→h1, i2→h1, i3→h1, i4→h1, bias→h1],
+    [i1→h2, i2→h2, i3→h2, i4→h2, bias→h2]
+  ],
+  [
+    [h1→o1, h2→o1, bias→o1]
+  ]
+]</pre>
+  <p>Die Platzhalter dienen nur zur Erklärung und sind kein gültiges JSON: Im Text müssen Zahlen stehen. Anzahl und Reihenfolge der Gewichte müssen zur Architektur passen.</p>
+</div>
+<div class="tooltip" id="tt-data-json-help-de">
+  <p>JSON ist einfacher Text mit festen Klammern und Kommas. Feldnamen wie <code>"samples"</code> und <code>"targetLabels"</code> stehen in doppelten Anführungszeichen; eckige Klammern bilden Listen.</p>
+  <p>Beispiel mit zwei Inputs und einem Target:</p>
+  <pre class="json-format-example">{
+  "samples": [
+    [[0, 1], [1], [true]],
+    [[1, 0], [0], [false]]
+  ],
+  "targetLabels": ["ja"]
+}</pre>
+  <p>Jedes Sample enthält Inputwerte, Targetwerte und <code>[true]</code> für Training bzw. <code>[false]</code> für Test. Die Anzahl der Werte muss zur Architektur passen; optionale Target-Labels müssen zur Anzahl Targets passen.</p>
+</div>
+<div class="tooltip" id="tt_project-selector-help-de">
+  <p>Wähle eines der vorkonfigurierten Beispielprojekte:</p>
+  <ul>
+    <li>basic: einfaches Netz mit 3 Inputs, einer Hidden-Schicht mit 3 Neuronen und 2 Outputs</li>
+    <li>perceptron: im Wesentlichen ein einzelnes Output-Neuron mit zwei Inputs</li>
+    <li>XOR: einfaches 2x2x1-Netz, das die XOR-Aufgabe lernen kann</li>
+    <li>2x2: einfaches 4x3x1-Netz mit allen 16 möglichen (diskreten) Input-Samples</li>
+    <li>3x3: einfaches 9x4x1-Netz mit 4 der 2^9 möglichen (diskreten) Input-Samples</li>
+    <li>4x4: einfaches 16x4x1-Netz mit 4 der 2^16 möglichen (diskreten) Input-Samples</li>
+    <li>5x5: einfaches 25x25x25-Netz mit 4 der 2^25 möglichen (diskreten) Input-Samples</li>
+    <li>smileys: 1600x11x1-Netz, das entscheidet, ob ein auf einer 40x40-Pixel-Graustufenfläche gezeichneter Smiley glücklich ist. 11 Beispiele sind enthalten, 5 davon nur zum Testen</li>
+    <li>MNIST-mini: 256x12x10-Netz zur Erkennung handgeschriebener Ziffern aus dem MNIST-Datensatz (je 16x16 Pixel). 1000 Beispiele sind enthalten, 20 % davon nur zum Testen</li>
+    <li>quickdraw 5cat: Projekt mit 784 Inputs und 5 Kategorien, basierend auf Daten von Google Quick, Draw! (28x28 Pixel)</li>
+  </ul>
+  Alle Beispiele können untersucht und verändert werden. Eigene Projekte lassen sich auch als JSON-Text speichern und später durch Einfügen des JSON wieder laden.
+</div>
+<div class="tooltip" id="tt_architecture-help-de">
+  <p>Hier lässt sich die Netzwerkarchitektur konfigurieren, zum Beispiel:</p>
+  <ul>
+    <li>Anzahl Inputs und Outputs ändern</li>
+    <li>Anzahl Hidden-Schichten festlegen</li>
+    <li>Anzahl Neuronen jeder Hidden-Schicht ändern</li>
+  </ul>
+  <p>Grosse Architekturen mit vielen Neuronen und Schichten können langsam zu trainieren und zu testen sein. Einige Parameter, etwa die Anzahl Inputs, Outputs und Hidden-Schichten, sind begrenzt, weil grössere Werte die Visualisierung überfordern würden.</p>
+</div>
+<div class="tooltip" id="tt_weights-help-de">
+  <p>Hier lassen sich die Zahlenwerte aller Gewichte im Netz ansehen. Sie werden bei Änderungen automatisch aktualisiert, zum Beispiel während des Trainings.</p>
+  <p>In der JSON-Struktur wird jeder Schichtübergang als Liste mit einer weiteren Liste pro Zielneuron dargestellt.</p>
+  <p>Mit den Bedienelementen unten kannst du:</p>
+  <ul>
+    <li>random weights: alle Gewichte auf Zufallswerte setzen</li>
+    <li>edit or load weights via JSON: Gewichte ändern, einfügen oder aus einer Datei laden</li>
+    <li>save weights via JSON: die aktuellen Gewichte als JSON-Datei exportieren</li>
+  </ul>
+  <p>Bei JSON müssen Architektur, Daten und Gewichte zusammenpassen, damit keine Fehler durch unterschiedliche Dimensionen entstehen.</p>
+</div>
+<div class="tooltip" id="tt_data-help-de">
+  <p>Hier verwaltest du die Samples für das Netz. Du kannst:</p>
+  <ul>
+    <li>Samples direkt in der Tabelle oder im visuellen Editor bearbeiten<br>
+      <span>(z. B. Inputwerte, Targetwerte und Target-Labels festlegen und Samples dem Training oder Test zuordnen)</span></li>
+    <li>edit or load data via JSON: Daten bearbeiten oder laden<br>
+      <span>Im JSON ist jedes Sample ein Eintrag mit Inputwerten, Targetwerten und einer Train/Test-Zuordnung. Du kannst die Struktur direkt bearbeiten oder die Tabelle und den visuellen Editor nutzen.</span></li>
+    <li>save data via JSON: Samples auswählen und zum Teilen speichern oder kopieren</li>
+    <li>combine data: mehrere Dateien zusammen mit den aktuellen Daten prüfen, bevor du sie übernimmst</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_training-help-de">
+  <p>Trainiere das Modell mit den eingestellten Daten und Parametern.</p>
+  <ul>
+    <li>das aktuelle Sample oder eine ganze Epoche trainieren</li>
+    <li>längeres Training mit laufender Fortschrittsanzeige durchführen</li>
+    <li>das Training jederzeit stoppen, fortsetzen oder zurücksetzen</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_testing-help-de">
+  <p>Prüfe, wie gut das Modell Outputs vorhersagt.</p>
+  <ul>
+    <li>mit Trainingsdaten oder reinen Testdaten testen</li>
+    <li>nach Index, Fehler oder Vorhersagesicherheit sortieren</li>
+    <li>Aktivierungen der Hidden-Schichten genauer untersuchen</li>
+  </ul>
+</div>
+<div class="tooltip" id="tt_visualisation-help-de">
+  <p>Diese Darstellung zeigt den aktuellen Zustand des neuronalen Netzes.</p>
+  <ul>
+    <li>Neuronwerte und Verbindungsgewichte werden laufend aktualisiert</li>
+    <li>der Input des gewählten Samples wird direkt in den Input-Bedienelementen angezeigt</li>
+    <li>Veränderungen beim Training lassen sich Schritt für Schritt beobachten</li>
+  </ul>
+</div>
   </section>
+<!-- TOOLTIP CONTENT END -->
   <div id="project-loading-overlay" class="project-loading-overlay" style="display: none;">
     <div class="project-loading-dialog">
       <div class="project-loading-spinner"></div>

@@ -59,6 +59,17 @@ nicht automatisch vollständige Offline-Verfügbarkeit oder externe Request-Frei
 - Inspect-Ansichten für Aktivierungen, PCA in 2D/3D und Nachbarschaftsanalysen.
 - Trainingsgraph sowie Kopieren von Ergebnisansichten als Screenshot.
 - Laden und Speichern von Projekten über JSON.
+- Projekte, Gewichte und Daten als JSON-Datei laden bzw. speichern oder
+  kopieren. Für Daten können einzelne Samples zum Teilen ausgewählt werden.
+- Vollständige kleine Projekte lassen sich über einen Link teilen; bei grossen
+  Projekten ist stattdessen der JSON-Dateiexport zu verwenden.
+- «combine data» führt mehrere Daten- oder Projektdateien mit den aktuellen
+  Daten in einer Vorschau zusammen. Dimensionen, Werte und Target-Labels
+  werden geprüft; Duplikate werden standardmässig ausgeschlossen und können
+  bei gleicher Train/Test-Zuordnung eingeschlossen werden. Train/Test-Konflikte
+  werden gemeldet und nicht erneut übernommen. Widersprüchliche Targets können bei gleicher
+  Train/Test-Zuordnung ausdrücklich eingeschlossen werden. Erst «set data»
+  übernimmt die Vorschau; Architektur und Gewichte bleiben erhalten.
 
 Wichtige Begriffsdefinitionen müssen in App, Infotext, Screenshots und Aufgaben
 konsistent bleiben:
@@ -97,6 +108,25 @@ Das mitgelieferte Projekt enthält bereits trainierte Gewichte.
 Das erste Blatt heisst **«Erkennt ein Netz ein Lächeln?»**. Es führt durch
 Oberfläche, Daten, Netzwerkverarbeitung, Training, Performance und Generalisierung.
 Es ist auf ungefähr 90 Minuten und die 11./12. Klasse ausgelegt.
+
+Dieser Projektkontext hält die gemeinsamen Grundlagen von App und Arbeitsblättern
+fest. Die didaktische Reihenplanung und die Detailentwürfe einzelner Blätter
+liegen unter worksheets/:
+
+- [worksheets/arbeitsplanung.md](worksheets/arbeitsplanung.md): Überblick über
+  die Reihe, Leitfragen und offene übergreifende Entscheidungen.
+- [worksheets/ab_perceptron/entwurf.md](worksheets/ab_perceptron/entwurf.md):
+  Arbeitsstand des zweiten Blatts zu Gewichten, Bias und Aktivierung.
+- [worksheets/ab_smileys/AB1_NNPlayground_Smileys_v9_L.docx](worksheets/ab_smileys/AB1_NNPlayground_Smileys_v9_L.docx):
+  frühere Word-Vorlage für das erste Blatt; eine Markdown-Fassung ist dafür
+  vorerst nicht vorgesehen.
+
+Für neue Blätter wird der Markdown-Entwurf als Inhaltsfassung gepflegt;
+content.mjs ist die technische Quelle des Online-Blatts. Nach der Umsetzung
+werden inhaltliche Änderungen in beiden Fassungen abgestimmt. Das generierte
+HTML wird nicht von Hand bearbeitet. Langfristig kann geprüft werden, ob sich
+DOCX-Fassungen aus den Online-Arbeitsblättern erzeugen lassen; das ist derzeit
+ein optionales Vorhaben, keine bestehende Funktion.
 
 | Datei/Ordner | Aufgabe |
 | --- | --- |
@@ -193,6 +223,13 @@ sind die Quellen der zweisprachigen App-Erklärungen.
 [scripts/build-infotext.mjs](scripts/build-infotext.mjs) erzeugt daraus den
 markierten Infotext-Bereich in index.html. Die Überschriften-IDs und ihre
 Struktur müssen zwischen den Sprachversionen übereinstimmen.
+
+[tooltiptext_de.html](tooltiptext_de.html) und
+[tooltiptext_en.html](tooltiptext_en.html) enthalten die Hilfetexte der
+Fragezeichen. Derselbe Build-Schritt bindet beide Sprachversionen in
+index.html ein; ihre Tooltip-IDs müssen übereinstimmen. Die Sprachauswahl der
+Infotexte steuert auch die Tooltips. Nach Änderungen an diesen Quelldateien
+`npm run build` ausführen.
 
 Der Arbeitsblatt-Generator liest Glossareinträge und Auszüge aus
 infotext_de.html. Änderungen an Abschnitts-IDs oder Glossarbegriffen müssen
