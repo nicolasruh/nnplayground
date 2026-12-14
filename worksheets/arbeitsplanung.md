@@ -7,9 +7,11 @@
 
 Diese Planung wurde als Ausgangspunkt in das Projekt übernommen. Das
 bestehende AB 1 ist auf ca. 90 Minuten ausgelegt; die Angabe von ca. 45 Minuten
-ist der grundsätzliche Richtwert für die weiteren Blätter. AB 2 liegt bisher
-als [Entwurf](ab_perceptron/entwurf.md) vor; eine Online-Fassung ist noch nicht
-umgesetzt. Gemeinsamer Projektkontext und technische Grundlagen stehen in
+ist der grundsätzliche Richtwert für die weiteren Blätter. AB 1 und AB 2 sind
+als Online-Versionen veröffentlicht. Beide haben
+Inhaltsfassungen für [Smileys](ab_smileys/AB1_smileys.md) und
+[Gewichte](ab_perceptron/AB2_perceptron.md); der Zeitbedarf von AB 2 ist noch
+nicht im Unterricht erprobt. Gemeinsamer Projektkontext und technische Grundlagen stehen in
 [context.md](../context.md), Hinweise zur Umsetzung in [README.md](README.md).
 
 ## Didaktischer roter Faden
@@ -18,7 +20,21 @@ Die Reihe soll nicht primär nach Fachbegriffen gegliedert werden, sondern nach 
 
 > **Erleben → Gewichte verstehen → Lernen verstehen → Architekturgrenzen → Testen → Generalisieren → reale Daten → eigener Transfer**
 
-Als Kern sind derzeit sieben Arbeitsblätter vorgesehen. AB 8 und AB 9 dienen eher der Übertragung, Vertiefung oder Projektarbeit.
+Die Nummerierung bezeichnet nur eine tentative Reihenfolge für umfangreichere
+Kurse. Jedes Blatt soll unabhängig bearbeitet werden können; Verweise auf
+andere Blätter sind ergänzend und nennen neben einer allfälligen Nummer auch
+deren Thema oder Titel. Ähnliche Anforderungen und Aufgabentypen werden
+möglichst einheitlich umgesetzt.
+
+AB 1 bietet einen allgemeinen Einstieg anhand einer bereits komplexeren
+Beispielaufgabe. AB 2–4 vertiefen optional einzelne Mechanismen anhand sehr
+einfacher Aufgaben. AB 5 und AB 6 sind zentral für das Verständnis der
+andersartigen Informationsverarbeitung in neuronalen Netzen; anschliessend
+folgt ein freieres Erkunden anhand grösserer Aufgaben.
+
+Die ersten Schritte sind jeweils ausführlich erklärt und eng geführt. Später
+steigen Tempo und Abstraktion; optionale Aufgaben ermöglichen Vertiefung.
+Auch langsamere Lernende sollen die wesentlichen Kernpunkte geführt erreichen.
 
 ---
 
@@ -45,6 +61,8 @@ Als Kern sind derzeit sieben Arbeitsblätter vorgesehen. AB 8 und AB 9 dienen eh
 
 ### AB 2 – Gewichte: Wie entsteht eine Entscheidung?
 
+**Status:** Erste Online-Version; Pflichtteil auf ca. 45 Minuten angelegt, mit optionalen Vertiefungen. Erprobung und allfällige Anpassung stehen noch aus.
+
 **Leitproblem:** Können wir die Entscheidung eines sehr kleinen Netzes selbst durch passende Gewichte „programmieren“?
 
 **Kern:**
@@ -61,7 +79,7 @@ Als Kern sind derzeit sieben Arbeitsblätter vorgesehen. AB 8 und AB 9 dienen eh
 **Offene Punkte:**
 
 - Welche Aktivierungsfunktion und welche Output-Schwelle sind für die Erklärung am klarsten?
-- Soll der Bias bereits explizit eingeführt werden?
+- Wie wird das Gewicht der Verbindung vom Bias-Knoten besonders verständlich eingeführt?
 - Nur AND und OR oder zusätzlich NOT beziehungsweise einfache geometrische Klassifikation?
 
 ---
@@ -237,7 +255,7 @@ Als Kern sind derzeit sieben Arbeitsblätter vorgesehen. AB 8 und AB 9 dienen eh
 
 1. **Umfang der Reihe:** Bleibt es bei sieben obligatorischen Arbeitsblättern plus MNIST und Projekt, oder sollen AB 6 und AB 7 zusammengelegt werden?
 2. **Rolle von AB 2 und AB 3:** Zwei getrennte Lektionen für Gewichte und Training oder ein längeres Doppel-Arbeitsblatt?
-3. **Bias-Term:** Wann und wie wird er eingeführt?
+3. **Bias-Knoten:** Wie wird er eingeführt und vom Bias als systematischer Verzerrung unterschieden?
 4. **Mathematische Tiefe:** Welche Inhalte gehören in den Pflichtteil, welche in Erweiterungsboxen?
 5. **Begrifflichkeit:** Welche englischen App-Begriffe werden konsequent verwendet und welche deutschen Erklärungen jeweils ergänzt?
 6. **Default-Projekte:** Welche Projekte und Startwerte müssen in der App stabil festgelegt werden, bevor die nächsten Arbeitsblätter entstehen?

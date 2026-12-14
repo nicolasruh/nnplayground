@@ -36,9 +36,10 @@
     "info": "hidden-layers"
   },
   "bias": {
-    "label": "bias-Neuron",
-    "short": "Ein zusätzliches Neuron mit konstantem Wert 1. Es hat eigene weights und verschiebt die Schwelle, ab der ein Neuron aktiv wird.",
-    "info": "bias-nodes"
+    "label": "Bias-Knoten",
+    "short": "Ein zusätzlicher Knoten mit dem festen Wert 1. Das weight seiner Verbindung zu einem Neuron verschiebt dessen gewichtete Summe und damit die Entscheidungsschwelle.",
+    "info": "bias-nodes",
+    "para": 2
   },
   "activation": {
     "label": "activation (Aktivierung)",

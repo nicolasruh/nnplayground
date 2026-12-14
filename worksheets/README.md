@@ -5,21 +5,31 @@ Standalone-Arbeitsblätter zur NNPlayground-App. Reines HTML/CSS/JS, kein Server
 ```
 worksheets/
   arbeitsplanung.md    didaktischer Überblick über die Unterrichtsreihe
+  prozess_ueberarbeitung.md  Zusammenarbeit und Überarbeitung der Inhaltsfassungen
   shared/
     worksheet.css      gemeinsames Layout aller Arbeitsblätter
     worksheet.js       gemeinsames Verhalten (Speichern, Screenshots, Navigation, Musterlösungen, Export)
     glossary.json      Fachbegriffe (Kurzdefinition + Verweis auf den Infotext der App)
   ab_smileys/
+    AB1_smileys.md     didaktische Inhaltsfassung für AB 1
     content.mjs        Inhalt des Arbeitsblatts (hier schreibst du)
     img/               Abbildungen und Musterlösungs-Screenshots
     index.html         GENERIERT, nicht von Hand ändern
     AB1_NNPlayground_Smileys_v9_L.docx  frühere Word-Vorlage
   ab_perceptron/
-    entwurf.md         didaktischer Entwurf für AB 2
+    AB2_perceptron.md  didaktische Inhaltsfassung für AB 2
+    content.mjs        Online-Inhalt von AB 2
+    img/               Abbildungen für AB 2
+    index.html         GENERIERT, nicht von Hand ändern
 scripts/build-worksheets.mjs
 ```
 
 Build: `npm run build:worksheets` (läuft auch bei `npm run build` mit). Lokal ansehen: `npm start` und `http://localhost:8080/worksheets/ab_smileys/`. Das Deployment nach GitHub Pages kopiert den Ordner `worksheets/` mit.
+
+Das interaktive Sigmoid-Schaubild von AB 2 benötigt zusätzlich das
+Webpack-Bundle `dist/sigmoid-worksheet.js`. Bei Änderungen am Schaubild oder
+nach einem frischen Klonen deshalb `npm run build` ausführen; der reine
+Arbeitsblatt-Build erzeugt dieses Bundle nicht.
 
 ## Planung und Inhaltsquellen
 
@@ -29,11 +39,14 @@ Für neue Blätter liegt der didaktische Markdown-Entwurf im jeweiligen
 Blattordner. Sobald ein Blatt online umgesetzt ist, wird der Entwurf bei
 inhaltlichen Änderungen zusammen mit der technischen Quelle `content.mjs`
 nachgeführt. Das generierte `index.html` wird nicht von Hand bearbeitet.
+Der [Überarbeitungsprozess](prozess_ueberarbeitung.md) beschreibt
+Systemhinweise und Kommentare direkt in diesen Inhaltsfassungen.
 
-AB 2 liegt derzeit nur als [Entwurf](ab_perceptron/entwurf.md) vor und wird
-noch nicht gebaut. Für AB 1 bleibt die Word-Vorlage erhalten; eine
-Markdown-Fassung ist vorerst nicht nötig. Ob DOCX-Fassungen künftig aus den
-Online-Blättern generiert werden können, ist eine offene spätere Option.
+AB 1 und AB 2 liegen als Inhaltsfassungen für [Smileys](ab_smileys/AB1_smileys.md)
+und [Gewichte](ab_perceptron/AB2_perceptron.md) vor. Beide sind auch als
+Online-Versionen veröffentlicht. Für AB 1 bleibt die frühere Word-Vorlage
+erhalten. Später könnten DOCX-Fassungen aus den Online-Blättern unter Einbezug
+ihrer Formatvorlagen erzeugt werden; dies ist noch nicht umgesetzt.
 
 Der gesamte Ordner `worksheets/` wird bei GitHub Pages und im Docker-Image
 ausgeliefert. Dazu gehören auch Planungsdateien, Entwürfe und die Word-Vorlage;
@@ -54,6 +67,9 @@ sie sind somit öffentlich erreichbar.
 - Aufgaben- und Abbildungsnummern werden automatisch vergeben. Alle `id`s müssen im ganzen Blatt eindeutig sein und sind die Schlüssel der gespeicherten Antworten. Nach dem Einsatz also nicht umbenennen.
 
 Markup in Texten: `**fett**`, `*kursiv*`, `[[term]]` oder `[[term|Anzeigetext]]` (Glossar-Popover, pro Kapitel nur beim ersten Vorkommen; `[[!term]]` erzwingt es), `{{ref:task-id}}` → «Aufgabe 7», `{{fig:figure-id}}` → «Abb. 3», `[Text](app:#anker)` → Link in die App. Leerzeile = neuer Absatz, Zeilen mit `- ` = Liste.
+
+Mit `sigmoidExplorer: true` und `[Sigmoid-Schaubild](sigmoid:)` kann ein Blatt
+das interaktive Sigmoid-Schaubild direkt in einem Dialog anbieten.
 
 ### Fragen (`questions`)
 

@@ -109,14 +109,14 @@ export default {
               fields: [line('Layer sizes; input / hidden / output:')],
               check: { type: 'numbers', values: [1600, 11, 1], ordered: true, hint: 'Schau im Bereich network architecture nach: Input size, Hidden layer size, Output size.' },
               solution: {
-                text: 'Das Netz besitzt 1600 input-Neuronen, 11 Neuronen im hidden layer und 1 output-Neuron. Zusätzlich gibt es nach der input- und der hidden-Schicht je ein [[!bias]]-Neuron. In der Anzeige steht daher: 1600 + 1 / 11 + 1 / 1.',
+                text: 'Das Netz besitzt 1600 input-Neuronen, 11 Neuronen im hidden layer und 1 output-Neuron. Zusätzlich gibt es nach der input- und der hidden-Schicht je einen [[!bias]]. In der Anzeige steht daher: 1600 + 1 / 11 + 1 / 1.',
               },
             },
             {
               id: 'q-anzahl-weights',
               prompt: 'Wie viele Gewichte ([[weights]]) hat dieses Netz?',
               fields: [area('Anzahl Gewichte (inkl. Rechnung):', 2)],
-              check: { type: 'numbers', values: [17623], hint: 'Jedes Neuron hat ein weight zu jedem Neuron der vorigen Schicht, dazu eines vom bias-Neuron. Rechne beide Schichtübergänge und addiere.' },
+              check: { type: 'numbers', values: [17623], hint: 'Jedes Neuron hat ein weight zu jedem Neuron der vorigen Schicht, dazu eines vom Bias-Knoten. Rechne beide Schichtübergänge und addiere.' },
               solution: {
                 text: P(
                   'Zwischen input layer und hidden layer liegen (1600 + 1) × 11 = 17 611 weights.',

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 280" role="img" aria-labelledby="title desc">
+  <title id="title">Perceptron mit zwei Inputs und Bias-Knoten</title>
+  <desc id="desc">Die Inputs A und B und ein Bias-Knoten mit festem Wert 1 sind mit dem Output-Neuron verbunden. Die weights sind 0, minus 4 und plus 2.</desc>
+  <rect width="650" height="280" rx="8" fill="#fff"/>
+  <g stroke-width="3" fill="none">
+    <path d="M148 70L420 140" stroke="#9199a4"/>
+    <path d="M148 140H420" stroke="#bd4141"/>
+    <path d="M148 210L420 140" stroke="#2164cd"/>
+  </g>
+  <g font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">
+    <text x="275" y="82" fill="#606975">0</text>
+    <text x="275" y="132" fill="#a02f2f">−4</text>
+    <text x="275" y="216" fill="#2164cd">+2</text>
+  </g>
+  <g stroke="#2e282a" stroke-width="2">
+    <circle cx="120" cy="70" r="28" fill="#eaf1ff"/>
+    <circle cx="120" cy="140" r="28" fill="#eaf1ff"/>
+    <circle cx="120" cy="210" r="28" fill="#dedede"/>
+    <circle cx="450" cy="140" r="30" fill="#d7e5ff"/>
+  </g>
+  <g fill="#253247" font-family="sans-serif" font-size="16" text-anchor="middle">
+    <text x="120" y="76">A</text><text x="120" y="146">B</text><text x="120" y="216">1</text>
+    <text x="450" y="146">σ(z)</text>
+    <text x="120" y="28">inputs</text><text x="120" y="262">Bias-Knoten</text>
+    <text x="450" y="98">output</text>
+    <text x="540" y="146">= sigmoid(z)</text>
+  </g>
+</svg>

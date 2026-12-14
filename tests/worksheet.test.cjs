@@ -60,6 +60,51 @@ function importBackup(window, payload) {
   fileInput.dispatchEvent(new window.Event('change', { bubbles: true }));
 }
 
+test('worksheet glossary distinguishes bias nodes from model bias', () => {
+  for (const name of ['ab_smileys', 'ab_perceptron']) {
+    const markup = fs.readFileSync(`worksheets/${name}/index.html`, 'utf8');
+    const dom = new JSDOM(markup);
+    const entry = JSON.parse(dom.window.document.querySelector('#ws-glossary').textContent).bias;
+    assert.equal(entry.label, 'Bias-Knoten');
+    assert.match(entry.short, /festen Wert 1/);
+    assert.match(entry.excerpt, /nicht mit.*Bias/);
+    assert.doesNotMatch(dom.window.document.body.textContent, /Bias-Knoten-Neuron/);
+    dom.window.close();
+  }
+});
+
+test('AB Gewichte opens its sigmoid graph in place and follows pointer and keyboard input', () => {
+  const content = fs.readFileSync('worksheets/ab_perceptron/index.html', 'utf8');
+  const dom = new JSDOM(content, { url: 'http://example.test/worksheets/ab_perceptron/', runScripts: 'outside-only' });
+  const { window } = dom;
+  const doc = window.document;
+  const dialog = doc.querySelector('#ws-sigmoid-dialog');
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; };
+  window.eval(fs.readFileSync('dist/sigmoid-worksheet.js', 'utf8'));
+
+  assert.equal(doc.querySelectorAll('#t-sigmoid [data-ws-tool="sigmoid"]').length, 0);
+  const buttons = doc.querySelectorAll('[data-ws-tool="sigmoid"]');
+  assert.equal(buttons.length, 4);
+  buttons[2].click();
+  assert.equal(dialog.open, true);
+  const graph = doc.querySelector('#ws-sigmoid-graph');
+  graph.getBoundingClientRect = () => ({ left: 0, width: 560 });
+  graph.dispatchEvent(new window.MouseEvent('pointermove', { clientX: 220 }));
+  assert.equal(doc.querySelector('#ws-sigmoid-z').value, '-2');
+  assert.equal(doc.querySelector('#ws-sigmoid-point').getAttribute('cx'), '220');
+  assert.ok(Math.abs(Number(doc.querySelector('#ws-sigmoid-point').getAttribute('cy')) - 231.39) < 0.02);
+  assert.match(doc.querySelector('#ws-sigmoid-guides').getAttribute('d'), /H60$/);
+  const slider = doc.querySelector('#ws-sigmoid-z');
+  slider.value = '2';
+  slider.dispatchEvent(new window.Event('input'));
+  assert.equal(doc.querySelector('#ws-sigmoid-point').getAttribute('cx'), '380');
+  assert.equal(doc.querySelector('#ws-sigmoid-z-value').value, '2.0');
+  assert.equal(slider.getAttribute('aria-valuetext'), 'z 2.0, output ungefähr 0.9');
+  assert.equal(dialog.querySelector('#sigmoid-result'), null);
+  dom.window.close();
+});
+
 test('number and table checks reject invalid values and accept valid answers', () => {
   const dom = worksheet();
   const { window } = dom;

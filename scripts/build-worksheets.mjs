@@ -59,6 +59,10 @@ const makeInline = (state) => (src, { terms = true } = {}) => {
     return `<a class="ws-ref" href="#${id}">Abb.&nbsp;${fig.num}</a>`;
   });
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, text, url) => {
+    if (url === 'sigmoid:') {
+      if (!state.sigmoidExplorer) fail('Sigmoid link requires sigmoidExplorer on the worksheet');
+      return `<button type="button" class="ws-inline-tool" data-ws-tool="sigmoid" aria-haspopup="dialog">${text}</button>`;
+    }
     if (url.startsWith('app:')) {
       return `<a href="${state.appRoot}${url.slice(4)}" target="nnplayground-app" rel="noopener">${text}</a>`;
     }
@@ -122,6 +126,7 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
     figures: new Map(),
     shotFields: new Map(),
     appRoot: ws.appRoot || '../../',
+    sigmoidExplorer: Boolean(ws.sigmoidExplorer),
   };
   collectNumbers(ws, state);
   const inline = makeInline(state);
@@ -384,12 +389,38 @@ const renderWorksheet = (ws, glossary, infotext, dirName) => {
     <p class="ws-dialog-text" id="ws-confirm-text"></p>
     <div class="ws-dialog-foot"><button class="ws-btn" value="cancel">Abbrechen</button><button class="ws-btn ws-btn-danger" value="ok" id="ws-confirm-ok">Ja</button></div>
   </form>
-</dialog>
+</dialog>${ws.sigmoidExplorer ? `
+<dialog class="ws-dialog ws-sigmoid-dialog" id="ws-sigmoid-dialog" aria-labelledby="ws-sigmoid-title">
+  <div class="ws-dialog-box">
+    <h2 id="ws-sigmoid-title">Sigmoid-Schaubild</h2>
+    <p class="ws-dialog-text">Bewege die Maus über das Schaubild oder verwende den Schieberegler. Lies den ungefähren output an der y-Achse ab.</p>
+    <svg id="ws-sigmoid-graph" viewBox="0 0 560 300" role="img" aria-labelledby="ws-sigmoid-graph-title ws-sigmoid-graph-desc">
+      <title id="ws-sigmoid-graph-title">Sigmoidfunktion</title>
+      <desc id="ws-sigmoid-graph-desc">Gewichtete Summe z von minus 6 bis 6 auf der horizontalen Achse, output von 0 bis 1 auf der vertikalen Achse. Mit dem Schieberegler lässt sich der Wert auch per Tastatur wählen.</desc>
+      <path d="M60 20V260H540 M60 140H540 M300 20V260" fill="none" stroke="#aab4c1"/>
+      <path id="ws-sigmoid-curve" fill="none" stroke="#2164cd" stroke-width="3"/>
+      <path id="ws-sigmoid-guides" fill="none" stroke="#df7a14" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <circle id="ws-sigmoid-point" r="5" fill="#df7a14"/>
+      <g fill="#253247" font-size="13" text-anchor="middle">
+        <text x="60" y="280">−6</text><text x="140" y="280">−4</text><text x="220" y="280">−2</text><text x="300" y="280">0</text><text x="380" y="280">2</text><text x="460" y="280">4</text><text x="540" y="280">6</text>
+        <text x="300" y="297">gewichtete Summe z</text>
+      </g>
+      <g fill="#253247" font-size="12" text-anchor="end">
+        ${Array.from({ length: 11 }, (_, i) => `<text x="52" y="${264 - i * 24}">${(i / 10).toFixed(1)}</text>`).join('')}
+      </g>
+      <text x="65" y="16" fill="#253247" font-size="13">output</text>
+    </svg>
+    <label for="ws-sigmoid-z">Gewichtete Summe z: <output id="ws-sigmoid-z-value">0.0</output></label>
+    <input id="ws-sigmoid-z" type="range" min="-6" max="6" step="0.1" value="0">
+    <form method="dialog" class="ws-dialog-foot"><button class="ws-btn">Schliessen</button></form>
+  </div>
+</dialog>` : ''}
 <dialog class="ws-lightbox" id="ws-lightbox"><form method="dialog"><button class="ws-lightbox-close" aria-label="Schliessen">✕</button></form><img alt=""><p class="ws-lightbox-cap"></p></dialog>
 <div class="ws-toasts" id="ws-toasts" aria-live="polite"></div>
 
 <script type="application/json" id="ws-glossary">${JSON.stringify(glossaryData).replace(/</g, '\\u003c')}</script>
-<script src="../shared/worksheet.js"></script>
+<script src="../shared/worksheet.js"></script>${ws.sigmoidExplorer ? `
+<script src="${state.appRoot}dist/sigmoid-worksheet.js" defer></script>` : ''}
 </body>
 </html>
 `;

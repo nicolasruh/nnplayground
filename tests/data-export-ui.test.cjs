@@ -28,6 +28,32 @@ async function app() {
   return { dom, window, doc, clipboard };
 }
 
+test('sigmoid explorer updates the graph and output by slider and graph click', async () => {
+  const { dom, window, doc } = await app();
+  const dialog = doc.querySelector('#sigmoid-dialog');
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; };
+  doc.querySelector('#sigmoid-open').click();
+  assert.equal(dialog.open, true);
+  const slider = doc.querySelector('#sigmoid-z');
+  const result = doc.querySelector('#sigmoid-result');
+  slider.value = '-2';
+  slider.dispatchEvent(new window.Event('input'));
+  assert.equal(result.textContent, 'sigmoid(-2.0) = 0.119');
+  const graph = doc.querySelector('#sigmoid-graph');
+  graph.getBoundingClientRect = () => ({ left: 0, width: 560 });
+  graph.dispatchEvent(new window.MouseEvent('click', { clientX: 380 }));
+  assert.equal(slider.value, '2');
+  assert.equal(result.textContent, 'sigmoid(2.0) = 0.881');
+  assert.equal(doc.querySelector('#sigmoid-point').getAttribute('cx'), '380');
+  graph.dispatchEvent(new window.MouseEvent('pointermove', { clientX: 220 }));
+  assert.equal(slider.value, '-2');
+  assert.equal(result.textContent, 'sigmoid(-2.0) = 0.119');
+  doc.querySelector('#sigmoid-close').click();
+  assert.equal(dialog.open, false);
+  dom.window.close();
+});
+
 test('sample selection greys exclusions but copies only selected samples', async () => {
   const { dom, window, doc, clipboard } = await app();
   window.openSaveDataOverlay();

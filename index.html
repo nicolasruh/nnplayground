@@ -236,6 +236,7 @@
         <button type="button" id="visualisation-help-btn" class="btn btn-outline-secondary btn-sm heading-help-btn"
                 aria-label="Network visualisation help">?
         </button>
+        <button type="button" id="sigmoid-open" class="btn btn-outline-secondary btn-sm ml-2">explore sigmoid function</button>
       </div>
     </div>
   </div>
@@ -250,6 +251,32 @@
     </div>
   </div>
   </section>
+  <dialog id="sigmoid-dialog" class="sigmoid-dialog" aria-labelledby="sigmoid-title">
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 id="sigmoid-title" class="mb-0">Sigmoid function</h5>
+      <button type="button" id="sigmoid-close" class="btn btn-secondary btn-sm">close</button>
+    </div>
+    <p class="mt-2 mb-1">Select a weighted sum z by moving over or clicking the graph, or by using the slider. The sigmoid maps it to an output between 0 and 1.</p>
+    <svg id="sigmoid-graph" viewBox="0 0 560 300" role="img" aria-labelledby="sigmoid-graph-title sigmoid-graph-desc">
+      <title id="sigmoid-graph-title">Sigmoid activation function</title>
+      <desc id="sigmoid-graph-desc">Weighted sum z from minus 6 to 6 on the horizontal axis; output from 0 to 1 on the vertical axis. Use the slider to select a value with the keyboard.</desc>
+      <path d="M60 20V260H540 M60 140H540 M300 20V260" fill="none" stroke="#aab4c1" stroke-width="1"/>
+      <path id="sigmoid-curve" fill="none" stroke="#2164cd" stroke-width="3"/>
+      <path id="sigmoid-guides" fill="none" stroke="#df7a14" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <circle id="sigmoid-point" r="5" fill="#df7a14"/>
+      <g fill="#253247" font-size="13" text-anchor="middle">
+        <text x="60" y="280">−6</text><text x="140" y="280">−4</text><text x="220" y="280">−2</text><text x="300" y="280">0</text><text x="380" y="280">2</text><text x="460" y="280">4</text><text x="540" y="280">6</text>
+        <text x="300" y="297">weighted sum z</text>
+      </g>
+      <g fill="#253247" font-size="13" text-anchor="end">
+        <text x="52" y="25">1</text><text x="52" y="145">0.5</text><text x="52" y="264">0</text>
+      </g>
+      <text x="65" y="16" fill="#253247" font-size="13">output</text>
+    </svg>
+    <label for="sigmoid-z">Weighted sum z: <output id="sigmoid-z-value">0.0</output></label>
+    <input id="sigmoid-z" type="range" min="-6" max="6" step="0.1" value="0" aria-describedby="sigmoid-result">
+    <p id="sigmoid-result" class="mb-0" aria-live="polite">sigmoid(0.0) = 0.500</p>
+  </dialog>
   <div id="training-graph-view" class="weights-editor-overlay training-graph-overlay" style="display: none;">
     <div class="weights-editor-dialog training-graph-dialog" id="training-graph-dialog">
       <div class="d-flex justify-content-between align-items-center mb-2 training-graph-toolbar">

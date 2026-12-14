@@ -2,7 +2,10 @@
 
 module.exports = (_env, argv) => ({
     devtool: argv.mode === 'production' ? 'source-map' : 'inline-source-map',
-    entry: './src/index.ts',
+    entry: {
+        main: './src/index.ts',
+        'sigmoid-worksheet': './src/features/worksheetSigmoid.ts'
+    },
     module: {
         rules: [
             {

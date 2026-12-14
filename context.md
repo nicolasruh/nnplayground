@@ -47,7 +47,7 @@ nicht automatisch vollständige Offline-Verfügbarkeit oder externe Request-Frei
 ## 3. Funktionen und fachliche Konventionen
 
 - Veränderbare Netzwerkarchitektur mit Input-, Hidden- und Output-Schichten.
-- Vollständig verbundene Feedforward-Netze mit Bias und Sigmoid-Aktivierung.
+- Vollständig verbundene Feedforward-Netze mit Bias-Knoten und Sigmoid-Aktivierung.
 - Forward Propagation sowie Training durch Backpropagation mit Learning Rate
   und Momentum; Einzel-Sample-Training und Training über Epochen.
 - Eine Epoche verarbeitet die als Training markierten Samples in zufälliger
@@ -58,6 +58,9 @@ nicht automatisch vollständige Offline-Verfügbarkeit oder externe Request-Frei
   zusammengefasster Performance.
 - Inspect-Ansichten für Aktivierungen, PCA in 2D/3D und Nachbarschaftsanalysen.
 - Trainingsgraph sowie Kopieren von Ergebnisansichten als Screenshot.
+- Interaktives Sigmoid-Schaubild bei der Netzwerkvisualisierung: gewichtete
+  Summe auswählen und resultierenden output ablesen. AB 2 bietet das Schaubild
+  zusätzlich direkt im Arbeitsblatt als Overlay an.
 - Laden und Speichern von Projekten über JSON.
 - Projekte, Gewichte und Daten als JSON-Datei laden bzw. speichern oder
   kopieren. Für Daten können einzelne Samples zum Teilen ausgewählt werden.
@@ -93,7 +96,7 @@ Das JSON-Projektformat enthält:
 - `data.samples`: Samples als `[inputWerte, targetWerte, [trainSample]]`.
 - `data.targetLabels`: optionale Beschriftungen der Targets.
 - `weights`: dreidimensionales Array je Schichtübergang, Zielneuron und
-  eingehendem Gewicht; inklusive Bias-Gewicht.
+  eingehendem Gewicht; inklusive Gewicht der Verbindung vom Bias-Knoten.
 
 Beispiele sind basic, perceptron, XOR, kleine Pixelraster, Smileys, MNIST-mini
 und QuickDraw mit fünf Kategorien. Sie werden aus Projekts/ eingebunden.
@@ -115,18 +118,21 @@ liegen unter worksheets/:
 
 - [worksheets/arbeitsplanung.md](worksheets/arbeitsplanung.md): Überblick über
   die Reihe, Leitfragen und offene übergreifende Entscheidungen.
-- [worksheets/ab_perceptron/entwurf.md](worksheets/ab_perceptron/entwurf.md):
-  Arbeitsstand des zweiten Blatts zu Gewichten, Bias und Aktivierung.
+- [worksheets/ab_perceptron/AB2_perceptron.md](worksheets/ab_perceptron/AB2_perceptron.md):
+  Inhaltsfassung des zweiten Blatts zu Gewichten, Bias-Knoten und Aktivierung;
+  die erste Online-Version liegt in
+  [worksheets/ab_perceptron/content.mjs](worksheets/ab_perceptron/content.mjs).
+- [worksheets/ab_smileys/AB1_smileys.md](worksheets/ab_smileys/AB1_smileys.md):
+  Inhaltsfassung des ersten Blatts einschliesslich Musterlösungen.
 - [worksheets/ab_smileys/AB1_NNPlayground_Smileys_v9_L.docx](worksheets/ab_smileys/AB1_NNPlayground_Smileys_v9_L.docx):
-  frühere Word-Vorlage für das erste Blatt; eine Markdown-Fassung ist dafür
-  vorerst nicht vorgesehen.
+  frühere Word-Vorlage für das erste Blatt.
 
 Für neue Blätter wird der Markdown-Entwurf als Inhaltsfassung gepflegt;
 content.mjs ist die technische Quelle des Online-Blatts. Nach der Umsetzung
 werden inhaltliche Änderungen in beiden Fassungen abgestimmt. Das generierte
-HTML wird nicht von Hand bearbeitet. Langfristig kann geprüft werden, ob sich
-DOCX-Fassungen aus den Online-Arbeitsblättern erzeugen lassen; das ist derzeit
-ein optionales Vorhaben, keine bestehende Funktion.
+HTML wird nicht von Hand bearbeitet. Langfristig können DOCX-Fassungen aus den
+Online-Arbeitsblättern unter Einbezug der Formatvorlagen der Smiley-Vorlage
+erzeugt werden; das ist derzeit ein Vorhaben, keine bestehende Funktion.
 
 | Datei/Ordner | Aufgabe |
 | --- | --- |
@@ -254,6 +260,8 @@ Lokal: App unter `http://localhost:8080/`, erstes Arbeitsblatt unter
 
 Der Entwicklungs-Watcher baut nur das TypeScript-Bundle. Änderungen an
 Arbeitsblatt-Inhalten und Infotext-Quellen benötigen den jeweiligen Build.
+Das Sigmoid-Overlay des Arbeitsblatts benötigt das Webpack-Bundle
+`dist/sigmoid-worksheet.js`; der reine Arbeitsblatt-Build erzeugt es nicht.
 Für Verhaltensänderungen zusätzlich gezielt im Browser prüfen: Bewertung und
 Navigation, Speicherung nach Neuladen, Screenshot-Zuordnung und responsive
 Darstellung. Das Produktions-Bundle verwendet eine separate Source-Map;

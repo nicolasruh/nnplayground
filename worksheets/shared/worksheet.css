@@ -182,6 +182,11 @@ body.ws {
 .ws-list { margin: 0 0 10px; padding-left: 22px; }
 .ws-list li { margin-bottom: 4px; }
 .ws-ref { white-space: nowrap; }
+.ws .ws-inline-tool {
+  border: 0; padding: 0; background: none; color: var(--ws-blue);
+  text-decoration: underline; cursor: pointer; font: inherit;
+}
+.ws .ws-inline-tool:hover { color: var(--ws-navy); }
 
 .ws-merke, .ws-info, .ws-hinweis { margin: 12px 0; padding: 10px 14px; border-radius: 0 var(--ws-radius) var(--ws-radius) 0; }
 .ws-merke { background: var(--ws-green-soft); border-left: 6px solid var(--ws-green); }
@@ -357,6 +362,9 @@ textarea.ws-input { resize: vertical; min-height: 3.2em; line-height: 1.45; over
 .ws-dialog-actions { display: grid; gap: 8px; }
 .ws-dialog-note { margin: 12px 0 0; font-size: 13px; color: var(--ws-muted); }
 .ws-dialog-foot { margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px; }
+.ws-sigmoid-dialog { width: min(660px, 94vw); max-height: 90vh; overflow-y: auto; }
+#ws-sigmoid-graph { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+#ws-sigmoid-z { display: block; width: 100%; }
 
 .ws-lightbox { padding: 8px; border: 0; border-radius: 8px; max-width: 96vw; max-height: 96vh; background: #fff; text-align: center; }
 .ws-lightbox img { max-width: 92vw; max-height: 82vh; cursor: zoom-out; }

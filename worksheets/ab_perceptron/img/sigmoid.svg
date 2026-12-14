@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="title desc">
+  <title id="title">Sigmoidfunktion</title>
+  <desc id="desc">Die S-Kurve verläuft von links unten nach rechts oben und geht durch den Punkt null, 0.5.</desc>
+  <rect width="560" height="300" fill="white"/>
+  <path d="M60 20V260H540 M60 140H540 M300 20V260" fill="none" stroke="#aab4c1"/>
+  <path d="M60 259.4 C86.7 259.0 113.3 258.5 140 255.7 C166.7 252.9 193.3 248.2 220 231.4 C246.7 214.6 273.3 180 300 140 C326.7 100 353.3 65.4 380 48.6 C406.7 31.8 433.3 27.1 460 24.3 C486.7 21.5 513.3 21 540 20.6" fill="none" stroke="#2164cd" stroke-width="3"/>
+  <path d="M220 260V231.4H60 M380 260V48.6H60" fill="none" stroke="#df7a14" stroke-dasharray="5 4"/>
+  <g fill="#253247" font-family="sans-serif" font-size="13" text-anchor="middle">
+    <text x="60" y="280">−6</text><text x="140" y="280">−4</text><text x="220" y="280">−2</text><text x="300" y="280">0</text><text x="380" y="280">2</text><text x="460" y="280">4</text><text x="540" y="280">6</text>
+    <text x="300" y="297">gewichtete Summe z</text>
+  </g>
+  <g fill="#253247" font-family="sans-serif" font-size="13" text-anchor="end">
+    <text x="52" y="25">1</text><text x="52" y="145">0.5</text><text x="52" y="264">0</text>
+  </g>
+  <text x="65" y="16" fill="#253247" font-family="sans-serif" font-size="13">output</text>
+</svg>

@@ -10,6 +10,7 @@ import { renderInspectNearestCanvas, renderInspectPca2DCanvas } from './ui/inspe
 import { buildInspectLayerButtonsHtml, createResetInspectSubsetState, getInspectOverlayOpenState, isValidInspectLayerIdx, setActiveInspectModeButton, type InspectMode } from './features/inspect/inspectOverlayController';
 import { buildTestingOverlayTexts, getNextTestingMode } from './features/testing/testingOverlayController';
 import { createProjectLink, MAX_PROJECT_LINK_LENGTH, parseProjectLink } from './features/projectShare';
+import { initSigmoidExplorer } from './features/sigmoidExplorer';
 import { getTestingActiveSortSelector, getTestingCorrectColor, getTestingSingleCostColor, isOneHotTarget, sortTestingRows, type TestingSortDirection, type TestingSortField } from './ui/testingComputations';
 import { buildTestingCorrectCellHtml as renderTestingCorrectCellHtml, buildTestingCostCellHtml as renderTestingCostCellHtml, buildTestingModelCellHtml as renderTestingModelCellHtml, buildTestingOutputCellHtml as renderTestingOutputCellHtml, buildTestingTargetCellHtml as renderTestingTargetCellHtml } from './ui/testingRendering';
 import basicProject from '../Projekts/basic.json';
@@ -5469,6 +5470,7 @@ const testWithTrainSamplesAfterTraining = () => {
 };
 
 const main = () => {
+  initSigmoidExplorer();
   mainContainer = document.getElementById('id_main') as HTMLElement;
   canvas = document.getElementById('content') as HTMLCanvasElement;
   trainingGraphCanvas = document.getElementById('training-graph') as HTMLCanvasElement;

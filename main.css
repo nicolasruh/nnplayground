@@ -2250,3 +2250,30 @@ input[type=range][orient=vertical]
 .checkbox {
   margin-right: 15px;
 }
+#sigmoid-dialog:not([open]) {
+  display: none;
+}
+
+.sigmoid-dialog {
+  width: min(94vw, 620px);
+  max-height: 90vh;
+  border: 1px solid #aab4c1;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.sigmoid-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+#sigmoid-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+#sigmoid-z {
+  display: block;
+  width: 100%;
+}
